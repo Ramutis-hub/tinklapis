@@ -89,6 +89,30 @@ export interface Translations {
     paymentNote: string;
     cta: string;
     ctaContact: string;
+    form: {
+      name: string;
+      email: string;
+      phone: string;
+      phoneOptional: string;
+      service: string;
+      serviceIndividual: string;
+      serviceCouples: string;
+      serviceOther: string;
+      message: string;
+      privacy: string;
+      privacyLink: string;
+      privacyNotice: string;
+      submit: string;
+      sending: string;
+      success: string;
+      errorGeneric: string;
+      errorRateLimit: string;
+      requiredName: string;
+      requiredEmail: string;
+      invalidEmail: string;
+      requiredMessage: string;
+      requiredPrivacy: string;
+    };
   };
   footer: {
     quote: string;
@@ -254,6 +278,30 @@ const translations: Record<Language, Translations> = {
       paymentNote: 'Apmokėjimas atliekamas prieš sesiją arba iš karto po jos.',
       cta: 'Registruotis konsultacijai',
       ctaContact: 'Susisiekti',
+      form: {
+        name: 'Vardas',
+        email: 'El. paštas',
+        phone: 'Telefono numeris',
+        phoneOptional: '(neprivaloma)',
+        service: 'Paslauga',
+        serviceIndividual: 'Individuali psichoterapija',
+        serviceCouples: 'Porų terapija',
+        serviceOther: 'Kita užklausa',
+        message: 'Žinutė',
+        privacy: 'Sutinku, kad mano kontaktinė informacija būtų naudojama man atsakyti į šią užklausą.',
+        privacyLink: 'Prašau šioje formoje nepateikti jautrios informacijos apie savo sveikatą.',
+        privacyNotice: 'Prašau šioje formoje nepateikti jautrios informacijos apie savo sveikatą.',
+        submit: 'Siųsti žinutę',
+        sending: 'Siunčiama…',
+        success: 'Ačiū už Jūsų žinutę. Susisieksiu su Jumis asmeniškai.',
+        errorGeneric: 'Atsiprašau, įvyko klaida. Žinutė neišsiųsta. Pagalbandykite dar kartą arba susisiekite el. paštu.',
+        errorRateLimit: 'Per trumpą laiką išsiųsta per daug žinučių. Prašau pabandykite vėliau.',
+        requiredName: 'Prašau įrašyti vardą.',
+        requiredEmail: 'Prašau įrašyti el. pašto adresą.',
+        invalidEmail: 'Prašau įrašyti teisingą el. pašto adresą.',
+        requiredMessage: 'Prašau parašyti žinutę.',
+        requiredPrivacy: 'Prašau pažymėti sutikimą.',
+      },
     },
     footer: {
       quote: '„Terapija nėra receptas. Tai kelionė į save.”',
@@ -417,6 +465,30 @@ const translations: Record<Language, Translations> = {
       paymentNote: 'Payment is made before the session or immediately afterwards.',
       cta: 'Book a consultation',
       ctaContact: 'Contact me',
+      form: {
+        name: 'Name',
+        email: 'Email address',
+        phone: 'Phone number',
+        phoneOptional: '(optional)',
+        service: 'Service',
+        serviceIndividual: 'Individual psychotherapy',
+        serviceCouples: 'Couples therapy',
+        serviceOther: 'Other enquiry',
+        message: 'Message',
+        privacy: 'I agree that my contact information may be used to reply to this enquiry.',
+        privacyLink: 'Please do not share sensitive health information in this form.',
+        privacyNotice: 'Please do not share sensitive health information in this form.',
+        submit: 'Send message',
+        sending: 'Sending…',
+        success: 'Thank you for your message. I will reply to you personally.',
+        errorGeneric: 'Sorry, something went wrong. Your message was not sent. Please try again or reach me by email.',
+        errorRateLimit: 'Too many messages sent in a short time. Please try again later.',
+        requiredName: 'Please enter your name.',
+        requiredEmail: 'Please enter your email address.',
+        invalidEmail: 'Please enter a valid email address.',
+        requiredMessage: 'Please write a message.',
+        requiredPrivacy: 'Please tick the consent box.',
+      },
     },
     footer: {
       quote: '"Therapy is not a prescription. It is a journey to yourself."',

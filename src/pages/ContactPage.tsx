@@ -4,6 +4,7 @@ import { FadeIn } from '../components/ui/animations';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTranslations } from '../translations';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { ContactForm } from '../components/shared/ContactForm';
 
 export function ContactPage() {
   const { language } = useLanguage();
@@ -59,6 +60,20 @@ export function ContactPage() {
                 <p className="text-white font-medium text-sm md:text-base">{t.contact.workingHours}</p>
               </div>
             </div>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.25}>
+          <div className="p-6 md:p-8 bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm mb-10">
+            <h2 className="text-lg md:text-xl font-serif text-white font-normal mb-6">
+              {language === 'lt' ? 'Susisiekite su manimi' : 'Get in touch with me'}
+            </h2>
+            <p className="text-therapy-warm-100 text-sm md:text-base leading-relaxed mb-6">
+              {language === 'lt'
+                ? 'Jeigu norėtumėte užsiregistruoti konsultacijai arba turite klausimų, galite parašyti man naudodamiesi šia forma.'
+                : 'If you would like to book a consultation or have questions, you are welcome to write to me using this form.'}
+            </p>
+            <ContactForm />
           </div>
         </FadeIn>
 
