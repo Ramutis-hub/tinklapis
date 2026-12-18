@@ -90,7 +90,11 @@ export function Contact() {
         <div className="pt-8 border-t border-therapy-warm-600/30">
           <div className="space-y-2 text-center">
             <p className="text-therapy-warm-200 text-sm font-medium">{t.contact.cancellationTitle}</p>
-            <p className="text-therapy-warm-300 text-xs md:text-sm leading-relaxed">{t.contact.cancellationPolicy}</p>
+            <div className="space-y-2">
+              {t.contact.cancellationPolicy.split('\n\n').map((para, i) => (
+                <p key={i} className="text-therapy-warm-300 text-xs md:text-sm leading-relaxed">{para}</p>
+              ))}
+            </div>
             <p className="text-therapy-warm-300 text-xs md:text-sm">{t.contact.paymentNote}</p>
           </div>
         </div>

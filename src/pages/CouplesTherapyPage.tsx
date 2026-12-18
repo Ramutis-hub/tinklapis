@@ -160,7 +160,11 @@ export function CouplesTherapyPage() {
             </div>
             <div className="mt-8 p-5 bg-white rounded-sm border border-therapy-warm-200">
               <p className="text-sm font-medium text-therapy-warm-700 mb-1">{t.contact.cancellationTitle}</p>
-              <p className="text-sm text-therapy-warm-600 leading-relaxed mb-2">{t.contact.cancellationPolicy}</p>
+              <div className="space-y-2 mb-2">
+                {t.contact.cancellationPolicy.split('\n\n').map((para, i) => (
+                  <p key={i} className="text-sm text-therapy-warm-600 leading-relaxed">{para}</p>
+                ))}
+              </div>
               <p className="text-sm text-therapy-warm-600">{t.contact.paymentNote}</p>
             </div>
           </FadeIn>
