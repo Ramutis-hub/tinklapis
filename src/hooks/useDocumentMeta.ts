@@ -135,6 +135,20 @@ const META_BY_PAGE: Record<string, { lt: MetaContent; en: MetaContent }> = {
       ogDescription: 'Page not found.',
     },
   },
+  thankyou: {
+    lt: {
+      title: 'Ačiū už Jūsų žinutę | Ramutis Klimanskis',
+      description: 'Žinutė sėkmingai išsiųsta.',
+      ogTitle: 'Ačiū už Jūsų žinutę | Ramutis Klimanskis',
+      ogDescription: 'Žinutė sėkmingai išsiųsta.',
+    },
+    en: {
+      title: 'Thank you for your message | Ramutis Klimanskis',
+      description: 'Your message was sent successfully.',
+      ogTitle: 'Thank you for your message | Ramutis Klimanskis',
+      ogDescription: 'Your message was sent successfully.',
+    },
+  },
 };
 
 export type MetaPageKey = keyof typeof META_BY_PAGE;
