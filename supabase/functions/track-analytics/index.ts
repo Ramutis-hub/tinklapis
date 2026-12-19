@@ -67,7 +67,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    let body: { type?: string; source?: string };
+    let body: { type?: string; source?: string; email?: string; token?: string; password?: string };
     try {
       body = await req.json();
     } catch {
@@ -86,6 +86,54 @@ Deno.serve(async (req: Request) => {
       });
     }
     const admin = createClient(supabaseUrl, serviceKey);
+
+    // Owner account setup/reset: restricted to the owner email. Sends a
+    // standard Supabase reset email; the account is created (or its password
+    // reset) via the link in that email. No passwords are set or stored here.
+    if (body.type === 'request-owner-setup') {
+      const ownerEmail = getOwnerEmail();
+      if (!ownerEmail) {
+        return new Response(JSON.stringify({ error: 'Stats not configured' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+      if (typeof body.email !== 'string' || body.email.trim().toLowerCase() !== ownerEmail.toLowerCase()) {
+        // Do not reveal whether the email is the owner's.
+        return new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const { data: userData } = await admin.auth.admin.listUsers();
+      const existing = userData?.users?.find((u) => u.email?.toLowerCase() === ownerEmail.toLowerCase());
+      if (existing) {
+        const { error: resetError } = await admin.auth.admin.generateLink({
+          type: 'recovery',
+          email: ownerEmail,
+        });
+        if (resetError) {
+          return new Response(JSON.stringify({ error: 'Failed to send email' }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+      } else {
+        const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(ownerEmail);
+        if (inviteError) {
+          return new Response(JSON.stringify({ error: 'Failed to send email' }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+      }
+
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // Statistics mode: verified owner session required.
     if (body.type === 'get-stats') {

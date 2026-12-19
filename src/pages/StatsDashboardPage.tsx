@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { BarChart3, LogIn, LogOut, RefreshCw, AlertCircle } from 'lucide-react';
+import { BarChart3, LogIn, LogOut, RefreshCw, AlertCircle, KeyRound } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 
 type SourceName =
@@ -46,6 +46,8 @@ export function StatsDashboardPage() {
   const [to, setTo] = useState(isoDaysAgo(0));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [setupSent, setSetupSent] = useState(false);
+  const [setupLoading, setSetupLoading] = useState(false);
 
   const supabase = createClient(
     import.meta.env.VITE_SUPABASE_URL,
@@ -112,6 +114,36 @@ export function StatsDashboardPage() {
     }
     setSession({ access_token: data.session.access_token });
     loadStats(data.session.access_token, from, to);
+  };
+
+  const handleSetupEmail = async () => {
+    if (!email.trim()) {
+      setError(language === 'lt' ? 'Pirmiausia įrašykite savo el. pašto adresą.' : 'First enter your email address.');
+      return;
+    }
+    setSetupLoading(true);
+    setError(null);
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'request-owner-setup', email: email.trim() }),
+        },
+      );
+      // The server replies the same way whether or not the email is the
+      // owner's, so the UI message is identical either way.
+      if (!response.ok) {
+        setError(language === 'lt' ? 'Nepavyko išsiųsti laiško. Pabandykite dar kartą.' : 'Failed to send the email. Please try again.');
+        return;
+      }
+      setSetupSent(true);
+    } catch {
+      setError(language === 'lt' ? 'Nepavyko išsiųsti laiško. Pabandykite dar kartą.' : 'Failed to send the email. Please try again.');
+    } finally {
+      setSetupLoading(false);
+    }
   };
 
   const handleSignOut = async () => {
@@ -196,6 +228,28 @@ export function StatsDashboardPage() {
               <LogIn size={15} aria-hidden="true" />
               {label('Prisijungti', 'Sign in')}
             </button>
+            {setupSent ? (
+              <div className="p-3 bg-therapy-sage-900/40 border border-therapy-sage-400/40 rounded-sm" role="status">
+                <p className="text-therapy-sage-100 text-sm leading-relaxed">
+                  {label(
+                    'Jei šis el. paštas priklauso svetainės savininkui, laiškas su nuoroda paskyros sukūrimui arba slaptažodžio keitimui išsiųstas. Patikrinkite savo pašto dėžutę.',
+                    'If this email belongs to the website owner, a message with a link to create the account or change the password has been sent. Please check your inbox.',
+                  )}
+                </p>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleSetupEmail}
+                className="inline-flex items-center gap-2 text-therapy-warm-300 text-sm hover:text-therapy-sage-300 transition-colors"
+                disabled={setupLoading}
+              >
+                <KeyRound size={14} aria-hidden="true" />
+                {setupLoading
+                  ? label('Siunčiama…', 'Sending…')
+                  : label('Pirmas kartas / pamiršau slaptažodį', 'First time / forgot password')}
+              </button>
+            )}
           </form>
         ) : (
           <div className="space-y-8">
