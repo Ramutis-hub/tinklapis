@@ -1,5 +1,7 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { LanguageProvider } from './hooks/useLanguage';
+import { trackVisit } from './utils/analytics';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -11,12 +13,23 @@ import { ArticlesListPage } from './pages/ArticlesListPage';
 import { ArticlePage } from './pages/ArticlePage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { ThankYouPage } from './pages/ThankYouPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+
+function VisitTracker() {
+  const location = useLocation();
+  useEffect(() => {
+    if (location.pathname === '/thank-you') return;
+    trackVisit();
+  }, [location.pathname]);
+  return null;
+}
 
 export function App() {
   return (
     <LanguageProvider>
     <BrowserRouter>
+      <VisitTracker />
       <ScrollToTop />
       <div className="min-h-screen bg-therapy-sand-50 flex flex-col">
         <Header />
@@ -30,6 +43,7 @@ export function App() {
             <Route path="/tekstai/:slug" element={<ArticlePage />} />
             <Route path="/apie-mane" element={<AboutPage />} />
             <Route path="/kontaktai" element={<ContactPage />} />
+            <Route path="/thank-you" element={<ThankYouPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

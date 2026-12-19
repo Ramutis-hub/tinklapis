@@ -11,6 +11,9 @@ Crawl-delay: 1
 Disallow: /admin/
 Disallow: /private/
 
+# Confirmation page: not for search results (also noindex, nofollow)
+Disallow: /thank-you
+
 # Allow all image files
 Allow: /images/
 Allow: *.jpg

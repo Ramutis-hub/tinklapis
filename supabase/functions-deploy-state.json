@@ -4,6 +4,10 @@
     "send-contact-email": {
       "hasChanged": false,
       "hash": "403a7644c0f0d27fe59962a1d50bffd9e8b6cfef17bb9ae8f5aedf9c5d07a1c1"
+    },
+    "track-analytics": {
+      "hasChanged": false,
+      "hash": "28ed0bacf4045ff11ccafd1ba4b922f0903e4164be788d8d060dd167a4dbca11"
     }
   }
 }

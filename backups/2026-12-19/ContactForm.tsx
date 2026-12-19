@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
-import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Loader2, AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useTranslations } from '../../translations';
+import { trackInquiry } from '../../utils/analytics';
 
-type Status = 'idle' | 'sending' | 'success' | 'error' | 'rate-limited';
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'rate-limited';
 
 interface FormErrors {
   name?: string;
@@ -14,12 +16,34 @@ interface FormErrors {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const SUBMISSION_KEY = 'contact-submitted';
+
+function hasRecentSubmission(): boolean {
+  try {
+    const raw = sessionStorage.getItem(SUBMISSION_KEY);
+    if (!raw) return false;
+    const ts = Number(raw);
+    return Number.isFinite(ts) && Date.now() - ts < 10 * 60 * 1000;
+  } catch {
+    return false;
+  }
+}
+
+function markSubmission(): void {
+  try {
+    sessionStorage.setItem(SUBMISSION_KEY, String(Date.now()));
+  } catch {
+    // private mode: duplicate protection degrades gracefully
+  }
+}
+
 export function ContactForm() {
   const { language } = useLanguage();
   const t = useTranslations(language).contact.form;
 
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
+  const navigate = useNavigate();
   const [values, setValues] = useState({
     name: '',
     email: '',
@@ -45,9 +69,15 @@ export function ContactForm() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (status === 'sending' || status === 'sent') return;
     const next = validate();
     setErrors(next);
     if (Object.keys(next).length > 0) return;
+
+    if (hasRecentSubmission()) {
+      navigate('/thank-you', { replace: true });
+      return;
+    }
 
     setStatus('sending');
     try {
@@ -82,7 +112,11 @@ export function ContactForm() {
         setStatus('error');
         return;
       }
-      setStatus('success');
+      markSubmission();
+      trackInquiry();
+      setStatus('sent');
+      // redirect only after the email provider accepted the message
+      navigate('/thank-you');
     } catch {
       setStatus('error');
     }
@@ -97,19 +131,6 @@ export function ContactForm() {
 
   const labelClass = 'block text-therapy-warm-200 text-xs md:text-sm font-medium mb-1.5';
   const errorClass = 'mt-1 text-xs text-red-300';
-
-  if (status === 'success') {
-    return (
-      <div
-        className="p-6 md:p-8 bg-therapy-warm-700/60 border border-therapy-sage-400/40 rounded-sm text-center"
-        role="status"
-        aria-live="polite"
-      >
-        <CheckCircle2 className="mx-auto mb-4 text-therapy-sage-400" size={40} aria-hidden="true" />
-        <p className="text-white text-base md:text-lg leading-relaxed">{t.success}</p>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -268,7 +289,7 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={status === 'sending'}
+        disabled={status === 'sending' || status === 'sent'}
         className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-therapy-sage-500 text-white text-sm md:text-base font-medium rounded-sm hover:bg-therapy-sage-600 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60 focus:ring-offset-2 focus:ring-offset-therapy-warm-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {status === 'sending' && <Loader2 className="animate-spin" size={16} aria-hidden="true" />}

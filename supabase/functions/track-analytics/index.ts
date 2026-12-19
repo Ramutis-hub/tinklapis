@@ -53,7 +53,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    let body: { type?: string };
+    let body: { type?: string; source?: string };
     try {
       body = await req.json();
     } catch {
@@ -65,10 +65,15 @@ Deno.serve(async (req: Request) => {
 
     const eventType = body.type === 'inquiry' ? 'inquiry' : 'visit';
 
+    // Prefer the client-classified landing source; fall back to header-based
+    // classification for old clients.
     const url = new URL(req.url);
     const utmSource = url.searchParams.get('utm_source');
     const referrer = req.headers.get('referer');
-    const source = classifySource(referrer, utmSource);
+    const source =
+      typeof body.source === 'string' && VALID_SOURCES.includes(body.source)
+        ? body.source
+        : classifySource(referrer, utmSource);
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL');
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');

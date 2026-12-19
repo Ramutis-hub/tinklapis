@@ -92,15 +92,23 @@ export function Header() {
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <button
-            className="lg:hidden p-2 text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Mobile actions: booking CTA + menu button */}
+          <div className="lg:hidden flex items-center gap-2">
+            <Link
+              to="/kontaktai"
+              className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-3.5 py-2 hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-[0.8rem]"
+            >
+              {t.contact.ctaContact}
+            </Link>
+            <button
+              className="p-2 text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
 
         {isMenuOpen && (
