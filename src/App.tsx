@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { LanguageProvider } from './hooks/useLanguage';
-import { trackVisit } from './utils/analytics';
+import { trackVisit, trackContactPageView, initLinkClickTracking } from './utils/analytics';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/Footer';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -21,6 +21,9 @@ function VisitTracker() {
   const location = useLocation();
   useEffect(() => {
     trackVisit();
+    if (location.pathname === '/kontaktai' || location.pathname.startsWith('/kontaktai/')) {
+      trackContactPageView();
+    }
   }, [location.pathname]);
   return null;
 }
@@ -31,6 +34,7 @@ export function App() {
     <BrowserRouter>
       <VisitTracker />
       <ScrollToTop />
+      <LinkClickTracker />
       <div className="min-h-screen bg-therapy-sand-50 flex flex-col">
         <Header />
         <main className="flex-1">
@@ -56,3 +60,11 @@ export function App() {
 }
 
 export default App;
+
+// Global tel:/mailto: click listener; mounts once.
+function LinkClickTracker() {
+  useEffect(() => {
+    initLinkClickTracking();
+  }, []);
+  return null;
+}

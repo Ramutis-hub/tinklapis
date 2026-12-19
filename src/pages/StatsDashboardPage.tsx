@@ -17,9 +17,12 @@ type SourceName =
 interface SummaryRow {
   event_day: string;
   source: SourceName;
-  visits: number;
-  inquiries: number;
-  conversion_rate: number;
+  visits: number | null;
+  contact_page_visits: number | null;
+  tel_clicks: number | null;
+  email_clicks: number | null;
+  inquiries: number | null;
+  conversion_rate: number | null;
 }
 
 const SOURCE_LABELS: Record<SourceName, { lt: string; en: string }> = {
@@ -198,17 +201,23 @@ export function StatsDashboardPage() {
 
   const totals = rows.reduce(
     (acc, r) => ({
-      visits: acc.visits + Number(r.visits),
-      inquiries: acc.inquiries + Number(r.inquiries),
+      visits: acc.visits + Number(r.visits ?? 0),
+      contactPage: acc.contactPage + Number(r.contact_page_visits ?? 0),
+      telClicks: acc.telClicks + Number(r.tel_clicks ?? 0),
+      emailClicks: acc.emailClicks + Number(r.email_clicks ?? 0),
+      inquiries: acc.inquiries + Number(r.inquiries ?? 0),
     }),
-    { visits: 0, inquiries: 0 },
+    { visits: 0, contactPage: 0, telClicks: 0, emailClicks: 0, inquiries: 0 },
   );
 
   const bySource = Object.entries(
-    rows.reduce<Record<string, { visits: number; inquiries: number }>>((acc, r) => {
-      if (!acc[r.source]) acc[r.source] = { visits: 0, inquiries: 0 };
-      acc[r.source].visits += Number(r.visits);
-      acc[r.source].inquiries += Number(r.inquiries);
+    rows.reduce<Record<string, { visits: number; contactPage: number; telClicks: number; emailClicks: number; inquiries: number }>>((acc, r) => {
+      if (!acc[r.source]) acc[r.source] = { visits: 0, contactPage: 0, telClicks: 0, emailClicks: 0, inquiries: 0 };
+      acc[r.source].visits += Number(r.visits ?? 0);
+      acc[r.source].contactPage += Number(r.contact_page_visits ?? 0);
+      acc[r.source].telClicks += Number(r.tel_clicks ?? 0);
+      acc[r.source].emailClicks += Number(r.email_clicks ?? 0);
+      acc[r.source].inquiries += Number(r.inquiries ?? 0);
       return acc;
     }, {}),
   ).sort((a, b) => b[1].inquiries - a[1].inquiries || b[1].visits - a[1].visits);
@@ -412,18 +421,17 @@ export function StatsDashboardPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               {[
-                { label: label('Vizitai', 'Visits'), value: totals.visits },
-                { label: label('Užklausos', 'Inquiries'), value: totals.inquiries },
-                {
-                  label: label('Konversija', 'Conversion'),
-                  value: totals.visits > 0 ? `${((totals.inquiries / totals.visits) * 100).toFixed(1)}%` : '—',
-                },
+                { label: 'Vizitai', value: totals.visits > 0 || rows.some((r) => r.visits !== null) ? totals.visits : null },
+                { label: 'Aplankė kontaktus', value: rows.some((r) => r.contact_page_visits !== null) ? totals.contactPage : null },
+                { label: 'Telefono paspaudimai', value: rows.some((r) => r.tel_clicks !== null) ? totals.telClicks : null },
+                { label: 'El. pašto paspaudimai', value: rows.some((r) => r.email_clicks !== null) ? totals.emailClicks : null },
+                { label: 'Užklausos', value: rows.some((r) => r.inquiries !== null) ? totals.inquiries : null },
               ].map((card) => (
                 <div key={card.label} className="p-4 bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm text-center">
                   <p className="text-therapy-warm-300 text-xs mb-1">{card.label}</p>
-                  <p className="text-white text-xl md:text-2xl font-medium">{card.value}</p>
+                  <p className="text-white text-xl md:text-2xl font-medium">{card.value ?? '—'}</p>
                 </div>
               ))}
             </div>
@@ -432,30 +440,43 @@ export function StatsDashboardPage() {
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b border-therapy-warm-600/40 text-therapy-warm-300 text-xs">
-                    <th className="text-left px-4 py-3 font-medium">{label('Data', 'Date')}</th>
-                    <th className="text-left px-4 py-3 font-medium">{label('Šaltinis', 'Source')}</th>
-                    <th className="text-right px-4 py-3 font-medium">{label('Vizitai', 'Visits')}</th>
-                    <th className="text-right px-4 py-3 font-medium">{label('Užklausos', 'Inquiries')}</th>
-                    <th className="text-right px-4 py-3 font-medium">{label('Konversija', 'Conversion')}</th>
+                    <th className="text-left px-4 py-3 font-medium">Data</th>
+                    <th className="text-left px-4 py-3 font-medium">Šaltinis</th>
+                    <th className="text-right px-4 py-3 font-medium">Vizitai</th>
+                    <th className="text-right px-4 py-3 font-medium">Aplankė kontaktus</th>
+                    <th className="text-right px-4 py-3 font-medium">Kontaktų puslapio pasiekiamumas (%)</th>
+                    <th className="text-right px-4 py-3 font-medium">Telefono paspaudimai</th>
+                    <th className="text-right px-4 py-3 font-medium">El. pašto paspaudimai</th>
+                    <th className="text-right px-4 py-3 font-medium">Užklausos</th>
+                    <th className="text-right px-4 py-3 font-medium">Konversija (%)</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.length === 0 && !loading && (
                     <tr>
-                      <td colSpan={5} className="px-4 py-6 text-center text-therapy-warm-300">
+                      <td colSpan={9} className="px-4 py-6 text-center text-therapy-warm-300">
                         {label('Šiuo laikotarpiu duomenų nėra.', 'No data for this period.')}
                       </td>
                     </tr>
                   )}
-                  {rows.map((r, i) => (
-                    <tr key={`${r.event_day}-${r.source}-${i}`} className="border-b border-therapy-warm-600/20 text-therapy-warm-100">
-                      <td className="px-4 py-2.5 whitespace-nowrap">{r.event_day}</td>
-                      <td className="px-4 py-2.5">{SOURCE_LABELS[r.source]?.[language] ?? r.source}</td>
-                      <td className="px-4 py-2.5 text-right">{r.visits}</td>
-                      <td className="px-4 py-2.5 text-right">{r.inquiries}</td>
-                      <td className="px-4 py-2.5 text-right">{r.conversion_rate}%</td>
-                    </tr>
-                  ))}
+                  {rows.map((r, i) => {
+                    const contactRate = r.visits && Number(r.visits) > 0 && r.contact_page_visits !== null
+                      ? `${((Number(r.contact_page_visits) / Number(r.visits)) * 100).toFixed(1)}%`
+                      : '—';
+                    return (
+                      <tr key={`${r.event_day}-${r.source}-${i}`} className="border-b border-therapy-warm-600/20 text-therapy-warm-100">
+                        <td className="px-4 py-2.5 whitespace-nowrap">{r.event_day}</td>
+                        <td className="px-4 py-2.5">{SOURCE_LABELS[r.source]?.[language] ?? r.source}</td>
+                        <td className="px-4 py-2.5 text-right">{r.visits ?? '—'}</td>
+                        <td className="px-4 py-2.5 text-right">{r.contact_page_visits ?? '—'}</td>
+                        <td className="px-4 py-2.5 text-right">{contactRate}</td>
+                        <td className="px-4 py-2.5 text-right">{r.tel_clicks ?? '—'}</td>
+                        <td className="px-4 py-2.5 text-right">{r.email_clicks ?? '—'}</td>
+                        <td className="px-4 py-2.5 text-right">{r.inquiries ?? '—'}</td>
+                        <td className="px-4 py-2.5 text-right">{r.conversion_rate !== null ? `${r.conversion_rate}%` : '—'}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -470,8 +491,7 @@ export function StatsDashboardPage() {
                   <div key={source} className="flex items-center justify-between px-4 py-2.5 bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm text-sm">
                     <span className="text-therapy-warm-100">{SOURCE_LABELS[source as SourceName]?.[language] ?? source}</span>
                     <span className="text-therapy-warm-300">
-                      {s.visits} {label('vizitai', 'visits')} · {s.inquiries} {label('užklausos', 'inquiries')}
-                      {s.visits > 0 ? ` · ${((s.inquiries / s.visits) * 100).toFixed(1)}%` : ''}
+                      {s.visits} {label('vizitai', 'visits')} · {s.contactPage} {label('kontaktai', 'contact')} · {s.telClicks} tel · {s.emailClicks} {label('el. paštas', 'email')} · {s.inquiries} {label('užklausos', 'inquiries')}
                     </span>
                   </div>
                 ))}

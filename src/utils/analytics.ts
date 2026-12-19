@@ -21,18 +21,25 @@ export const ANALYTICS_SOURCES: AnalyticsSource[] = [
   'other',
 ];
 
+type EventType = 'visit' | 'inquiry' | 'contact_page' | 'tel_click' | 'email_click';
+
 const analyticsEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`;
 
 // Paths never counted as visits, including on refresh. /thank-you is a
 // post-conversion page; /statistika and admin paths are owner-only.
 const EXCLUDED_PATHS = ['/statistika', '/thank-you', '/admin', '/private', '/dashboard'];
 
-// Classified once per visit in memory only. No cookies and no storage: a
+// Paths counted as "reached the contact page" for the funnel.
+const CONTACT_PATHS = ['/kontaktai'];
+
+// Classify once per visit in memory only. No cookies and no storage: a
 // GCLID is detected solely to classify the visit as paid Google traffic;
 // its value is never stored or sent.
 let cachedSource: AnalyticsSource | null = null;
 // One visit-counting decision per page load.
 let visitCounted = false;
+// Funnel events fire at most once per visit per type, in memory.
+const funnelCounted = new Set<string>();
 // Resolved once per page load: a signed-in visitor is the dashboard owner
 // (only the owner can sign in), so their browsing is never counted.
 let ownerExcluded: Promise<boolean> | null = null;
@@ -45,6 +52,11 @@ const supabase = createClient(
 function isExcludedPath(): boolean {
   const p = window.location.pathname;
   return EXCLUDED_PATHS.some((e) => p === e || p.startsWith(`${e}/`));
+}
+
+function isContactPath(): boolean {
+  const p = window.location.pathname;
+  return CONTACT_PATHS.some((c) => p === c || p.startsWith(`${c}/`));
 }
 
 function looksLikeBot(): boolean {
@@ -133,7 +145,7 @@ function getSource(): AnalyticsSource {
   return cachedSource;
 }
 
-function post(type: 'visit' | 'inquiry'): void {
+function post(type: EventType): void {
   try {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
@@ -167,13 +179,51 @@ export function trackVisit(): void {
   }).catch(() => {});
 }
 
+// Contact page reach (Lithuanian and English paths) — counted once per visit
+// even across repeated visits within the same SPA navigation.
+export function trackContactPageView(): void {
+  trackFunnel('contact_page');
+}
+
+export function trackTelClick(): void {
+  trackFunnel('tel_click');
+}
+
+export function trackEmailClick(): void {
+  trackFunnel('email_click');
+}
+
 export function trackInquiry(): void {
+  trackFunnel('inquiry');
+}
+
+function trackFunnel(eventType: EventType): void {
   if (isExcludedPath()) return;
   if (looksLikeBot()) return;
+  if (eventType !== 'inquiry' && funnelCounted.has(eventType)) return;
 
   if (!ownerExcluded) ownerExcluded = isOwner();
   ownerExcluded.then((excluded) => {
     if (excluded) return;
-    post('inquiry');
+    funnelCounted.add(eventType);
+    post(eventType);
   }).catch(() => {});
+}
+
+// Listens globally for telephone and email link clicks, so every existing
+// and future tel:/mailto: link on any page is captured without touching
+// page components. Fires at most once per visit per type (see trackFunnel).
+export function initLinkClickTracking(): void {
+  try {
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      const href = anchor.getAttribute('href') ?? '';
+      if (href.startsWith('tel:')) trackTelClick();
+      else if (href.startsWith('mailto:')) trackEmailClick();
+    });
+  } catch {
+    // tracking must never break the page
+  }
 }

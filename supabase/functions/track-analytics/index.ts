@@ -298,7 +298,9 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const eventType = body.type === 'inquiry' ? 'inquiry' : 'visit';
+    const eventType = ['inquiry', 'contact_page', 'tel_click', 'email_click'].includes(body.type ?? '')
+      ? body.type!
+      : 'visit';
 
     // Prefer the client-classified landing source; fall back to header-based
     // classification for old clients.
