@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@supabase/supabase-js';
+import { useSearchParams } from 'react-router-dom';
 import { BarChart3, LogIn, LogOut, RefreshCw, AlertCircle, KeyRound } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 
@@ -48,6 +49,11 @@ export function StatsDashboardPage() {
   const [error, setError] = useState<string | null>(null);
   const [setupSent, setSetupSent] = useState(false);
   const [setupLoading, setSetupLoading] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const setupToken = searchParams.get('setup');
+  const [setupPassword, setSetupPassword] = useState('');
+  const [setupConfirm, setSetupConfirm] = useState('');
+  const [setupDone, setSetupDone] = useState(false);
 
   const supabase = createClient(
     import.meta.env.VITE_SUPABASE_URL,
@@ -146,6 +152,42 @@ export function StatsDashboardPage() {
     }
   };
 
+  const handleCompleteSetup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    if (setupPassword.length < 8) {
+      setError(language === 'lt' ? 'Slaptažodis turi būti bent 8 simbolių.' : 'The password must be at least 8 characters.');
+      return;
+    }
+    if (setupPassword !== setupConfirm) {
+      setError(language === 'lt' ? 'Slaptažodžiai nesutampa.' : 'The passwords do not match.');
+      return;
+    }
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'complete-owner-setup', token: setupToken, password: setupPassword }),
+        },
+      );
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data || data.ok !== true) {
+        setError(
+          data?.error === 'Link is invalid or expired'
+            ? label('Nuoroda nebegalioja. Prašau paprašyti naujos.", "The link has expired. Please request a new one.')
+            : label('Nepavyko nustatyti slaptažodžio. Pabandykite dar kartą.', 'Failed to set the password. Please try again.'),
+        );
+        return;
+      }
+      setSetupDone(true);
+      setSearchParams({}, { replace: true });
+    } catch {
+      setError(language === 'lt' ? 'Nepavyko nustatyti slaptažodžio. Pabandykite dar kartą.' : 'Failed to set the password. Please try again.');
+    }
+  };
+
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     setSession(null);
@@ -175,6 +217,74 @@ export function StatsDashboardPage() {
 
   const inputClass =
     'w-full rounded-sm bg-therapy-warm-700/60 border border-therapy-warm-600/50 px-4 py-2.5 text-sm text-white placeholder-therapy-warm-400 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60';
+
+  if (setupToken) {
+    return (
+      <div className="min-h-screen bg-therapy-warm-800">
+        <div className="max-w-4xl mx-auto px-6 py-16">
+          <div className="flex items-center gap-3 mb-8">
+            <BarChart3 className="text-therapy-sage-400" size={28} aria-hidden="true" />
+            <h1 className="text-2xl md:text-3xl font-serif text-white font-normal">
+              {label('Svetainės statistika', 'Website statistics')}
+            </h1>
+          </div>
+          {setupDone ? (
+            <div className="max-w-sm space-y-4">
+              <div className="p-3 bg-therapy-sage-900/40 border border-therapy-sage-400/40 rounded-sm" role="status">
+                <p className="text-therapy-sage-100 text-sm">{label('Slaptažodis nustatytas. Dabar galite prisijungti.', 'Password set. You can now sign in.')}</p>
+              </div>
+              <button
+                onClick={() => setSearchParams({}, { replace: true })}
+                className="inline-flex items-center gap-2 bg-therapy-sage-500 text-white px-6 py-2.5 rounded-sm text-sm font-medium hover:bg-therapy-sage-600 transition-colors"
+              >
+                <LogIn size={15} aria-hidden="true" />
+                {label('Prisijungti', 'Sign in')}
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleCompleteSetup} className="max-w-sm space-y-4" noValidate>
+              <p className="text-therapy-warm-200 text-sm mb-2">
+                {label('Sukurkite slaptažodį statistikos skydeliui.', 'Choose a password for the statistics dashboard.')}
+              </p>
+              <input
+                type="password"
+                autoComplete="new-password"
+                placeholder={label('Naujas slaptažodis (bent 8 simboliai)', 'New password (at least 8 characters)')}
+                aria-label={label('Naujas slaptažodis', 'New password')}
+                className={inputClass}
+                value={setupPassword}
+                onChange={(e) => setSetupPassword(e.target.value)}
+                required
+              />
+              <input
+                type="password"
+                autoComplete="new-password"
+                placeholder={label('Pakartokite slaptažodį', 'Repeat the password')}
+                aria-label={label('Pakartokite slaptažodį', 'Repeat the password')}
+                className={inputClass}
+                value={setupConfirm}
+                onChange={(e) => setSetupConfirm(e.target.value)}
+                required
+              />
+              {error && (
+                <div className="flex items-start gap-2 p-3 bg-red-900/30 border border-red-400/40 rounded-sm" role="alert">
+                  <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={15} aria-hidden="true" />
+                  <p className="text-red-100 text-sm">{error}</p>
+                </div>
+              )}
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 bg-therapy-sage-500 text-white px-6 py-2.5 rounded-sm text-sm font-medium hover:bg-therapy-sage-600 transition-colors"
+              >
+                <KeyRound size={15} aria-hidden="true" />
+                {label('Nustatyti slaptažodį', 'Set password')}
+              </button>
+            </form>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-therapy-warm-800">

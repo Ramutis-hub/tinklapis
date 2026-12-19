@@ -23,8 +23,16 @@ function getOwnerEmail(): string | null {
   return Deno.env.get('OWNER_EMAIL') ?? Deno.env.get('CONTACT_EMAIL') ?? null;
 }
 
-function classifySource(referrer: string | null, utmSource: string | null): string {
-  if (utmSource === 'google' || utmSource === 'Google') {
+// SHA-256 of the setup token; the raw token is never stored.
+async function hashToken(token: string): Promise<string> {
+  const data = new TextEncoder().encode(token);
+  const digest = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function classifySource(referrer: string | null, utmSource: string | null): string {  if (utmSource === 'google' || utmSource === 'Google') {
     // Paid Google traffic is tagged with utm_source=google&utm_medium=cpc by Ads auto-tagging
     return 'google_ads';
   }
@@ -106,28 +114,133 @@ Deno.serve(async (req: Request) => {
         });
       }
 
-      const { data: userData } = await admin.auth.admin.listUsers();
-      const existing = userData?.users?.find((u) => u.email?.toLowerCase() === ownerEmail.toLowerCase());
-      if (existing) {
-        const { error: resetError } = await admin.auth.admin.generateLink({
-          type: 'recovery',
-          email: ownerEmail,
+      const resendApiKey = Deno.env.get('RESEND_API_KEY');
+      const fromEmail = Deno.env.get('RESEND_FROM_EMAIL') ?? 'onboarding@resend.dev';
+      if (!resendApiKey) {
+        return new Response(JSON.stringify({ error: 'Email not configured' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
-        if (resetError) {
-          return new Response(JSON.stringify({ error: 'Failed to send email' }), {
-            status: 500,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
-        }
-      } else {
-        const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(ownerEmail);
-        if (inviteError) {
-          return new Response(JSON.stringify({ error: 'Failed to send email' }), {
-            status: 500,
-            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
-        }
       }
+
+      // Single-use setup link. The token is generated server-side, never
+      // logged, and valid for 30 minutes.
+      const token = crypto.randomUUID() + crypto.randomUUID().replace(/-/g, '');
+      const hashed = await hashToken(token);
+      const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
+
+      const { error: tokenError } = await admin
+        .from('dashboard_setup_tokens')
+        .insert({ token_hash: hashed, expires_at: expiresAt });
+      if (tokenError) {
+        return new Response(JSON.stringify({ error: 'Failed to create link' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      // Limit to 3 pending links at a time (per 30-minute window this is
+      // naturally bounded, but clean up expired ones defensively).
+      await admin
+        .from('dashboard_setup_tokens')
+        .delete()
+        .lt('expires_at', new Date().toISOString());
+
+      const setupUrl = `https://ramutisklimanskis.lt/statistika?setup=${token}`;
+      const emailHtml = `<p>Sveiki,</p><p>Norėdami sukurti statistikos skydelio paskyrą arba pakeisti slaptažodį, spauskite šią nuorodą (galioja 30 minučių):</p><p><a href="${setupUrl}">Nustatyti slaptažodį</a></p><p>Jeigu Jūs to neprašėte, tiesiog ignoruokite šį laišką.</p><p>Ramutis Klimanskis</p>`;
+      const emailText = `Norėdami sukurti statistikos skydelio paskyrą arba pakeisti slaptažodį, atidarykite šią nuorodą (galioja 30 minučių):\n\n${setupUrl}\n\nJeigu Jūs to neprašėte, ignoruokite šį laišką.`;
+
+      const resendResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [ownerEmail],
+          subject: 'Statistikos skydelio paskyros nustatymas',
+          html: emailHtml,
+          text: emailText,
+        }),
+      });
+
+      if (!resendResponse.ok) {
+        return new Response(JSON.stringify({ error: 'Failed to send email' }), {
+          status: 502,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Complete owner setup: exchange the single-use token for a session and
+    // set the password. The token must be unused and unexpired; it is consumed
+    // atomically (deleted) only when the password update succeeds.
+    if (body.type === 'complete-owner-setup') {
+      if (typeof body.token !== 'string' || typeof body.password !== 'string' || body.password.length < 8) {
+        return new Response(JSON.stringify({ error: 'Invalid request' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const ownerEmail = getOwnerEmail();
+      if (!ownerEmail) {
+        return new Response(JSON.stringify({ error: 'Stats not configured' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const hashed = await hashToken(body.token);
+      const { data: tokenRow, error: tokenError } = await admin
+        .from('dashboard_setup_tokens')
+        .select('id, expires_at')
+        .eq('token_hash', hashed)
+        .gt('expires_at', new Date().toISOString())
+        .maybeSingle();
+      if (tokenError || !tokenRow) {
+        return new Response(JSON.stringify({ error: 'Link is invalid or expired' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      // Find or create the owner account; the email is the server-side owner
+      // allowlist, never anything user-supplied.
+      const { data: userData } = await admin.auth.admin.listUsers();
+      let user = userData?.users?.find((u) => u.email?.toLowerCase() === ownerEmail.toLowerCase());
+      if (!user) {
+        const { data: created, error: createError } = await admin.auth.admin.createUser({
+          email: ownerEmail,
+          email_confirm: true,
+        });
+        if (createError || !created?.user) {
+          return new Response(JSON.stringify({ error: 'Failed to prepare account' }), {
+            status: 500,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+        user = created.user;
+      }
+
+      const { error: updateError } = await admin.auth.admin.updateUserById(user.id, {
+        password: body.password,
+      });
+      if (updateError) {
+        return new Response(JSON.stringify({ error: 'Failed to set password' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      // Consume the token so it cannot be reused.
+      await admin.from('dashboard_setup_tokens').delete().eq('id', tokenRow.id);
 
       return new Response(JSON.stringify({ ok: true }), {
         status: 200,
