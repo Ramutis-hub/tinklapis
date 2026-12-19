@@ -20,7 +20,6 @@ import { NotFoundPage } from './pages/NotFoundPage';
 function VisitTracker() {
   const location = useLocation();
   useEffect(() => {
-    if (location.pathname === '/thank-you') return;
     trackVisit();
   }, [location.pathname]);
   return null;

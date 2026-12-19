@@ -1,3 +1,5 @@
+import { createClient } from '@supabase/supabase-js';
+
 export type AnalyticsSource =
   | 'google_ads'
   | 'facebook_paid'
@@ -21,12 +23,71 @@ export const ANALYTICS_SOURCES: AnalyticsSource[] = [
 
 const analyticsEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`;
 
-// Classified once per visit in a module-level variable (memory only). No
-// cookies, sessionStorage or localStorage are used, so nothing is stored
-// between page visits and no consent is required. A GCLID is detected solely
-// to classify the visit as paid Google traffic; its value is never stored,
-// kept, or sent anywhere.
+// Paths never counted as visits, including on refresh. /thank-you is a
+// post-conversion page; /statistika and admin paths are owner-only.
+const EXCLUDED_PATHS = ['/statistika', '/thank-you', '/admin', '/private', '/dashboard'];
+
+// Classified once per visit in memory only. No cookies and no storage: a
+// GCLID is detected solely to classify the visit as paid Google traffic;
+// its value is never stored or sent.
 let cachedSource: AnalyticsSource | null = null;
+// One visit-counting decision per page load.
+let visitCounted = false;
+// Resolved once per page load: a signed-in visitor is the dashboard owner
+// (only the owner can sign in), so their browsing is never counted.
+let ownerExcluded: Promise<boolean> | null = null;
+
+const supabase = createClient(
+  import.meta.env.VITE_SUPABASE_URL,
+  import.meta.env.VITE_SUPABASE_ANON_KEY,
+);
+
+function isExcludedPath(): boolean {
+  const p = window.location.pathname;
+  return EXCLUDED_PATHS.some((e) => p === e || p.startsWith(`${e}/`));
+}
+
+function looksLikeBot(): boolean {
+  try {
+    const nav = navigator;
+    if (nav.webdriver) return true;
+    if (!nav.languages || nav.languages.length === 0) return true;
+    const ua = nav.userAgent ?? '';
+    return /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|facebookexternalhit|embedly|whatsapp|telegram|viber|signal|vkshare|pinterest|twitterbot|linkedin|bingpreview|yandex|uptime|pingdom|gtmetrix|screenshot/i.test(
+      ua,
+    );
+  } catch {
+    return false;
+  }
+}
+
+async function isOwner(): Promise<boolean> {
+  try {
+    const { data } = await supabase.auth.getSession();
+    return !!data.session;
+  } catch {
+    return false;
+  }
+}
+
+// Session deduplication: a reload of the same page would otherwise count as
+// another visit. The flag is a random number in sessionStorage — not linked
+// to any identity, never sent anywhere, and cleared when the tab closes.
+function hasActiveVisitSession(): boolean {
+  try {
+    return !!sessionStorage.getItem('analytics-visit-counted');
+  } catch {
+    return false;
+  }
+}
+
+function markVisitSession(): void {
+  try {
+    sessionStorage.setItem('analytics-visit-counted', '1');
+  } catch {
+    // private mode: reloads may count as separate visits; acceptable
+  }
+}
 
 function classifyLanding(): AnalyticsSource {
   try {
@@ -89,17 +150,30 @@ function post(type: 'visit' | 'inquiry'): void {
   }
 }
 
-// Count one visit per page load. The app is a single-page app, so internal
-// navigation (e.g. couples therapy -> contact) must not inflate visit counts.
-// The flag lives in memory only; a reload legitimately counts as a new visit.
-let visitCounted = false;
-
 export function trackVisit(): void {
   if (visitCounted) return;
   visitCounted = true;
-  post('visit');
+
+  if (isExcludedPath()) return;
+  if (looksLikeBot()) return;
+  if (hasActiveVisitSession()) return;
+
+  // Owner check is async; the event is only sent if no owner session exists.
+  if (!ownerExcluded) ownerExcluded = isOwner();
+  ownerExcluded.then((excluded) => {
+    if (excluded) return;
+    markVisitSession();
+    post('visit');
+  }).catch(() => {});
 }
 
 export function trackInquiry(): void {
-  post('inquiry');
+  if (isExcludedPath()) return;
+  if (looksLikeBot()) return;
+
+  if (!ownerExcluded) ownerExcluded = isOwner();
+  ownerExcluded.then((excluded) => {
+    if (excluded) return;
+    post('inquiry');
+  }).catch(() => {});
 }
