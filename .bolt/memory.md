@@ -2,29 +2,32 @@
 
 ## Product intent & audience
 
-- Multilingual (Lithuanian + English) therapy/consultation website built with Vite + React; content is shown in both languages with parallel, aligned text.
-- Services include individual and couples therapy, offered in-person and remotely.
-- Client-requested policy content (cancellation terms) indicates the site serves as a professional practice presence where clients book consultations.
+- Multilingual (Lithuanian + English) psychotherapy practice website (ramutisklimanskis.lt) built with Vite + React; individual and couples therapy, in-person and remote.
+- Site now also serves as the landing/measurement surface for upcoming Google Ads Search campaigns; primary goal is genuine individual and couples therapy inquiries.
 
 ## Brand personality & voice
 
-- Warm, empathetic, professional tone (e.g., acknowledging that circumstances change before stating policy rules).
-- Policy copy is formal but compassionate; bilingual texts are kept semantically equivalent.
+- Warm, empathetic, professional; bilingual copy kept semantically equivalent.
+- Professional identity, prices, qualifications, address, and 48-hour cancellation policy are explicitly preserved (owner-mandated).
 
 ## Visual design & UX direction
 
-- Built with JSX + Tailwind CSS, Lucide React icons, Unsplash stock images (per global instructions in `.bolt/prompt`).
-- Multi-paragraph content blocks (split on blank lines) render as separate, properly spaced paragraphs — avoid cramped/squeezed text blocks.
-- Same policy content appears in multiple places (contact page, couples therapy page, homepage contact section) and must be kept consistent across them.
-- Build is expected to pass after content changes (verified via successful build).
+- JSX + Tailwind CSS, Lucide React icons, Unsplash stock images (per `.bolt/prompt`).
+- Mobile header now includes an always-visible small "Contact" button next to the menu button; couples therapy page ends with a prominent booking CTA.
+- Multi-paragraph content blocks render as separate spaced paragraphs; policy text shared across contact, couples, and homepage sections via a single shared rendering logic.
+- Site deliberately has no cookie banner: no third-party trackers are installed, so none is required — avoid adding consent-tooling UI unless trackers are approved.
 
 ## Decisions, constraints & rationale
 
-- Cancellation policy (current content): clients must notify at least 48 hours before a scheduled consultation; full fee applies for no-shows or cancellations under 48 hours; applies to individual and couples therapy, in-person and remote.
-- Policy text is maintained in parallel LT/EN versions and must stay aligned when edited.
-- Single shared rendering logic splits policy text into paragraphs so long two-paragraph copy displays well everywhere.
+- Contact form at /kontaktai: redirects to /thank-you only after server-side email confirmation; duplicate submissions blocked ~10 min (duplicates redirect straight to thank-you); honeypot spam trap; server-side field validation; rate limit 5 submissions/hour/visitor; no client data in URLs. Email delivery path untouched.
+- /thank-you has noindex meta and is blocked in robots.txt.
+- Privacy-first analytics: first-party aggregate stats only; channel attribution (Google Ads, Facebook, Instagram, organic) captured client-side at landing time and sent with analytics events (URL/referrer-based attribution was broken — always "direct" — now fixed and live-verified). No Enhanced Conversions, remarketing, Customer Match, or third-party conversion tags without explicit approval; no sensitive data (names, emails, phones, therapy choices, message contents) leaves the site.
+- Google Ads setup note: enable auto-tagging so landing URLs carry gclid; database inquiry count is the source of truth; in-interface Ads conversions would require a tag (approval needed).
+- Test rows were inserted to verify attribution (google_ads inquiry, organic visit) and deleted so counts start clean.
+- Backup created before changes; nothing published and no ads activated — awaiting owner approval.
 
 ## Open questions & assumptions
 
-- Assumed the couples therapy page intentionally shows only part of the policy earlier; now updated to render full text — confirm this matches design intent.
-- Whether other pages/features (e.g., booking flow) should reference or enforce the 48-hour policy is unresolved.
+- Whether in-interface Google Ads conversion visibility (requiring a tag) will be requested later.
+- Whether a booking flow or other pages should reference/enforce the 48-hour policy.
+- Assumed couples therapy page intentionally showed partial policy earlier; now renders full text — confirm design intent.
