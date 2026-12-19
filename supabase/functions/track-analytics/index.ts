@@ -6,7 +6,22 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Client-Info, Apikey',
 };
 
-const VALID_SOURCES = ['google_ads', 'facebook', 'instagram', 'organic', 'direct'];
+const VALID_SOURCES = [
+  'google_ads',
+  'facebook_paid',
+  'instagram_paid',
+  'facebook_organic',
+  'instagram_organic',
+  'organic',
+  'direct',
+];
+
+// Only this account may read statistics. Uses OWNER_EMAIL if set, otherwise
+// falls back to the practice's own CONTACT_EMAIL. Requests from any other
+// account get 403.
+function getOwnerEmail(): string | null {
+  return Deno.env.get('OWNER_EMAIL') ?? Deno.env.get('CONTACT_EMAIL') ?? null;
+}
 
 function classifySource(referrer: string | null, utmSource: string | null): string {
   if (utmSource === 'google' || utmSource === 'Google') {
@@ -15,17 +30,16 @@ function classifySource(referrer: string | null, utmSource: string | null): stri
   }
   if (utmSource) {
     const s = utmSource.toLowerCase();
-    if (s.includes('facebook')) return 'facebook';
-    if (s.includes('instagram')) return 'instagram';
+    if (s.includes('facebook')) return 'facebook_paid';
+    if (s.includes('instagram')) return 'instagram_paid';
     if (s.includes('google')) return 'google_ads';
     return 'other';
   }
   if (referrer) {
     const r = referrer.toLowerCase();
     if (r.includes('google.')) return 'organic';
-    if (r.includes('facebook.')) return 'facebook';
-    if (r.includes('instagram.')) return 'instagram';
-    if (r.includes('t.co') || r.includes('twitter.')) return 'other';
+    if (r.includes('facebook.')) return 'facebook_organic';
+    if (r.includes('instagram.')) return 'instagram_organic';
     if (r.startsWith('https://ramutisklimanskis.lt')) return 'direct';
     return 'other';
   }
@@ -63,6 +77,66 @@ Deno.serve(async (req: Request) => {
       });
     }
 
+    const supabaseUrl = Deno.env.get('SUPABASE_URL');
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    if (!supabaseUrl || !serviceKey) {
+      return new Response(JSON.stringify({ error: 'Server configuration error' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    const admin = createClient(supabaseUrl, serviceKey);
+
+    // Statistics mode: verified owner session required.
+    if (body.type === 'get-stats') {
+      const ownerEmail = getOwnerEmail();
+      if (!ownerEmail) {
+        return new Response(JSON.stringify({ error: 'Stats not configured' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const authHeader = req.headers.get('Authorization') ?? '';
+      const accessToken = authHeader.replace(/^Bearer\s+/i, '').trim();
+      if (!accessToken) {
+        return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+          status: 401,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const { data: userData, error: userError } = await admin.auth.getUser(accessToken);
+      const user = userData?.user;
+      if (userError || !user || user.email?.toLowerCase() !== ownerEmail.toLowerCase()) {
+        return new Response(JSON.stringify({ error: 'Forbidden' }), {
+          status: 403,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      let fromDay = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      let toDay = new Date().toISOString().slice(0, 10);
+      if (typeof body.from === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.from)) fromDay = body.from;
+      if (typeof body.to === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(body.to)) toDay = body.to;
+
+      const { data, error } = await admin.rpc('get_analytics_summary', {
+        from_day: fromDay,
+        to_day: toDay,
+      });
+      if (error) {
+        return new Response(JSON.stringify({ error: 'Failed to load statistics' }), {
+          status: 500,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      return new Response(JSON.stringify({ ok: true, from: fromDay, to: toDay, rows: data ?? [] }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const eventType = body.type === 'inquiry' ? 'inquiry' : 'visit';
 
     // Prefer the client-classified landing source; fall back to header-based
@@ -75,16 +149,6 @@ Deno.serve(async (req: Request) => {
         ? body.source
         : classifySource(referrer, utmSource);
 
-    const supabaseUrl = Deno.env.get('SUPABASE_URL');
-    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    if (!supabaseUrl || !serviceKey) {
-      return new Response(JSON.stringify({ error: 'Server configuration error' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-
-    const admin = createClient(supabaseUrl, serviceKey);
     const { error } = await admin.rpc('increment_analytics_event', {
       p_source: source,
       p_type: eventType,

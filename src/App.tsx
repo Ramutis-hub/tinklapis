@@ -14,6 +14,7 @@ import { ArticlePage } from './pages/ArticlePage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { ThankYouPage } from './pages/ThankYouPage';
+import { StatsDashboardPage } from './pages/StatsDashboardPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function VisitTracker() {
@@ -44,6 +45,7 @@ export function App() {
             <Route path="/apie-mane" element={<AboutPage />} />
             <Route path="/kontaktai" element={<ContactPage />} />
             <Route path="/thank-you" element={<ThankYouPage />} />
+            <Route path="/statistika" element={<StatsDashboardPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

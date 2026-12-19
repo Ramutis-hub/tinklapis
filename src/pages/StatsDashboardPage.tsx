@@ -1,0 +1,328 @@
+import { useEffect, useState } from 'react';
+import { createClient } from '@supabase/supabase-js';
+import { BarChart3, LogIn, LogOut, RefreshCw, AlertCircle } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
+
+type SourceName =
+  | 'google_ads'
+  | 'facebook_paid'
+  | 'instagram_paid'
+  | 'facebook_organic'
+  | 'instagram_organic'
+  | 'organic'
+  | 'direct'
+  | 'other';
+
+interface SummaryRow {
+  event_day: string;
+  source: SourceName;
+  visits: number;
+  inquiries: number;
+  conversion_rate: number;
+}
+
+const SOURCE_LABELS: Record<SourceName, { lt: string; en: string }> = {
+  google_ads: { lt: 'Google Ads (mokama)', en: 'Google Ads (paid)' },
+  facebook_paid: { lt: 'Facebook (mokama)', en: 'Facebook (paid)' },
+  instagram_paid: { lt: 'Instagram (mokama)', en: 'Instagram (paid)' },
+  facebook_organic: { lt: 'Facebook (organinė)', en: 'Facebook (organic)' },
+  instagram_organic: { lt: 'Instagram (organinė)', en: 'Instagram (organic)' },
+  organic: { lt: 'Google paieška (organinė)', en: 'Google search (organic)' },
+  direct: { lt: 'Tiesioginiai / kiti', en: 'Direct / other' },
+  other: { lt: 'Kita', en: 'Other' },
+};
+
+function isoDaysAgo(days: number): string {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+export function StatsDashboardPage() {
+  const { language } = useLanguage();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [session, setSession] = useState<{ access_token: string } | null>(null);
+  const [rows, setRows] = useState<SummaryRow[]>([]);
+  const [from, setFrom] = useState(isoDaysAgo(29));
+  const [to, setTo] = useState(isoDaysAgo(0));
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const supabase = createClient(
+    import.meta.env.VITE_SUPABASE_URL,
+    import.meta.env.VITE_SUPABASE_ANON_KEY,
+  );
+
+  const loadStats = async (token: string, fromDate: string, toDate: string) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ type: 'get-stats', from: fromDate, to: toDate }),
+        },
+      );
+      if (response.status === 403) {
+        setError(language === 'lt' ? 'Prieiga leista tik savininkui.' : 'Access is limited to the owner.');
+        return;
+      }
+      if (!response.ok) {
+        setError(language === 'lt' ? 'Nepavyko įkelti statistikos.' : 'Failed to load statistics.');
+        return;
+      }
+      const data = await response.json();
+      if (!data || !Array.isArray(data.rows)) {
+        setError(language === 'lt' ? 'Nepavyko įkelti statistikos.' : 'Failed to load statistics.');
+        return;
+      }
+      setRows(data.rows);
+    } catch {
+      setError(language === 'lt' ? 'Nepavyko įkelti statistikos.' : 'Failed to load statistics.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      const s = data.session;
+      if (s) {
+        setSession({ access_token: s.access_token });
+        loadStats(s.access_token, from, to);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    const { data, error: signInError } = await supabase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+    if (signInError || !data.session) {
+      setError(language === 'lt' ? 'Neteisingas el. paštas arba slaptažodis.' : 'Incorrect email or password.');
+      return;
+    }
+    setSession({ access_token: data.session.access_token });
+    loadStats(data.session.access_token, from, to);
+  };
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    setSession(null);
+    setRows([]);
+    setEmail('');
+    setPassword('');
+  };
+
+  const totals = rows.reduce(
+    (acc, r) => ({
+      visits: acc.visits + Number(r.visits),
+      inquiries: acc.inquiries + Number(r.inquiries),
+    }),
+    { visits: 0, inquiries: 0 },
+  );
+
+  const bySource = Object.entries(
+    rows.reduce<Record<string, { visits: number; inquiries: number }>>((acc, r) => {
+      if (!acc[r.source]) acc[r.source] = { visits: 0, inquiries: 0 };
+      acc[r.source].visits += Number(r.visits);
+      acc[r.source].inquiries += Number(r.inquiries);
+      return acc;
+    }, {}),
+  ).sort((a, b) => b[1].inquiries - a[1].inquiries || b[1].visits - a[1].visits);
+
+  const label = (lt: string, en: string) => (language === 'lt' ? lt : en);
+
+  const inputClass =
+    'w-full rounded-sm bg-therapy-warm-700/60 border border-therapy-warm-600/50 px-4 py-2.5 text-sm text-white placeholder-therapy-warm-400 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60';
+
+  return (
+    <div className="min-h-screen bg-therapy-warm-800">
+      <div className="max-w-4xl mx-auto px-6 py-16">
+        <div className="flex items-center gap-3 mb-8">
+          <BarChart3 className="text-therapy-sage-400" size={28} aria-hidden="true" />
+          <h1 className="text-2xl md:text-3xl font-serif text-white font-normal">
+            {label('Svetainės statistika', 'Website statistics')}
+          </h1>
+        </div>
+
+        {!session ? (
+          <form onSubmit={handleSignIn} className="max-w-sm space-y-4" noValidate>
+            <p className="text-therapy-warm-200 text-sm mb-6">
+              {label(
+                'Šis puslapis skirtas tik svetainės savininkui. Prisijunkite, kad pamatytumėte apibendrintą lankomumo ir užklausų statistiką.',
+                'This page is for the website owner only. Sign in to see aggregate visit and inquiry statistics.',
+              )}
+            </p>
+            <input
+              type="email"
+              autoComplete="email"
+              placeholder={label('El. paštas', 'Email')}
+              aria-label={label('El. paštas', 'Email')}
+              className={inputClass}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+            <input
+              type="password"
+              autoComplete="current-password"
+              placeholder={label('Slaptažodis', 'Password')}
+              aria-label={label('Slaptažodis', 'Password')}
+              className={inputClass}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+            {error && (
+              <div className="flex items-start gap-2 p-3 bg-red-900/30 border border-red-400/40 rounded-sm" role="alert">
+                <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={15} aria-hidden="true" />
+                <p className="text-red-100 text-sm">{error}</p>
+              </div>
+            )}
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 bg-therapy-sage-500 text-white px-6 py-2.5 rounded-sm text-sm font-medium hover:bg-therapy-sage-600 transition-colors disabled:opacity-60"
+              disabled={loading}
+            >
+              <LogIn size={15} aria-hidden="true" />
+              {label('Prisijungti', 'Sign in')}
+            </button>
+          </form>
+        ) : (
+          <div className="space-y-8">
+            <div className="flex flex-wrap items-end gap-3">
+              <div>
+                <label htmlFor="stats-from" className="block text-therapy-warm-300 text-xs mb-1">
+                  {label('Nuo', 'From')}
+                </label>
+                <input
+                  id="stats-from"
+                  type="date"
+                  className={`${inputClass} w-auto`}
+                  value={from}
+                  onChange={(e) => setFrom(e.target.value)}
+                />
+              </div>
+              <div>
+                <label htmlFor="stats-to" className="block text-therapy-warm-300 text-xs mb-1">
+                  {label('Iki', 'To')}
+                </label>
+                <input
+                  id="stats-to"
+                  type="date"
+                  className={`${inputClass} w-auto`}
+                  value={to}
+                  onChange={(e) => setTo(e.target.value)}
+                />
+              </div>
+              <button
+                onClick={() => loadStats(session.access_token, from, to)}
+                className="inline-flex items-center gap-2 bg-therapy-sage-500 text-white px-4 py-2.5 rounded-sm text-sm font-medium hover:bg-therapy-sage-600 transition-colors"
+                disabled={loading}
+              >
+                <RefreshCw size={14} className={loading ? 'animate-spin' : ''} aria-hidden="true" />
+                {label('Atnaujinti', 'Refresh')}
+              </button>
+              <button
+                onClick={handleSignOut}
+                className="inline-flex items-center gap-2 border border-therapy-warm-600/50 text-therapy-warm-200 px-4 py-2.5 rounded-sm text-sm hover:bg-therapy-warm-700/50 transition-colors"
+              >
+                <LogOut size={14} aria-hidden="true" />
+                {label('Atsijungti', 'Sign out')}
+              </button>
+            </div>
+
+            {error && (
+              <div className="flex items-start gap-2 p-3 bg-red-900/30 border border-red-400/40 rounded-sm" role="alert">
+                <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={15} aria-hidden="true" />
+                <p className="text-red-100 text-sm">{error}</p>
+              </div>
+            )}
+
+            <div className="grid grid-cols-3 gap-4">
+              {[
+                { label: label('Vizitai', 'Visits'), value: totals.visits },
+                { label: label('Užklausos', 'Inquiries'), value: totals.inquiries },
+                {
+                  label: label('Konversija', 'Conversion'),
+                  value: totals.visits > 0 ? `${((totals.inquiries / totals.visits) * 100).toFixed(1)}%` : '—',
+                },
+              ].map((card) => (
+                <div key={card.label} className="p-4 bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm text-center">
+                  <p className="text-therapy-warm-300 text-xs mb-1">{card.label}</p>
+                  <p className="text-white text-xl md:text-2xl font-medium">{card.value}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="overflow-x-auto bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-therapy-warm-600/40 text-therapy-warm-300 text-xs">
+                    <th className="text-left px-4 py-3 font-medium">{label('Data', 'Date')}</th>
+                    <th className="text-left px-4 py-3 font-medium">{label('Šaltinis', 'Source')}</th>
+                    <th className="text-right px-4 py-3 font-medium">{label('Vizitai', 'Visits')}</th>
+                    <th className="text-right px-4 py-3 font-medium">{label('Užklausos', 'Inquiries')}</th>
+                    <th className="text-right px-4 py-3 font-medium">{label('Konversija', 'Conversion')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.length === 0 && !loading && (
+                    <tr>
+                      <td colSpan={5} className="px-4 py-6 text-center text-therapy-warm-300">
+                        {label('Šiuo laikotarpiu duomenų nėra.', 'No data for this period.')}
+                      </td>
+                    </tr>
+                  )}
+                  {rows.map((r, i) => (
+                    <tr key={`${r.event_day}-${r.source}-${i}`} className="border-b border-therapy-warm-600/20 text-therapy-warm-100">
+                      <td className="px-4 py-2.5 whitespace-nowrap">{r.event_day}</td>
+                      <td className="px-4 py-2.5">{SOURCE_LABELS[r.source]?.[language] ?? r.source}</td>
+                      <td className="px-4 py-2.5 text-right">{r.visits}</td>
+                      <td className="px-4 py-2.5 text-right">{r.inquiries}</td>
+                      <td className="px-4 py-2.5 text-right">{r.conversion_rate}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <h2 className="text-therapy-warm-200 text-sm font-medium mb-3">{label('Iš viso pagal šaltinį', 'Totals by source')}</h2>
+              <div className="space-y-2">
+                {bySource.length === 0 && !loading && (
+                  <p className="text-therapy-warm-300 text-sm">{label('Duomenų nėra.', 'No data.')}</p>
+                )}
+                {bySource.map(([source, s]) => (
+                  <div key={source} className="flex items-center justify-between px-4 py-2.5 bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm text-sm">
+                    <span className="text-therapy-warm-100">{SOURCE_LABELS[source as SourceName]?.[language] ?? source}</span>
+                    <span className="text-therapy-warm-300">
+                      {s.visits} {label('vizitai', 'visits')} · {s.inquiries} {label('užklausos', 'inquiries')}
+                      {s.visits > 0 ? ` · ${((s.inquiries / s.visits) * 100).toFixed(1)}%` : ''}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <p className="text-therapy-warm-400 text-xs leading-relaxed">
+              {label(
+                'Ši statistika renkama be slapukų ir be jokių asmens duomenų – saugomi tik bendri dienos skaičiai pagal reklamacijos šaltinį.',
+                'This statistics is collected without cookies and without any personal data – only anonymous daily counts per advertising source are stored.',
+              )}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

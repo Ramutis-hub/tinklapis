@@ -1,50 +1,75 @@
-export type AnalyticsSource = 'google_ads' | 'facebook' | 'instagram' | 'organic' | 'direct' | 'other';
+export type AnalyticsSource =
+  | 'google_ads'
+  | 'facebook_paid'
+  | 'instagram_paid'
+  | 'facebook_organic'
+  | 'instagram_organic'
+  | 'organic'
+  | 'direct'
+  | 'other';
 
-const STORAGE_KEY = 'traffic-source';
+export const ANALYTICS_SOURCES: AnalyticsSource[] = [
+  'google_ads',
+  'facebook_paid',
+  'instagram_paid',
+  'facebook_organic',
+  'instagram_organic',
+  'organic',
+  'direct',
+  'other',
+];
+
 const analyticsEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`;
+
+// Classified once per visit in a module-level variable (memory only). No
+// cookies, sessionStorage or localStorage are used, so nothing is stored
+// between page visits and no consent is required. A GCLID is detected solely
+// to classify the visit as paid Google traffic; its value is never stored,
+// kept, or sent anywhere.
+let cachedSource: AnalyticsSource | null = null;
 
 function classifyLanding(): AnalyticsSource {
   try {
     const params = new URLSearchParams(window.location.search);
     const utm = params.get('utm_source') ?? '';
-    const medium = (params.get('utm_medium') ?? '').toLowerCase();
+    const utmMedium = (params.get('utm_medium') ?? '').toLowerCase();
+    const isPaidMedium = ['cpc', 'ppc', 'paidsearch', 'paid'].includes(utmMedium);
     const referrer = document.referrer;
+
+    if (params.has('gclid') || params.has('wbraid') || params.has('gbraid')) return 'google_ads';
 
     if (utm) {
       const s = utm.toLowerCase();
-      if (s.includes('facebook')) return 'facebook';
-      if (s.includes('instagram')) return 'instagram';
-      if (s.includes('google')) return medium === 'cpc' || medium === 'ppc' || medium === 'paidsearch' ? 'google_ads' : 'organic';
+      if (s.includes('facebook') || s.includes('fb')) {
+        return isPaidMedium ? 'facebook_paid' : 'facebook_organic';
+      }
+      if (s.includes('instagram') || s.includes('ig')) {
+        return isPaidMedium ? 'instagram_paid' : 'instagram_organic';
+      }
+      if (s.includes('google')) return isPaidMedium ? 'google_ads' : 'organic';
       return 'other';
     }
+
     if (referrer) {
       const r = referrer.toLowerCase();
-      if (r.includes('google.') && medium === 'cpc') return 'google_ads';
+      if (r.includes('facebook.com') || r.includes('fb.com') || r.includes('m.facebook.com')) {
+        return 'facebook_organic';
+      }
+      if (r.includes('instagram.com')) return 'instagram_organic';
       if (r.includes('google.')) return 'organic';
-      if (r.includes('facebook.')) return 'facebook';
-      if (r.includes('instagram.')) return 'instagram';
-      if (r.startsWith('https://ramutisklimanskis.lt') || r.startsWith('http://ramutisklimanskis.lt')) return 'direct';
+      if (r.includes('ramutisklimanskis.lt')) return 'direct';
       return 'other';
     }
+
     return 'direct';
   } catch {
     return 'direct';
   }
 }
 
-// Ad tags land on a marketing URL; the source must be remembered from that
-// moment because the browser sends neither URL params nor cross-origin
-// referrers on later requests (e.g. the inquiry event on /thank-you).
 function getSource(): AnalyticsSource {
-  try {
-    const cached = sessionStorage.getItem(STORAGE_KEY);
-    if (cached) return cached as AnalyticsSource;
-    const source = classifyLanding();
-    sessionStorage.setItem(STORAGE_KEY, source);
-    return source;
-  } catch {
-    return 'direct';
-  }
+  if (!cachedSource) cachedSource = classifyLanding();
+  return cachedSource;
 }
 
 function post(type: 'visit' | 'inquiry'): void {
