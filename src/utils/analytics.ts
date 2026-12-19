@@ -89,7 +89,14 @@ function post(type: 'visit' | 'inquiry'): void {
   }
 }
 
+// Count one visit per page load. The app is a single-page app, so internal
+// navigation (e.g. couples therapy -> contact) must not inflate visit counts.
+// The flag lives in memory only; a reload legitimately counts as a new visit.
+let visitCounted = false;
+
 export function trackVisit(): void {
+  if (visitCounted) return;
+  visitCounted = true;
   post('visit');
 }
 
