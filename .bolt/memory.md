@@ -2,7 +2,7 @@
 
 ## Product intent & audience
 
-- Multilingual (Lithuanian + English) psychotherapy practice website (ramutisklimanskis.lt; published live at ramutisklimanskis.eu) built with Vite + React; individual and couples therapy, in-person and remote.
+- Multilingual (Lithuanian + English) psychotherapy practice website (ramutisklimanskis.lt — confirmed primary domain) built with Vite + React; individual and couples therapy, in-person and remote.
 - Site is the landing/measurement surface for upcoming Google Ads Search campaigns; primary goal is genuine individual and couples therapy inquiries.
 - Private statistics dashboard at `/statistika` for the owner: totals plus per-day, per-source results (visits, successful inquiries, conversion rate) with date-range picker.
 
@@ -21,21 +21,22 @@
 
 ## Decisions, constraints & rationale
 
+- **Primary domain is ramutisklimanskis.lt — never change domain, existing SEO settings, or canonical URLs (owner instruction).** Site verified live on .lt: www redirects to it, deployed build matches project build; dashboard and attribution confirmed working from .lt origin (test event reached stats; unauthorized dashboard read refused; test rows deleted, counters at zero).
+- Canonical and share tags point to `https://ramutisklimanskis.lt`; `/thank-you` absent from sitemap on .lt.
+- **Confirmed Google Ads landing URLs:** final URL `https://ramutisklimanskis.lt/` (or `https://ramutisklimanskis.lt/poru-terapija` for couples campaigns). Never use .eu in ads; keep auto-tagging enabled so gclid lands in URLs.
 - Contact form at /kontaktai: redirects to /thank-you only after server-side email confirmation; duplicate submissions blocked ~10 min (timestamp in storage — a plain number, no identifiers); honeypot spam trap; server-side field validation; rate limit 5 submissions/hour/visitor; no client data in URLs. Email delivery path untouched.
-- SEO final state: robots.txt block on `/thank-you` removed (owner request); noindex meta retained; `/thank-you` absent from sitemap.
-- Privacy-first analytics: first-party aggregate counts only; attribution captured client-side at landing and held in memory for the visit. **Storage model: memory-only per page view — no cookies, sessionStorage, localStorage, or browser storage for attribution.** Only browser storage site-wide: duplicate-submission timestamp and language preference. GCLID read only to recognise a paid Google click; never stored, sent, or linked to inquiries. 8 source classifications (paid vs organic Facebook/Instagram counted separately; invalid values → "other").
-- GDPR/Lithuanian ePrivacy: consent applies to device storage/access; none used for attribution, so no banner. Any future third-party tag requires a consent banner and explicit owner approval. No Enhanced Conversions, remarketing, Customer Match, or third-party conversion tags without approval; no sensitive data leaves the site.
-- Dashboard security: `/statistika` requires sign-in; `get-stats` edge function responds only to the owner account email (`OWNER_EMAIL` secret, falling back to practice contact email); unauthenticated requests rejected 403 (verified).
-- SPA visit-counting fix: internal navigation previously counted extra visits (deflating conversion rate); now one visit = one page load, still without storage.
-- Google Ads auto-tagging must stay enabled so landing URLs carry gclid; database inquiry count is source of truth; in-interface Ads conversions would require a tag (approval needed).
-- End-to-end attribution test PASSED: paid Google click landing on couples page → navigation to contact → successful submission correctly tallied under "paid Google" with no identifiers stored; test rows deleted; counters start at zero; build passes; function deployed.
+- SEO: robots.txt block on `/thank-you` removed (owner request); noindex meta retained.
+- Privacy-first analytics: first-party aggregate counts only; attribution captured client-side at landing, memory-only per page view — no cookies/storage for attribution. Only browser storage site-wide: duplicate-submission timestamp and language preference. GCLID read only to recognise a paid Google click; never stored or sent. 8 source classifications (invalid values → "other").
+- GDPR/Lithuanian ePrivacy: no banner needed while no device storage used for attribution. Any future third-party tag requires a consent banner and explicit owner approval. No Enhanced Conversions, remarketing, Customer Match, or third-party conversion tags without approval.
+- Dashboard security: `/statistika` requires sign-in; `get-stats` edge function responds only to the owner account email (`OWNER_EMAIL` secret, falling back to practice contact email); unauthenticated requests rejected 403.
+- SPA visit-counting fix: one visit = one page load, still without storage.
+- Database inquiry count is source of truth; in-interface Ads conversions would require a tag (approval needed). End-to-end attribution test previously PASSED (paid Google click → couples page → submission tallied under "paid Google").
 - **Site published; advertising NOT activated** — awaiting owner approval. Before running ads: owner creates dashboard account with practice email; keep auto-tagging on.
 
 ## Open questions & assumptions
 
-- True Google Ads auto-tagging verification requires a real ad click; only simulated/server-side verification done so far.
+- `.eu` domain answers with `index, follow` (not caused by us); canonical to .lt handles it, but a .eu → .lt redirect was offered as an extra safeguard — owner to decide / domain manager to implement.
 - Whether in-interface Google Ads conversion visibility (requiring a tag) will be requested later.
 - Whether a booking flow or other pages should reference/enforce the 48-hour policy.
-- Assumed couples therapy page intentionally showed partial policy earlier; now renders full text — confirm design intent.
+- Couples therapy page now renders full policy text — confirm design intent.
 - Owner dashboard email: currently falls back to the practice contact email; confirm whether `OWNER_EMAIL` should be set differently.
-- Confirm domain intent: published at ramutisklimanskis.eu while brand is ramutisklimanskis.lt.
