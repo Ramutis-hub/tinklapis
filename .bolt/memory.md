@@ -21,17 +21,19 @@
 
 ## Decisions, constraints & rationale
 
-- **Primary domain is ramutisklimanskis.lt — never change domain, existing SEO settings, or canonical URLs (owner instruction).** Site verified live on .lt: www redirects to it, deployed build matches project build; dashboard and attribution confirmed working from .lt origin (test event reached stats; unauthorized dashboard read refused; test rows deleted, counters at zero).
-- Canonical and share tags point to `https://ramutisklimanskis.lt`; `/thank-you` absent from sitemap on .lt.
+- **Primary domain is ramutisklimanskis.lt — never change domain, existing SEO settings, or canonical URLs (owner instruction).** Canonical and share tags point to `https://ramutisklimanskis.lt`; `/thank-you` absent from sitemap on .lt.
 - **Confirmed Google Ads landing URLs:** final URL `https://ramutisklimanskis.lt/` (or `https://ramutisklimanskis.lt/poru-terapija` for couples campaigns). Never use .eu in ads; keep auto-tagging enabled so gclid lands in URLs.
-- Contact form at /kontaktai: redirects to /thank-you only after server-side email confirmation; duplicate submissions blocked ~10 min (timestamp in storage — a plain number, no identifiers); honeypot spam trap; server-side field validation; rate limit 5 submissions/hour/visitor; no client data in URLs. Email delivery path untouched.
+- Contact form at /kontaktai: redirects to /thank-you only after server-side email confirmation; duplicate submissions blocked ~10 min (timestamp in storage — a plain number, no identifiers); honeypot spam trap; server-side field validation; rate limit 5 submissions/hour/visitor; no client data in URLs. Email delivery via Resend (proven working for contact form).
 - SEO: robots.txt block on `/thank-you` removed (owner request); noindex meta retained.
 - Privacy-first analytics: first-party aggregate counts only; attribution captured client-side at landing, memory-only per page view — no cookies/storage for attribution. Only browser storage site-wide: duplicate-submission timestamp and language preference. GCLID read only to recognise a paid Google click; never stored or sent. 8 source classifications (invalid values → "other").
 - GDPR/Lithuanian ePrivacy: no banner needed while no device storage used for attribution. Any future third-party tag requires a consent banner and explicit owner approval. No Enhanced Conversions, remarketing, Customer Match, or third-party conversion tags without approval.
-- Dashboard security: `/statistika` requires sign-in; `get-stats` edge function responds only to the owner account email (`OWNER_EMAIL` secret, falling back to practice contact email); unauthenticated requests rejected 403.
+- Dashboard security: `/statistika` requires sign-in; `get-stats` edge function responds only to the owner account email (`OWNER_EMAIL` secret, falling back to practice contact email); unauthenticated requests rejected 403. Public registration disabled — sole entry is emailed setup link + sign-in.
+- **Supabase built-in auth email is unreliable to Gmail (drops mail silently); auth setup/password-reset links now delivered via Resend instead.** Single-use tokens stored only as hashed fingerprints; links lead to `https://ramutisklimanskis.lt/statistika`, work once, expire in 30 min; forged/expired links refused. Setup requests from non-owner addresses silently ignored with identical response (no account probing). No passwords hardcoded or system-set; minimum 8 characters.
+- Owner account exists and is confirmed; a fresh setup email was dispatched via Resend — owner must check inbox/spam, set password, then sign in.
+- **Latest build (login page with working setup link + new-password form) is verified but NOT yet published — owner must click Update in the Publish menu** before using the email link.
 - SPA visit-counting fix: one visit = one page load, still without storage.
 - Database inquiry count is source of truth; in-interface Ads conversions would require a tag (approval needed). End-to-end attribution test previously PASSED (paid Google click → couples page → submission tallied under "paid Google").
-- **Site published; advertising NOT activated** — awaiting owner approval. Before running ads: owner creates dashboard account with practice email; keep auto-tagging on.
+- **Site published (except latest dashboard fix); advertising NOT activated** — awaiting owner approval. Before running ads: owner completes dashboard account setup; keep auto-tagging on.
 
 ## Open questions & assumptions
 
@@ -39,4 +41,5 @@
 - Whether in-interface Google Ads conversion visibility (requiring a tag) will be requested later.
 - Whether a booking flow or other pages should reference/enforce the 48-hour policy.
 - Couples therapy page now renders full policy text — confirm design intent.
-- Owner dashboard email: currently falls back to the practice contact email; confirm whether `OWNER_EMAIL` should be set differently.
+- Whether `OWNER_EMAIL` secret should be set explicitly or keep falling back to the practice contact email.
+- Confirm owner successfully receives the Resend setup email and completes password setup + publish step.
