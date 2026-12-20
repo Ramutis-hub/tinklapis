@@ -15,10 +15,9 @@ export function Logo() {
     >
       <Link to="/" className="inline-flex flex-col items-center text-center no-underline" style={{ gap: '4px' }}>
         <span
-          className="text-therapy-warm-800 leading-none whitespace-nowrap"
+          className="text-therapy-warm-800 leading-none whitespace-nowrap text-[18px] sm:text-[18.5px]"
           style={{
             fontFamily: "'Source Serif 4', Georgia, serif",
-            fontSize: 'clamp(17px, 4.3vw, 18.5px)',
             fontWeight: 600,
             letterSpacing: '0.02em',
             lineHeight: 1.05,
@@ -27,10 +26,9 @@ export function Logo() {
           Ramutis Klimanskis
         </span>
         <span
-          className="text-therapy-warm-600 leading-none hidden sm:block uppercase"
+          className="text-therapy-warm-600 leading-none uppercase text-[11px] sm:text-[10px]"
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
-            fontSize: '10px',
             fontWeight: 500,
             letterSpacing: '0.18em',
             lineHeight: 1,

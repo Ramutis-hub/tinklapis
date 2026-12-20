@@ -36,7 +36,7 @@ export function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <nav className="mx-auto max-w-[1440px] px-[clamp(12px,4vw,72px)]">
+      <nav className="mx-auto max-w-[1440px] px-[clamp(10px,4vw,72px)]">
         <div className="flex justify-between items-center h-[64px] md:h-[78px]">
           {/* Brand */}
           <div className="flex-shrink min-w-0">
@@ -85,7 +85,7 @@ export function Header() {
 
           {/* Mobile actions: booking CTA + menu button. ml-3 = 12 px minimum
               gap from the logo, gap-3 = 12 px to the menu icon. */}
-          <div className="lg:hidden flex items-center gap-3 ml-3 flex-shrink-0">
+          <div className="lg:hidden flex items-center gap-3 sm:gap-3.5 ml-3 sm:ml-4 flex-shrink-0">
             <Link
               to="/kontaktai"
               className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-[8px] sm:px-2.5 h-[40px] hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-[13px] whitespace-nowrap"
