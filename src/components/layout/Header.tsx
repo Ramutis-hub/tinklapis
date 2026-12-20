@@ -45,7 +45,7 @@ export function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <nav className="mx-auto max-w-[1240px] px-6 md:px-8">
+      <nav className="mx-auto max-w-[1440px] px-[clamp(24px,4vw,72px)]">
         <div className="flex justify-between items-center h-[68px] md:h-[72px]">
           {/* Brand */}
           <div className="flex-shrink-0">
@@ -54,7 +54,7 @@ export function Header() {
 
           {/* Desktop navigation + actions */}
           <div className="hidden lg:flex h-full items-center">
-            <div className="flex h-full items-center gap-3.5 xl:gap-6 mr-3.5 xl:mr-6">
+            <div className="flex h-full items-center gap-5 xl:gap-9 mr-5 xl:mr-9 2xl:mr-12">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
