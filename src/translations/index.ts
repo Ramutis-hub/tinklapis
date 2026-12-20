@@ -226,11 +226,11 @@ const translations: Record<Language, Translations> = {
         'Dirbdamas psichoterapeutu dažnai susimąstau, kiek daug apie žmogų galima sužinoti tiesiog būnant su juo. Kaip jis pasakoja apie save, kada nutyla, kaip jam sekasi priimti dėmesį, išsakyti savo norus ar nesutikti su manimi.',
         'Mūsų susitikimuose dalijuosi tuo, ką pastebiu, kartais ir tuo, ką jaučiu būdamas su jumis. Būna, kad mane sujaudina žmogaus pasakojimas. Kartu juokiamės, džiaugiamės tuo, kas vyksta jo gyvenime. Būna, kad ir aš nežinau, ką pasakyti.',
         'Man svarbu, kad galėtume kalbėti ir apie tai, kas vyksta tarp mūsų. Jeigu pasijusite nesuprasti, supyksite ant manęs, nusivilsite ar pastebėsite, kad stengiatės man įtikti, norėčiau, kad galėtume prie to sustoti.',
-        'Iš savo patirties žinau, kaip gera, kai šalia kito žmogaus galiu sau leisti būti jautrus, abejojantis, kartais prieštaringas. Ir kiek daug gali reikšti patirtis, kai parodęs tai, ką ilgai slėpei, vis dar jauti, kad kitas žmogus yra šalia.',
+        'Iš savo patirties žinau, kaip gera, kai šalia kito žmogaus galiu sau leisti būti jautrus, abejojantis, kartais prieštaringas. Ir kiek daug man reiškia, kai išdrįstu parodyti tai, ką ilgai slėpiau, ir jaučiu, kad kitas žmogus vis dar yra šalia.',
       ],
       approachTitle: 'Kaip dirbu',
       approach:
-        'Mano terapinis darbas remiasi dialogu, gyvu susitikimu ir dėmesiu tam, kas vyksta čia ir dabar – tarp terapeuto ir kliento, tarp partnerių, tarp žmogaus ir jo paties patirties.\n\nStudijuoju ir gilinuosi į Geštalto psichoterapiją, psichoanalitinį mąstymą, porų terapiją ir emociškai fokusuotą terapiją / EFT. EFT man artima kaip kryptis, padedanti porose matyti prisirišimo poreikius, emocinius ciklus ir saugaus ryšio atkūrimo galimybę.',
+        'Mano darbui artimas dialoginis geštalto terapijos požiūris. Susitikimuose daug dėmesio skiriu tam, ką žmogus išgyvena kalbėdamas apie savo patirtį ir kas tuo metu vyksta tarp mūsų.\n\nPsichoanalitinis mąstymas man padeda išlikti smalsiam tam, ko žmogus apie save dar nežino. Kodėl tam tikros situacijos jo gyvenime kartojasi, kodėl kartais elgiamės priešingai, nei patys norėtume.\n\nDirbdamas su poromis remiuosi geštalto terapijos ir į emocijas orientuotos porų terapijos (EFT) principais. Man svarbu suprasti, kas vyksta tarp partnerių, kai vienas vis atkakliau siekia artumo, o kitas vis labiau atsitraukia. Ką tuo metu išgyvena kiekvienas iš jų ir kaip vieno reakcija veikia kitą.',
       education: {
         title: 'Išsilavinimas ir profesinė patirtis',
         items: [
@@ -241,8 +241,8 @@ const translations: Record<Language, Translations> = {
           },
           { title: 'Psichologijos bakalauras', institution: 'Mykolo Romerio universitetas, Lietuva' },
           { title: 'Geštalto terapijos mokymai (GATLA programa)', institution: 'Gestalt Associates Training Los Angeles, JAV' },
-          { title: 'Psichoterapijos ir psichodramos studijos', institution: 'Київський інститут гештальту та психодрами, Ukraina' },
-          { title: 'Psichoanalitinė porų terapija', institution: 'Міжнародний інститут глибинної психології, Ukraina' },
+          { title: 'Kyjivo geštalto ir psichodramos institutas', institution: 'Київський інститут гештальту та психодрами, Ukraina' },
+          { title: 'Tarptautinis giluminės psichologijos institutas', institution: 'Міжнародний інститут глибинної психології, Ukraina' },
           { title: 'Psichoterapijos studijos', institution: 'Scuola di Psicoterapia Torino – IPSIG, Italija' },
           { title: 'Į emocijas orientuotos porų terapijos (EFCT) mokymai', institution: 'International Centre for Excellence in Emotionally Focused Therapy (ICEEFT)' },
           { title: 'Tęstinės grupinės į emocijas orientuotos porų terapijos (EFT) supervizijos', institution: 'Dr. Rebecca Jorgensen – ICEEFT sertifikuota EFT supervizorė ir mokymų vedėja' },
@@ -415,11 +415,11 @@ const translations: Record<Language, Translations> = {
         "As a psychotherapist, I often find myself thinking about how much we can learn about a person simply by being with them. How they speak about themselves, when they fall silent, how easy it is for them to receive attention, express what they want, or disagree with me.",
         "In our meetings, I share what I notice, and sometimes what I feel while being with you. There are times when a person’s story moves me. We laugh together and feel glad about what is happening in their life. There are times when I do not know what to say either.",
         "It matters to me that we can talk about what is happening between us. If you feel misunderstood, become angry with me, feel disappointed, or notice that you are trying to please me, I would like us to be able to pause there.",
-        "From my own experience, I know how good it can feel to allow myself to be sensitive, uncertain and sometimes contradictory in the presence of another person. And how much it can mean to show something you have kept hidden for a long time and still feel that the other person is there with you.",
+        "From my own experience, I know how good it can feel to allow myself to be sensitive, uncertain and sometimes contradictory in the presence of another person. And how much it means to me when I dare to show what I have long kept hidden and feel that the other person is still there with me.",
       ],
       approachTitle: 'How I work',
       approach:
-        'My therapeutic work is grounded in dialogue, genuine encounter and attention to what is happening here and now \u2014 between therapist and client, between partners, and between a person and their own experience.\n\nMy ongoing training and study include Gestalt psychotherapy, psychoanalytic thinking, couples therapy and Emotionally Focused Therapy (EFT). I value EFT as an approach that helps us understand attachment needs, emotional cycles and the possibility of rebuilding a secure connection within a couple.',
+        'My work is closest to a dialogical Gestalt therapy approach. In our meetings, I pay a great deal of attention to what a person experiences while speaking about their own experience, and to what is happening between us in that moment.\n\nPsychoanalytic thinking helps me stay curious about what a person does not yet know about themselves. Why certain situations in their life keep repeating, and why we sometimes act contrary to what we ourselves would want.\n\nIn my work with couples, I draw on Gestalt therapy and Emotionally Focused Couples Therapy (EFT) principles. It matters to me to understand what happens between partners when one pursues closeness ever more persistently while the other withdraws further and further. What each of them experiences in those moments, and how one partner’s reaction affects the other.',
       education: {
         title: 'Education and professional experience',
         items: [
@@ -430,8 +430,8 @@ const translations: Record<Language, Translations> = {
           },
           { title: 'Bachelor\u2019s degree in Psychology', institution: 'Mykolas Romeris University, Lithuania' },
           { title: 'Gestalt Therapy Training (GATLA programme)', institution: 'Gestalt Associates Training Los Angeles, USA' },
-          { title: 'Studies in Psychotherapy and Psychodrama', institution: 'Київський інститут гештальту та психодрами, Ukraine' },
-          { title: 'Psychoanalytic Couples Therapy', institution: 'Міжнародний інститут глибинної психології, Ukraine' },
+          { title: 'Kyiv Gestalt and Psychodrama Institute', institution: 'Київський інститут гештальту та психодрами, Ukraine' },
+          { title: 'International Institute of Depth Psychology', institution: 'Міжнародний інститут глибинної психології, Ukraine' },
           { title: 'Psychotherapy Studies', institution: 'Scuola di Psicoterapia Torino \u2013 IPSIG, Italy' },
           { title: 'Emotionally Focused Couple Therapy (EFCT) training', institution: 'International Centre for Excellence in Emotionally Focused Therapy (ICEEFT)' },
           { title: 'Ongoing group supervision in Emotionally Focused Couple Therapy (EFT)', institution: 'Dr. Rebecca Jorgensen \u2013 ICEEFT certified EFT supervisor and trainer' },

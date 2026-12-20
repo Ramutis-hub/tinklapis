@@ -12,7 +12,7 @@ export function CTASection({
 }: CTASectionProps) {
   return (
     <section className="py-14 md:py-20 bg-therapy-warm-50/60 border-t border-therapy-warm-200/60">
-      <div className="max-w-2xl mx-auto px-6 text-center">
+      <div className="max-w-[896px] mx-auto px-6 text-center">
         <h2 className="text-lg md:text-xl font-serif text-therapy-warm-700 font-normal mb-6 leading-snug">
           {title}
         </h2>

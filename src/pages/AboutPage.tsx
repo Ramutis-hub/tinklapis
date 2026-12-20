@@ -59,7 +59,7 @@ export function AboutPage() {
         </section>
 
         <FadeIn delay={0.25}>
-          <div className="max-w-[900px] mx-auto mt-7 lg:mt-8 space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
+          <div className="max-w-[896px] mx-auto mt-7 lg:mt-9 space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
             {remainingParagraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -67,11 +67,11 @@ export function AboutPage() {
         </FadeIn>
 
         <FadeIn delay={0.3}>
-          <section className="mt-10 md:mt-16 max-w-3xl">
+          <section className="mt-12 md:mt-14 max-w-[896px] mx-auto">
             <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 mb-6 font-normal">
               {t.about.approachTitle}
             </h2>
-            <div className="space-y-4 text-base md:text-[1.0625rem] text-therapy-warm-700 leading-[1.75]">
+            <div className="space-y-5 text-base md:text-[1.0625rem] text-therapy-warm-700 leading-[1.7]">
               {t.about.approach.split('\n\n').map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -80,7 +80,7 @@ export function AboutPage() {
         </FadeIn>
 
         <FadeIn delay={0.35}>
-          <section className="mt-10 md:mt-16 max-w-3xl">
+          <section className="mt-12 md:mt-14 max-w-[896px] mx-auto">
             <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 mb-6 md:mb-8 font-normal">
               {t.about.education.title}
             </h2>
