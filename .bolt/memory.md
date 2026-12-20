@@ -12,7 +12,7 @@
 - Professional identity, prices, qualifications, address, and 48-hour cancellation policy are explicitly preserved (owner-mandated).
 - Owner dictates exact copy for contact/registration flow; wording changes limited to what is explicitly requested.
 - Dashboard labels kept in Lithuanian; existing visual design maintained.
-- Owner cares deeply about fine typography and spacing details on content pages; copy edits must preserve exact wording unless explicitly split.
+- Owner cares deeply about fine typography and spacing details; copy edits must preserve exact wording unless explicitly split.
 
 ## Visual design & UX direction
 
@@ -20,7 +20,8 @@
 - Homepage hero image is an owner-uploaded black-and-white portrait; layout, text, and buttons unchanged.
 - Multi-paragraph content blocks render as separate spaced paragraphs; policy text shared across contact, couples, and homepage via single shared rendering logic.
 - No cookie banner: analytics store nothing identifying on the device — avoid consent-tooling UI unless third-party trackers are approved.
-- **Mobile header (latest change, pending publish):** minimum 16 px gap between logo and "Susisiekti" button; proportionally reduced logo font (~13–14 px on mobile, desktop unchanged at ~18.5 px) and smaller button padding; logo, button, and menu icon vertically center-aligned; no overflow/overlap at 320–480 px — name fits one line at 320 px, two-line fallback not needed; side padding reduced to 16 px on mobile. Preserve existing fonts, colors, aesthetics; desktop untouched.
+- **Mobile header (latest change, pending publish) — two-line logo restored:** "Ramutis Klimanskis" 18 px on mobile (desktop ~18.5 px), "Psichoterapija"/"Psychotherapy" subtitle 11 px on mobile (was previously hidden on mobile; now always visible), 4 px gap between logo lines; original fonts, colors, typography style preserved.
+- Mobile header layout: logo block, "Susisiekti" button, and menu icon vertically center-aligned; button height 40 px, font 13 px; gaps between elements start at 12 px and scale adaptively (to ~14 px on wider screens); minimum side padding reduced to 10 px on the smallest screens; desktop untouched. Verified no overlap at 320/360/390/430 px; name fits one line at 320 px.
 - Always-visible small "Contact" button next to menu button in mobile header (retained); couples therapy page ends with a prominent booking CTA.
 - **/apie-mane composition (owner-specified):** intro columns 52% text / 48% photo in ~1160 px container, 48–56 px column gap; paragraph spacing ~20 px; photo vertically centered against first two paragraphs, original 3:2 aspect, never cropped, no effects/borders; gap to lower text block 28–36 px; lower block max-width 900 px, centered, left-aligned; mobile order: heading → name → 1st paragraph → photo → remaining text.
 - 4th "About me" paragraph split into two at "Būna, kad ir aš nežinau, ką pasakyti." in both languages; no other wording changes.
@@ -41,7 +42,7 @@
 - **Supabase built-in auth email is unreliable to Gmail; auth setup/password-reset links delivered via Resend instead.** Single-use tokens stored only as hashed fingerprints; links lead to `https://ramutisklimanskis.lt/statistika`, work once, expire in 30 min. Setup requests from non-owner addresses silently ignored. No hardcoded credentials; minimum password length 8 characters.
 - Owner account exists and is confirmed; setup email dispatched via Resend — owner must set password, then sign in.
 - Database inquiry count is source of truth; in-interface Ads conversions would require a tag (approval needed). End-to-end attribution test previously PASSED.
-- **Unpublished changes awaiting owner Publish → Update:** funnel dashboard, homepage hero image swap, /apie-mane layout + paragraph-split changes, contact-page copy updates, and mobile header fix — delivered for review only.
+- **Unpublished changes awaiting owner Publish → Update:** funnel dashboard, homepage hero image swap, /apie-mane layout + paragraph-split changes, contact-page copy updates, and mobile header fix (two-line logo restoration).
 - **Advertising NOT activated** — awaiting owner approval. Before running ads: owner completes dashboard account setup; keep auto-tagging on.
 
 ## Open questions & assumptions
@@ -50,4 +51,4 @@
 - Whether in-interface Google Ads conversion visibility (requiring a tag) will be requested later.
 - Couples therapy page now renders full policy text — confirm design intent.
 - Whether `OWNER_EMAIL` secret should be set explicitly or keep falling back to the practice contact email.
-- Confirm owner reviews pending changes (mobile header, contact-page copy, /apie-mane composition, hero image, funnel dashboard) in browser preview, receives the Resend setup email, and clicks Update to publish.
+- Confirm owner reviews pending changes (mobile header with two-line logo, contact-page copy, /apie-mane composition, hero image, funnel dashboard) in browser preview, receives the Resend setup email, and clicks Update to publish.
