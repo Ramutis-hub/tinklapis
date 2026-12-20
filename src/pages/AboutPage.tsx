@@ -9,6 +9,8 @@ export function AboutPage() {
   const { language } = useLanguage();
   const t = useTranslations(language);
   useDocumentMeta('about', language);
+  const introParagraph = t.about.paragraphs[0];
+  const remainingParagraphs = t.about.paragraphs.slice(1);
 
   return (
     <div className="bg-white">
@@ -22,27 +24,30 @@ export function AboutPage() {
           </h1>
         </FadeIn>
 
-        <section className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] gap-10 md:gap-12 lg:gap-16 items-start">
+        <section className="max-w-[1150px] mx-auto grid lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] gap-8 lg:gap-16 items-center">
           <FadeIn delay={0.1}>
-            <div className="max-w-3xl space-y-5 text-base md:text-[1.0625rem] leading-[1.75] text-therapy-warm-700">
-              {t.about.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
+            <p className="text-base md:text-[1.0625rem] leading-[1.75] text-therapy-warm-700">
+              {introParagraph}
+            </p>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <div className="w-full md:max-w-[420px] md:justify-self-end">
-              <img
-                src="/images/ramutis-about-portrait-960.webp"
-                srcSet="/images/ramutis-about-portrait-640.webp 640w, /images/ramutis-about-portrait-960.webp 960w, /images/ramutis-about-portrait-1200.webp 1200w"
-                sizes="(min-width: 768px) 420px, calc(100vw - 3rem)"
-                width="1200"
-                height="800"
-                alt={language === 'lt' ? 'Ramutis Klimanskis žiūri į šoną, nespalvotas portretas' : 'Black-and-white portrait of Ramutis Klimanskis looking to the side'}
-                className="block w-full h-auto"
-                loading="lazy"
-                decoding="async"
-              />
+            <img
+              src="/images/ramutis-about-graphite-960.webp"
+              srcSet="/images/ramutis-about-graphite-640.webp 640w, /images/ramutis-about-graphite-960.webp 960w, /images/ramutis-about-graphite-1280.webp 1280w, /images/ramutis-about-graphite-1536.webp 1536w"
+              sizes="(min-width: 1200px) 518px, (min-width: 1024px) 40vw, calc(100vw - 3rem)"
+              width="1536"
+              height="1024"
+              alt={language === 'lt' ? 'Ramutis Klimanskis, psichoterapeutas Vilniuje' : 'Ramutis Klimanskis, psychotherapist in Vilnius'}
+              className="block w-full h-auto"
+              loading="lazy"
+              decoding="async"
+            />
+          </FadeIn>
+          <FadeIn delay={0.2}>
+            <div className="space-y-5 lg:col-start-1 lg:row-start-2 text-base md:text-[1.0625rem] leading-[1.75] text-therapy-warm-700">
+              {remainingParagraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
           </FadeIn>
         </section>
