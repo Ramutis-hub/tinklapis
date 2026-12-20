@@ -14,6 +14,7 @@ const VALID_SOURCES = [
   'instagram_organic',
   'organic',
   'direct',
+  'other',
 ];
 
 // Only this account may read statistics. Uses OWNER_EMAIL if set, otherwise
