@@ -312,7 +312,7 @@ const translations: Record<Language, Translations> = {
         requiredMessage: 'Prašau parašyti žinutę.',
         requiredPrivacy: 'Prašau pažymėti sutikimą.',
         formIntro: 'Galite trumpai parašyti, dėl ko norėtumėte susitikti ir ar jums būtų patogiau susitikti Vilniuje, ar nuotoliu. Jeigu kol kas sunku įvardyti, kas jus atvedė, pakanka parašyti, kad norėtumėte susitarti dėl pirmojo susitikimo.',
-        formResponse: 'Gavęs jūsų žinutę, susisieksiu su jumis ir aptarsime galimą susitikimo laiką. Pirmojo susitikimo laiką patvirtinsiu gavęs apmokėjimą.',
+        formResponse: 'Gavęs jūsų žinutę, susisieksiu su jumis ir aptarsime galimą susitikimo laiką. Užklausos išsiuntimas savaime nerezervuoja konsultacijos. Registracija patvirtinama po išankstinio apmokėjimo.',
       },
     },
     footer: {
@@ -506,7 +506,7 @@ const translations: Record<Language, Translations> = {
         requiredMessage: 'Please write a message.',
         requiredPrivacy: 'Please tick the consent box.',
         formIntro: 'You may write briefly about what you would like to meet for, and whether it would be more convenient for you to meet in Vilnius or online. If it is difficult to name yet what has brought you, it is enough to write that you would like to arrange a first meeting.',
-        formResponse: 'Having received your message, I will get in touch with you and we will discuss a possible meeting time. I will confirm the time of the first meeting once I have received payment.',
+        formResponse: 'Having received your message, I will get in touch with you and we will discuss a possible meeting time. Sending an enquiry does not in itself reserve a consultation. Registration is confirmed once payment is made in advance.',
       },
     },
     footer: {
