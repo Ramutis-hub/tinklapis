@@ -13,12 +13,12 @@ export function Logo() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
     >
-      <Link to="/" className="inline-flex flex-col items-center text-center no-underline" style={{ gap: '5px' }}>
+      <Link to="/" className="inline-flex flex-col items-center text-center no-underline" style={{ gap: '4px' }}>
         <span
-          className="text-therapy-warm-800 leading-none"
+          className="text-therapy-warm-800 leading-none whitespace-nowrap"
           style={{
             fontFamily: "'Source Serif 4', Georgia, serif",
-            fontSize: '18.5px',
+            fontSize: 'clamp(13px, 3.6vw, 18.5px)',
             fontWeight: 600,
             letterSpacing: '0.02em',
             lineHeight: 1.05,
