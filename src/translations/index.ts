@@ -88,8 +88,6 @@ export interface Translations {
     cancellationPolicy: string;
     paymentNote: string;
     paymentSubsequent: string;
-    formIntro: string;
-    formResponse: string;
     cta: string;
     ctaContact: string;
     form: {
@@ -117,6 +115,8 @@ export interface Translations {
       requiredMessage: string;
       requiredPrivacy: string;
       requiredService: string;
+      formIntro: string;
+      formResponse: string;
     };
   };
   footer: {
@@ -272,7 +272,7 @@ const translations: Record<Language, Translations> = {
     contact: {
       title: 'Kontaktai',
       subtitle: 'Jeigu norėtumėte susitarti dėl pirmojo susitikimo arba turite klausimų apie individualią ar porų terapiją, galite man parašyti.',
-      description: 'Konsultacijos gyvai Vilniuje ir nuotoliniu būdu',
+      description: 'Konsultacijos gyvai Vilniuje ir nuotoliniu būdu.',
       languages: 'Konsultuoju lietuvių, anglų ir rusų kalbomis.',
       lgbtFriendly: 'LGBT+ draugiška erdvė',
       phone: 'Telefonas',
@@ -286,8 +286,6 @@ const translations: Record<Language, Translations> = {
       paymentSubsequent: 'Už vėlesnius susitikimus galite sumokėti prieš konsultaciją arba iš karto po jos.',
       cta: 'Registruotis konsultacijai',
       ctaContact: 'Susisiekti',
-      formIntro: 'Galite trumpai parašyti, dėl ko norėtumėte susitikti ir ar jums būtų patogiau susitikti Vilniuje, ar nuotoliu. Jeigu kol kas sunku įvardyti, kas jus atvedė, pakanka parašyti, kad norėtumėte susitarti dėl pirmojo susitikimo.',
-      formResponse: 'Gavęs jūsų žinutę, susisieksiu su jumis ir aptarsime galimą susitikimo laiką. Pirmojo susitikimo laiką patvirtinsiu gavęs apmokėjimą.',
       form: {
         name: 'Vardas',
         email: 'El. paštas',
@@ -313,6 +311,8 @@ const translations: Record<Language, Translations> = {
         invalidEmail: 'Prašau įrašyti teisingą el. pašto adresą.',
         requiredMessage: 'Prašau parašyti žinutę.',
         requiredPrivacy: 'Prašau pažymėti sutikimą.',
+        formIntro: 'Galite trumpai parašyti, dėl ko norėtumėte susitikti ir ar jums būtų patogiau susitikti Vilniuje, ar nuotoliu. Jeigu kol kas sunku įvardyti, kas jus atvedė, pakanka parašyti, kad norėtumėte susitarti dėl pirmojo susitikimo.',
+        formResponse: 'Gavęs jūsų žinutę, susisieksiu su jumis ir aptarsime galimą susitikimo laiką. Pirmojo susitikimo laiką patvirtinsiu gavęs apmokėjimą.',
       },
     },
     footer: {
@@ -480,8 +480,6 @@ const translations: Record<Language, Translations> = {
       paymentSubsequent: 'You can pay for subsequent sessions before or immediately after each session.',
       cta: 'Book a consultation',
       ctaContact: 'Contact me',
-      formIntro: 'You may write briefly about what you would like to meet for, and whether it would be more convenient for you to meet in Vilnius or online. If it is difficult to name yet what has brought you, it is enough to write that you would like to arrange a first meeting.',
-      formResponse: 'Having received your message, I will get in touch with you and we will discuss a possible meeting time. I will confirm the time of the first meeting once I have received payment.',
       form: {
         name: 'Name',
         email: 'Email address',
@@ -507,6 +505,8 @@ const translations: Record<Language, Translations> = {
         invalidEmail: 'Please enter a valid email address.',
         requiredMessage: 'Please write a message.',
         requiredPrivacy: 'Please tick the consent box.',
+        formIntro: 'You may write briefly about what you would like to meet for, and whether it would be more convenient for you to meet in Vilnius or online. If it is difficult to name yet what has brought you, it is enough to write that you would like to arrange a first meeting.',
+        formResponse: 'Having received your message, I will get in touch with you and we will discuss a possible meeting time. I will confirm the time of the first meeting once I have received payment.',
       },
     },
     footer: {

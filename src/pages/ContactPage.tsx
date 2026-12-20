@@ -59,7 +59,7 @@ export function ContactPage() {
       label: language === 'lt' ? 'Konsultacijų būdai ir kalbos' : 'Session formats and languages',
       content: (
         <p className="text-therapy-warm-700 text-[15px] md:text-base leading-relaxed">
-          {t.contact.description}. {t.contact.languages}
+          {t.contact.description} {t.contact.languages}
         </p>
       ),
     },
