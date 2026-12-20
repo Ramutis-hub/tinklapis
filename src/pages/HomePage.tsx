@@ -39,7 +39,7 @@ export function HomePage() {
               {t.hero.title}
             </h1>
           </FadeIn>
-          <div className="grid md:grid-cols-2 gap-8 md:gap-14 items-end">
+          <div className="grid gap-8 md:grid-cols-[minmax(0,448px)_minmax(0,540px)] md:gap-[80px] md:items-center md:justify-center">
             <FadeIn delay={0.25} direction="right">
               <div className="aspect-[4/5] rounded-t-sm overflow-hidden max-w-md mx-auto md:mx-0"
                 style={{ boxShadow: '0 -4px 30px -4px rgba(74,65,55,0.12)' }}>
@@ -51,7 +51,7 @@ export function HomePage() {
                 />
               </div>
             </FadeIn>
-            <div className="space-y-5 pb-8 md:pb-10">
+            <div className="space-y-5 pb-8 md:pb-0">
               <FadeIn delay={0.3}>
                 <p className="text-base md:text-lg text-therapy-sage-700 font-normal">
                   {t.hero.subtitle}
