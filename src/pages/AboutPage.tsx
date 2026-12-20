@@ -22,7 +22,7 @@ export function AboutPage() {
           </h1>
         </FadeIn>
 
-        <section className="max-w-[1160px] mx-auto grid lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] gap-y-5 lg:gap-x-14 items-center">
+        <section className="max-w-[1152px] mx-auto grid lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] gap-y-5 lg:gap-x-12 items-center">
           <FadeIn delay={0.1}>
             <div className="space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
               <div>
@@ -41,7 +41,7 @@ export function AboutPage() {
               <img
                 src="/images/ramutis-about-graphite-960.webp"
                 srcSet="/images/ramutis-about-graphite-640.webp 640w, /images/ramutis-about-graphite-960.webp 960w, /images/ramutis-about-graphite-1280.webp 1280w, /images/ramutis-about-graphite-1536.webp 1536w"
-                sizes="(min-width: 1200px) 530px, (min-width: 1024px) 43vw, calc(100vw - 3rem)"
+                sizes="(min-width: 1200px) 528px, (min-width: 1024px) 43vw, calc(100vw - 3rem)"
                 width="1536"
                 height="1024"
                 alt={language === 'lt' ? 'Ramutis Klimanskis, psichoterapeutas Vilniuje' : 'Ramutis Klimanskis, psychotherapist in Vilnius'}
@@ -59,7 +59,7 @@ export function AboutPage() {
         </section>
 
         <FadeIn delay={0.25}>
-          <div className="max-w-[896px] mx-auto mt-7 lg:mt-9 space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
+          <div className="max-w-[896px] mx-auto mt-8 lg:mt-9 space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
             {remainingParagraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
@@ -67,7 +67,7 @@ export function AboutPage() {
         </FadeIn>
 
         <FadeIn delay={0.3}>
-          <section className="mt-12 md:mt-14 max-w-[896px] mx-auto">
+          <section className="mt-14 max-w-[896px] mx-auto">
             <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 mb-6 font-normal">
               {t.about.approachTitle}
             </h2>
@@ -80,7 +80,7 @@ export function AboutPage() {
         </FadeIn>
 
         <FadeIn delay={0.35}>
-          <section className="mt-12 md:mt-14 max-w-[896px] mx-auto">
+          <section className="mt-14 max-w-[896px] mx-auto">
             <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 mb-6 md:mb-8 font-normal">
               {t.about.education.title}
             </h2>
