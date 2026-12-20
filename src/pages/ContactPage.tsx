@@ -130,6 +130,42 @@ export function ContactPage() {
             <p className="text-therapy-warm-700 text-xs md:text-sm mt-2">{t.contact.paymentSubsequent}</p>
           </div>
         </FadeIn>
+
+        {/* Social profiles */}
+        <FadeIn delay={0.35}>
+          <div className="mt-10 max-w-[760px] border-t border-therapy-warm-200 pt-6">
+            <p className="text-therapy-warm-600 text-xs md:text-sm">
+              {language === 'lt' ? 'Mano tekstus taip pat galite skaityti' : 'You can also read my posts on'}{' '}
+              <a
+                href="https://www.instagram.com/ramutis_/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram @ramutis_"
+                className="inline-flex items-center gap-1 text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors underline underline-offset-2 decoration-therapy-warm-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-therapy-sage-600 rounded-sm"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5" aria-hidden="true">
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                  <circle cx="12" cy="12" r="4.2" />
+                  <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+                </svg>
+                @ramutis_
+              </a>
+              {' · '}
+              <a
+                href="https://www.facebook.com/share/1ATd6BqpZH/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook Ramutis Klimanskis"
+                className="inline-flex items-center gap-1 text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors underline underline-offset-2 decoration-therapy-warm-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-therapy-sage-600 rounded-sm"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5" aria-hidden="true">
+                  <path d="M13.5 21v-7h2.6l.4-3h-3V9.1c0-.9.3-1.5 1.6-1.5H16.7V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H8.2v3h2.6v7h2.7z" />
+                </svg>
+                Ramutis Klimanskis
+              </a>
+            </p>
+          </div>
+        </FadeIn>
       </div>
     </div>
   );

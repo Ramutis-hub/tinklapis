@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import type { Language } from './useLanguage';
+import { SITE_URL, CANONICAL_PATH_BY_PAGE } from '../utils/seo';
 
 interface MetaContent {
   title: string;
@@ -11,23 +12,23 @@ interface MetaContent {
 const META_BY_PAGE: Record<string, { lt: MetaContent; en: MetaContent }> = {
   home: {
     lt: {
-      title: 'Psichoterapija poroms ir individualiai | Ramutis Klimanskis',
+      title: 'Psichoterapeutas Vilniuje | Ramutis Klimanskis',
       description: 'Psichoterapeutas Vilniuje ir online. Porų terapija, individuali psichoterapija, santykių sunkumai, seksualumo ir artumo temos.',
-      ogTitle: 'Ramutis Klimanskis – psichoterapeutas Vilniuje ir online',
+      ogTitle: 'Psichoterapeutas Vilniuje | Ramutis Klimanskis',
       ogDescription: 'Psichoterapeutas Vilniuje ir online. Porų terapija, individuali psichoterapija, santykių sunkumai, seksualumo ir artumo temos.',
     },
     en: {
-      title: 'Psychotherapy for Couples and Individuals | Ramutis Klimanskis',
+      title: 'Psychotherapist in Vilnius | Ramutis Klimanskis',
       description: 'Psychotherapist in Vilnius and online. Couples therapy, individual psychotherapy, relationship difficulties, sexuality and intimacy.',
-      ogTitle: 'Ramutis Klimanskis – psychotherapist in Vilnius and online',
+      ogTitle: 'Psychotherapist in Vilnius | Ramutis Klimanskis',
       ogDescription: 'Psychotherapist in Vilnius and online. Couples therapy, individual psychotherapy, relationship difficulties, sexuality and intimacy.',
     },
   },
   couples: {
     lt: {
-      title: 'Porų terapija Vilniuje ir online | Ramutis Klimanskis',
+      title: 'Porų terapija Vilniuje ir nuotoliu | Ramutis Klimanskis',
       description: 'Porų terapija gali padėti, kai santykyje daugėja konfliktų, tylos ar atsitraukimo. Konsultacijos gyvai Vilniuje ir internetu.',
-      ogTitle: 'Porų terapija | Ramutis Klimanskis',
+      ogTitle: 'Porų terapija Vilniuje ir nuotoliu | Ramutis Klimanskis',
       ogDescription: 'Porų terapija gali padėti, kai santykyje daugėja konfliktų, tylos ar atsitraukimo.',
     },
     en: {
@@ -39,13 +40,13 @@ const META_BY_PAGE: Record<string, { lt: MetaContent; en: MetaContent }> = {
   },
   individual: {
     lt: {
-      title: 'Individuali psichoterapija Vilniuje ir online | Ramutis Klimanskis',
+      title: 'Individuali psichoterapija Vilniuje | Ramutis Klimanskis',
       description: 'Individuali psichoterapija – erdvė tyrinėti savo vidinį gyvenimą, santykių modelius ir pasikartojančias situacijas.',
-      ogTitle: 'Individuali psichoterapija | Ramutis Klimanskis',
+      ogTitle: 'Individuali psichoterapija Vilniuje | Ramutis Klimanskis',
       ogDescription: 'Individuali psichoterapija – erdvė tyrinėti savo vidinį gyvenimą, santykių modelius ir pasikartojančias situacijas.',
     },
     en: {
-      title: 'Individual Psychotherapy in Vilnius and Online | Ramutis Klimanskis',
+      title: 'Individual Psychotherapy in Vilnius | Ramutis Klimanskis',
       description: 'Individual psychotherapy offers a space to explore your inner life, relationship patterns, emotional difficulties and situations that keep repeating.',
       ogTitle: 'Individual Psychotherapy | Ramutis Klimanskis',
       ogDescription: 'Individual psychotherapy offers a space to explore your inner life, relationship patterns, emotional difficulties and situations that keep repeating.',
@@ -53,9 +54,9 @@ const META_BY_PAGE: Record<string, { lt: MetaContent; en: MetaContent }> = {
   },
   sexuality: {
     lt: {
-      title: 'Artumas ir seksualumas terapijoje | Ramutis Klimanskis',
+      title: 'Artumas ir seksualumas poroje | Ramutis Klimanskis',
       description: 'Seksualumas terapijoje – jautri sritis, susijusi su santykiu su savimi, kūnu, gėda, troškimu ir ribomis.',
-      ogTitle: 'Artumas ir seksualumas | Ramutis Klimanskis',
+      ogTitle: 'Artumas ir seksualumas poroje | Ramutis Klimanskis',
       ogDescription: 'Seksualumas terapijoje – jautri sritis, susijusi su santykiu su savimi, kūnu, gėda, troškimu ir ribomis.',
     },
     en: {
@@ -67,9 +68,9 @@ const META_BY_PAGE: Record<string, { lt: MetaContent; en: MetaContent }> = {
   },
   writing: {
     lt: {
-      title: 'Tekstai apie santykius ir terapiją | Ramutis Klimanskis',
+      title: 'Tekstai apie psichoterapiją ir santykius | Ramutis Klimanskis',
       description: 'Mintys apie santykius, psichoterapiją, artumą ir žmogaus patirtį.',
-      ogTitle: 'Tekstai | Ramutis Klimanskis',
+      ogTitle: 'Tekstai apie psichoterapiją ir santykius | Ramutis Klimanskis',
       ogDescription: 'Mintys apie santykius, psichoterapiją, artumą ir žmogaus patirtį.',
     },
     en: {
@@ -81,43 +82,43 @@ const META_BY_PAGE: Record<string, { lt: MetaContent; en: MetaContent }> = {
   },
   about: {
     lt: {
-      title: 'Apie mane | Ramutis Klimanskis',
+      title: 'Ramutis Klimanskis | Klinikinis psichologas ir psichoterapeutas',
       description: 'Psichoterapeutas Ramutis Klimanskis. Dirbu individualiai ir su poromis Vilniuje bei nuotoliu.',
-      ogTitle: 'Apie mane | Ramutis Klimanskis',
+      ogTitle: 'Ramutis Klimanskis | Klinikinis psichologas ir psichoterapeutas',
       ogDescription: 'Psichoterapeutas Ramutis Klimanskis. Dirbu individualiai ir su poromis Vilniuje bei nuotoliu.',
     },
     en: {
-      title: 'About | Ramutis Klimanskis',
+      title: 'Ramutis Klimanskis | Clinical Psychologist and Psychotherapist',
       description: 'Psychotherapist Ramutis Klimanskis. I work with individuals and couples in Vilnius and online.',
-      ogTitle: 'About | Ramutis Klimanskis',
+      ogTitle: 'Ramutis Klimanskis | Clinical Psychologist and Psychotherapist',
       ogDescription: 'Psychotherapist Ramutis Klimanskis. I work with individuals and couples in Vilnius and online.',
     },
   },
   contact: {
     lt: {
-      title: 'Kontaktai | Ramutis Klimanskis',
+      title: 'Kontaktai ir registracija | Ramutis Klimanskis',
       description: 'Susisiekite dėl psichoterapijos konsultacijos. Telefonas, el. paštas, adresas Liepyno g. 11, Vilnius.',
-      ogTitle: 'Kontaktai | Ramutis Klimanskis',
+      ogTitle: 'Kontaktai ir registracija | Ramutis Klimanskis',
       ogDescription: 'Susisiekite dėl psichoterapijos konsultacijos.',
     },
     en: {
-      title: 'Contact | Ramutis Klimanskis',
+      title: 'Contact & Booking | Ramutis Klimanskis',
       description: 'Get in touch to arrange a consultation. Phone, email, address Liepyno g. 11, Vilnius.',
-      ogTitle: 'Contact | Ramutis Klimanskis',
+      ogTitle: 'Contact & Booking | Ramutis Klimanskis',
       ogDescription: 'Get in touch to arrange a consultation.',
     },
   },
   article: {
     lt: {
-      title: 'Tekstas | Ramutis Klimanskis',
+      title: 'Tekstai apie psichoterapiją ir santykius | Ramutis Klimanskis',
       description: 'Tekstas apie santykius ir terapiją.',
-      ogTitle: 'Tekstas | Ramutis Klimanskis',
+      ogTitle: 'Tekstai apie psichoterapiją ir santykius | Ramutis Klimanskis',
       ogDescription: 'Tekstas apie santykius ir terapiją.',
     },
     en: {
-      title: 'Writing | Ramutis Klimanskis',
+      title: 'Writing on Relationships and Psychotherapy | Ramutis Klimanskis',
       description: 'Writing on relationships and therapy.',
-      ogTitle: 'Writing | Ramutis Klimanskis',
+      ogTitle: 'Writing on Relationships and Psychotherapy | Ramutis Klimanskis',
       ogDescription: 'Writing on relationships and therapy.',
     },
   },
@@ -164,6 +165,24 @@ function setMetaTag(selector: string, attribute: string, content: string) {
   element.setAttribute(attribute, content);
 }
 
+function setCanonical(path: string) {
+  let link = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'canonical';
+    document.head.appendChild(link);
+  }
+  link.href = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+}
+
+function setOgUrl(path: string) {
+  setMetaTag('meta[property="og:url"]', 'content', path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+}
+
+function setOgType(type: 'website' | 'article') {
+  setMetaTag('meta[property="og:type"]', 'content', type);
+}
+
 export function useDocumentMeta(pageKey: MetaPageKey, language: Language, customTitle?: string, customDescription?: string) {
   useEffect(() => {
     const meta = META_BY_PAGE[pageKey][language];
@@ -179,5 +198,21 @@ export function useDocumentMeta(pageKey: MetaPageKey, language: Language, custom
     setMetaTag('meta[property="og:locale"]', 'content', language === 'lt' ? 'lt_LT' : 'en_GB');
     setMetaTag('meta[name="twitter:title"]', 'content', customTitle || meta.ogTitle);
     setMetaTag('meta[name="twitter:description"]', 'content', customDescription || meta.ogDescription);
+
+    if (pageKey === 'home') {
+      setCanonical('/');
+      setOgUrl('/');
+      setOgType('website');
+    } else if (pageKey === 'article') {
+      const slug = window.location.pathname.replace(/^\/tekstai\//, '');
+      setCanonical(`/tekstai/${slug}`);
+      setOgUrl(`/tekstai/${slug}`);
+      setOgType('article');
+    } else if (CANONICAL_PATH_BY_PAGE[pageKey]) {
+      const path = CANONICAL_PATH_BY_PAGE[pageKey];
+      setCanonical(path);
+      setOgUrl(path);
+      setOgType('website');
+    }
   }, [pageKey, language, customTitle, customDescription]);
 }

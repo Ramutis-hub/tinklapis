@@ -47,7 +47,10 @@ export function HomePage() {
                   src="/images/portretas_melynas_svarkas_pataisyta_akiu_spalva.png"
                   alt="Psichoterapeutas Ramutis Klimanskis"
                   className="w-full h-full object-cover object-center"
+                  width={448}
+                  height={560}
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                 />
               </div>
