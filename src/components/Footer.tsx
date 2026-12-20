@@ -11,6 +11,7 @@ export function Footer() {
     { to: '/apie-mane', label: language === 'lt' ? 'Apie mane' : 'About me' },
     { to: '/poru-terapija', label: language === 'lt' ? 'Porų terapija' : 'Couples therapy' },
     { to: '/individuali-terapija', label: language === 'lt' ? 'Individuali terapija' : 'Individual therapy' },
+    { to: '/artumas-ir-seksualumas', label: language === 'lt' ? 'Artumas ir seksualumas' : 'Intimacy & Sexuality' },
     { to: '/tekstai', label: language === 'lt' ? 'Tekstai' : 'Writing' },
     { to: '/kontaktai', label: language === 'lt' ? 'Kontaktai' : 'Contact' },
   ];

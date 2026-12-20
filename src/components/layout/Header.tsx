@@ -28,6 +28,7 @@ export function Header() {
     { to: '/apie-mane', label: language === 'lt' ? 'Apie mane' : 'About' },
     { to: '/poru-terapija', label: language === 'lt' ? 'Porų terapija' : 'Couples Therapy' },
     { to: '/individuali-terapija', label: language === 'lt' ? 'Individuali terapija' : 'Individual Therapy' },
+    { to: '/artumas-ir-seksualumas', label: language === 'lt' ? 'Artumas ir seksualumas' : 'Intimacy & Sexuality' },
     { to: '/tekstai', label: language === 'lt' ? 'Tekstai' : 'Writing' },
     { to: '/kontaktai', label: language === 'lt' ? 'Kontaktai' : 'Contact' },
   ];
@@ -53,12 +54,12 @@ export function Header() {
 
           {/* Desktop navigation + actions */}
           <div className="hidden lg:flex h-full items-center">
-            <div className="flex h-full items-center gap-4 xl:gap-7 mr-4 xl:mr-7">
+            <div className="flex h-full items-center gap-3.5 xl:gap-6 mr-3.5 xl:mr-6">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`relative inline-flex h-full items-center leading-none text-xs xl:text-sm transition-colors font-medium whitespace-nowrap ${
+                  className={`relative inline-flex h-full items-center leading-none text-[0.875rem] transition-colors font-medium whitespace-nowrap ${
                     isActive(link.to)
                       ? 'text-therapy-sage-700 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-px after:bg-therapy-sage-600'
                       : 'text-therapy-warm-800 hover:text-therapy-sage-600'
@@ -70,9 +71,9 @@ export function Header() {
             </div>
             <Link
               to="/kontaktai"
-              className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-4 py-2 hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-[0.8rem] h-[40px]"
+              className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-4 py-2 hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-[0.875rem] h-[40px] whitespace-nowrap"
             >
-              {t.contact.cta}
+              {language === 'lt' ? 'Registruotis' : 'Book a session'}
             </Link>
             <div className="ml-5 flex items-center gap-1.5 text-xs text-therapy-warm-400">
               <button
