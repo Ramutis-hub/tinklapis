@@ -221,16 +221,17 @@ const translations: Record<Language, Translations> = {
     about: {
       title: 'Apie mane',
       paragraphs: [
-        'Esu Ramutis Klimanskis, klinikinės psichologijos magistras, psichoterapeutas. Klinikinės psichologijos magistro studijas su pagyrimu baigiau Université Côte d’Azur Prancūzijoje.',
-        'Dirbu su suaugusiais žmonėmis ir poromis. Savo praktikoje daug dėmesio skiriu santykiams, artumui, seksualumui ir tam, kaip ankstesnė mūsų patirtis atsiskleidžia dabartiniuose santykiuose.',
-        'Susitikimuose man svarbu pastebėti, kas vyksta tarp mūsų. Kartais apie žmogaus patirtį daug pasako tai, kaip jis kalba, kada nutyla, kaip jam sekasi išsakyti savo norus, nesutikti ar priimti kito žmogaus dėmesį.',
-        'Man svarbu, kad terapijoje būtų galima kalbėti ir apie tai, kas vyksta mūsų pačių santykyje, įskaitant nepatogumą, nusivylimą ar nesutarimus.',
+        'Man įdomu, kaip mes, žmonės, kuriame santykius. Kaip nutinka, kad ilgėdamiesi artumo vienas nuo kito tolstame, mylėdami įskaudiname, o kartais būdami šalia artimiausio žmogaus jaučiamės vieniši. Šie klausimai man pažįstami ir iš mano paties gyvenimo. Asmeninė psichoterapija, studijos, susitikimai su mokytojais, artimais žmonėmis ir tais, kuriuos sutinku savo kabinete, iki šiol keičia mano supratimą apie save ir kitus.',
+        'Esu smalsus žmogus. Mėgstu skaityti, keliauti, lankytis teatre, daug metų domiuosi meditacija. Man patinka judėti, bėgioti, važiuoti dviračiu. Vertinu laiką vienumoje ir pokalbius, kuriuose galiu dalytis tuo, kas man iš tiesų rūpi.',
+        'Dirbdamas psichoterapeutu dažnai susimąstau, kiek daug apie žmogų galima sužinoti tiesiog būnant su juo. Kaip jis pasakoja apie save, kada nutyla, kaip jam sekasi priimti dėmesį, išsakyti savo norus ar nesutikti su manimi.',
+        'Mūsų susitikimuose dalijuosi tuo, ką pastebiu, kartais ir tuo, ką jaučiu būdamas su jumis. Būna, kad mane sujaudina žmogaus pasakojimas. Kartu juokiamės, džiaugiamės tuo, kas vyksta jo gyvenime. Būna, kad ir aš nežinau, ką pasakyti. Man svarbu, kad galėtume kalbėti ir apie tai, kas vyksta tarp mūsų. Jeigu pasijusite nesuprasti, supyksite ant manęs, nusivilsite ar pastebėsite, kad stengiatės man įtikti, norėčiau, kad galėtume prie to sustoti.',
+        'Iš savo patirties žinau, kaip gera, kai šalia kito žmogaus galiu sau leisti būti jautrus, abejojantis, kartais prieštaringas. Ir kiek daug gali reikšti patirtis, kai parodęs tai, ką ilgai slėpei, vis dar jauti, kad kitas žmogus yra šalia.',
       ],
-      approachTitle: 'Apie mano darbo kryptį',
+      approachTitle: 'Kaip dirbu',
       approach:
         'Mano terapinis darbas remiasi dialogu, gyvu susitikimu ir dėmesiu tam, kas vyksta čia ir dabar – tarp terapeuto ir kliento, tarp partnerių, tarp žmogaus ir jo paties patirties.\n\nStudijuoju ir gilinuosi į Geštalto psichoterapiją, psichoanalitinį mąstymą, porų terapiją ir emociškai fokusuotą terapiją / EFT. EFT man artima kaip kryptis, padedanti porose matyti prisirišimo poreikius, emocinius ciklus ir saugaus ryšio atkūrimo galimybę.',
       education: {
-        title: 'Išsilavinimas ir mokymai',
+        title: 'Išsilavinimas ir profesinė patirtis',
         items: [
           {
             title: 'Klinikinės psichologijos magistras, su pagyrimu',
@@ -408,16 +409,17 @@ const translations: Record<Language, Translations> = {
     about: {
       title: 'About me',
       paragraphs: [
-        'I am Ramutis Klimanskis, a clinical psychologist and psychotherapist. I completed a Master’s degree in Clinical Psychology with honours at Université Côte d’Azur in France.',
-        'I work with adults and couples. In my practice, I pay particular attention to relationships, intimacy, sexuality, and the ways our earlier experiences become present in our relationships today.',
-        'In our meetings, it matters to me to notice what is happening between us. A person’s experience is sometimes expressed not only in what they say, but also in how they speak, when they fall silent, and how easy or difficult it is to express their wishes, disagree, or receive another person’s attention.',
-        'I want therapy to be a place where we can also speak about what is happening in our own relationship, including discomfort, disappointment, or disagreement.',
+        "I am interested in how we, as people, create relationships. How it happens that, longing for closeness, we move away from one another; that, loving one another, we hurt each other; and that sometimes, while being beside the person closest to us, we feel alone. These questions are familiar to me from my own life as well. Personal psychotherapy, my studies, meetings with teachers, people close to me, and those I meet in my consulting room continue to change how I understand myself and others.",
+        "I am a curious person. I enjoy reading, travelling, going to the theatre, and have been interested in meditation for many years. I like to move, run and cycle. I value time alone and conversations in which I can share what truly matters to me.",
+        "As a psychotherapist, I often find myself thinking about how much we can learn about a person simply by being with them. How they speak about themselves, when they fall silent, how easy it is for them to receive attention, express what they want, or disagree with me.",
+        "In our meetings, I share what I notice, and sometimes what I feel while being with you. There are times when a person’s story moves me. We laugh together and feel glad about what is happening in their life. There are times when I do not know what to say either. It matters to me that we can talk about what is happening between us. If you feel misunderstood, become angry with me, feel disappointed, or notice that you are trying to please me, I would like us to be able to pause there.",
+        "From my own experience, I know how good it can feel to allow myself to be sensitive, uncertain and sometimes contradictory in the presence of another person. And how much it can mean to show something you have kept hidden for a long time and still feel that the other person is there with you.",
       ],
-      approachTitle: 'My therapeutic approach',
+      approachTitle: 'How I work',
       approach:
         'My therapeutic work is grounded in dialogue, genuine encounter and attention to what is happening here and now \u2014 between therapist and client, between partners, and between a person and their own experience.\n\nMy ongoing training and study include Gestalt psychotherapy, psychoanalytic thinking, couples therapy and Emotionally Focused Therapy (EFT). I value EFT as an approach that helps us understand attachment needs, emotional cycles and the possibility of rebuilding a secure connection within a couple.',
       education: {
-        title: 'Education & Training',
+        title: 'Education and professional experience',
         items: [
           {
             title: 'Master\u2019s degree in Clinical Psychology, with honours',
