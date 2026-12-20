@@ -21,7 +21,7 @@ export const ANALYTICS_SOURCES: AnalyticsSource[] = [
   'other',
 ];
 
-type EventType = 'visit' | 'inquiry' | 'contact_page' | 'tel_click' | 'email_click';
+type EventType = 'visit' | 'inquiry' | 'contact_page' | 'contact_page_view' | 'tel_click' | 'email_click';
 
 const analyticsEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/track-analytics`;
 
@@ -29,13 +29,11 @@ const analyticsEndpoint = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/tra
 // post-conversion page; /statistika and admin paths are owner-only.
 const EXCLUDED_PATHS = ['/statistika', '/thank-you', '/admin', '/private', '/dashboard'];
 
-// Paths counted as "reached the contact page" for the funnel.
-const CONTACT_PATHS = ['/kontaktai'];
+// Classify once per session, remembered in sessionStorage so the ORIGINAL
+// traffic source survives reloads and in-site navigation for the whole
+// browser session (a plain string, never linked to identity).
+const SOURCE_KEY = 'analytics-source';
 
-// Classify once per visit in memory only. No cookies and no storage: a
-// GCLID is detected solely to classify the visit as paid Google traffic;
-// its value is never stored or sent.
-let cachedSource: AnalyticsSource | null = null;
 // One visit-counting decision per page load.
 let visitCounted = false;
 // Funnel events fire at most once per visit per type, in memory.
@@ -49,14 +47,27 @@ const supabase = createClient(
   import.meta.env.VITE_SUPABASE_ANON_KEY,
 );
 
+// Bolt.new preview, localhost and any non-production host never count.
+// The real site is served from ramutisklimanskis.lt (and www / .eu alias).
+function isTestEnvironment(): boolean {
+  if (import.meta.env.DEV) return true;
+  try {
+    const h = window.location.hostname.toLowerCase();
+    return h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' ||
+      h.endsWith('.localhost') || h.endsWith('.bolt.preview') ||
+      h.endsWith('boltnew.com') || h.endsWith('bolt.dev') ||
+      h.endsWith('webcontainer.io') || h.endsWith('bolt.new') ||
+      // locally built preview servers reached by IP or LAN
+      /^(10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.)/.test(h) ||
+      h === '[::1]';
+  } catch {
+    return false;
+  }
+}
+
 function isExcludedPath(): boolean {
   const p = window.location.pathname;
   return EXCLUDED_PATHS.some((e) => p === e || p.startsWith(`${e}/`));
-}
-
-function isContactPath(): boolean {
-  const p = window.location.pathname;
-  return CONTACT_PATHS.some((c) => p === c || p.startsWith(`${c}/`));
 }
 
 function looksLikeBot(): boolean {
@@ -73,6 +84,34 @@ function looksLikeBot(): boolean {
   }
 }
 
+// Exposed so the statistics page can show whether the current browser is in
+// a preview/development environment (where counting is disabled entirely).
+export function isTestEnvironmentActive(): boolean {
+  return isTestEnvironment();
+}
+
+// Local switch on the statistics page: "don't count my visits". Stored in
+// localStorage so it persists after the browser is closed. A plain boolean,
+// no identity data.
+const OPT_OUT_KEY = 'analytics-exclude-own';
+
+export function isOwnVisitsExcluded(): boolean {
+  try {
+    return localStorage.getItem(OPT_OUT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setOwnVisitsExcluded(excluded: boolean): void {
+  try {
+    if (excluded) localStorage.setItem(OPT_OUT_KEY, '1');
+    else localStorage.removeItem(OPT_OUT_KEY);
+  } catch {
+    // storage unavailable: the switch degrades gracefully (stays off)
+  }
+}
+
 async function isOwner(): Promise<boolean> {
   try {
     const { data } = await supabase.auth.getSession();
@@ -82,9 +121,20 @@ async function isOwner(): Promise<boolean> {
   }
 }
 
+// Combined gate applied to every event: test environments, excluded paths,
+// bots, the owner's opt-out switch and a signed-in owner session all
+// suppress counting.
+function shouldCount(): boolean {
+  if (isTestEnvironment()) return false;
+  if (isExcludedPath()) return false;
+  if (looksLikeBot()) return false;
+  if (isOwnVisitsExcluded()) return false;
+  return true;
+}
+
 // Session deduplication: a reload of the same page would otherwise count as
-// another visit. The flag is a random number in sessionStorage — not linked
-// to any identity, never sent anywhere, and cleared when the tab closes.
+// another visit. The flag is a marker in sessionStorage — not linked to any
+// identity, never sent anywhere, and cleared when the tab closes.
 function hasActiveVisitSession(): boolean {
   try {
     return !!sessionStorage.getItem('analytics-visit-counted');
@@ -140,10 +190,32 @@ function classifyLanding(): AnalyticsSource {
   }
 }
 
+// The landing source is resolved once per browser SESSION: the first
+// classification is kept in sessionStorage and reused across in-site
+// navigation and page reloads, so a paid visitor remains attributed to the
+// paid source for the whole session.
 function getSource(): AnalyticsSource {
-  if (!cachedSource) cachedSource = classifyLanding();
-  return cachedSource;
+  if (cachedSource) return cachedSource;
+  try {
+    const stored = sessionStorage.getItem(SOURCE_KEY);
+    if (stored && ANALYTICS_SOURCES.includes(stored as AnalyticsSource)) {
+      cachedSource = stored as AnalyticsSource;
+      return cachedSource;
+    }
+  } catch {
+    // fall through to fresh classification
+  }
+  const fresh = classifyLanding();
+  cachedSource = fresh;
+  try {
+    sessionStorage.setItem(SOURCE_KEY, fresh);
+  } catch {
+    // private mode: source may change after reload; acceptable
+  }
+  return fresh;
 }
+
+let cachedSource: AnalyticsSource | null = null;
 
 function post(type: EventType): void {
   try {
@@ -166,8 +238,7 @@ export function trackVisit(): void {
   if (visitCounted) return;
   visitCounted = true;
 
-  if (isExcludedPath()) return;
-  if (looksLikeBot()) return;
+  if (!shouldCount()) return;
   if (hasActiveVisitSession()) return;
 
   // Owner check is async; the event is only sent if no owner session exists.
@@ -179,9 +250,12 @@ export function trackVisit(): void {
   }).catch(() => {});
 }
 
-// Contact page reach (Lithuanian and English paths) — counted once per visit
-// even across repeated visits within the same SPA navigation.
+// Two separate contact-page metrics:
+// - contact_page_view: every load of /kontaktai (page views)
+// - contact_page: unique sessions that reached the contact page
+//   (at most once per session, so the reach ratio stays meaningful)
 export function trackContactPageView(): void {
+  trackFunnel('contact_page_view');
   trackFunnel('contact_page');
 }
 
@@ -198,16 +272,38 @@ export function trackInquiry(): void {
 }
 
 function trackFunnel(eventType: EventType): void {
-  if (isExcludedPath()) return;
-  if (looksLikeBot()) return;
-  if (eventType !== 'inquiry' && funnelCounted.has(eventType)) return;
+  if (!shouldCount()) return;
 
   if (!ownerExcluded) ownerExcluded = isOwner();
   ownerExcluded.then((excluded) => {
     if (excluded) return;
-    funnelCounted.add(eventType);
+    // Contact-page uniqueness is enforced by the session flag below; other
+    // funnel events stay once-per-visit via the in-memory set.
+    if (eventType !== 'contact_page_view' && eventType !== 'contact_page') {
+      if (funnelCounted.has(eventType)) return;
+      funnelCounted.add(eventType);
+    }
+    if (eventType === 'contact_page' && hasContactSessionFlag()) return;
+    if (eventType === 'contact_page') markContactSession();
     post(eventType);
   }).catch(() => {});
+}
+
+// Session flag for "already reached the contact page this session".
+function hasContactSessionFlag(): boolean {
+  try {
+    return !!sessionStorage.getItem('analytics-contact-counted');
+  } catch {
+    return false;
+  }
+}
+
+function markContactSession(): void {
+  try {
+    sessionStorage.setItem('analytics-contact-counted', '1');
+  } catch {
+    // private mode: contact page may be recounted after reload; acceptable
+  }
 }
 
 // Listens globally for telephone and email link clicks, so every existing

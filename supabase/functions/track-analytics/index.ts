@@ -298,7 +298,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    const eventType = ['inquiry', 'contact_page', 'tel_click', 'email_click'].includes(body.type ?? '')
+    const eventType = ['inquiry', 'contact_page', 'contact_page_view', 'tel_click', 'email_click'].includes(body.type ?? '')
       ? body.type!
       : 'visit';
 

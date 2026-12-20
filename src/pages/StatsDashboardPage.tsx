@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { useSearchParams } from 'react-router-dom';
 import { BarChart3, LogIn, LogOut, RefreshCw, AlertCircle, KeyRound } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { isOwnVisitsExcluded, setOwnVisitsExcluded, isTestEnvironmentActive } from '../utils/analytics';
 
 type SourceName =
   | 'google_ads'
@@ -19,6 +20,7 @@ interface SummaryRow {
   source: SourceName;
   visits: number | null;
   contact_page_visits: number | null;
+  contact_page_views: number | null;
   tel_clicks: number | null;
   email_clicks: number | null;
   inquiries: number | null;
@@ -57,6 +59,7 @@ export function StatsDashboardPage() {
   const [setupPassword, setSetupPassword] = useState('');
   const [setupConfirm, setSetupConfirm] = useState('');
   const [setupDone, setSetupDone] = useState(false);
+  const [ownExcluded, setOwnExcluded] = useState(() => isOwnVisitsExcluded());
 
   const supabase = createClient(
     import.meta.env.VITE_SUPABASE_URL,
@@ -203,18 +206,20 @@ export function StatsDashboardPage() {
     (acc, r) => ({
       visits: acc.visits + Number(r.visits ?? 0),
       contactPage: acc.contactPage + Number(r.contact_page_visits ?? 0),
+      contactViews: acc.contactViews + Number(r.contact_page_views ?? 0),
       telClicks: acc.telClicks + Number(r.tel_clicks ?? 0),
       emailClicks: acc.emailClicks + Number(r.email_clicks ?? 0),
       inquiries: acc.inquiries + Number(r.inquiries ?? 0),
     }),
-    { visits: 0, contactPage: 0, telClicks: 0, emailClicks: 0, inquiries: 0 },
+    { visits: 0, contactPage: 0, contactViews: 0, telClicks: 0, emailClicks: 0, inquiries: 0 },
   );
 
   const bySource = Object.entries(
-    rows.reduce<Record<string, { visits: number; contactPage: number; telClicks: number; emailClicks: number; inquiries: number }>>((acc, r) => {
-      if (!acc[r.source]) acc[r.source] = { visits: 0, contactPage: 0, telClicks: 0, emailClicks: 0, inquiries: 0 };
+    rows.reduce<Record<string, { visits: number; contactPage: number; contactViews: number; telClicks: number; emailClicks: number; inquiries: number }>>((acc, r) => {
+      if (!acc[r.source]) acc[r.source] = { visits: 0, contactPage: 0, contactViews: 0, telClicks: 0, emailClicks: 0, inquiries: 0 };
       acc[r.source].visits += Number(r.visits ?? 0);
       acc[r.source].contactPage += Number(r.contact_page_visits ?? 0);
+      acc[r.source].contactViews += Number(r.contact_page_views ?? 0);
       acc[r.source].telClicks += Number(r.tel_clicks ?? 0);
       acc[r.source].emailClicks += Number(r.email_clicks ?? 0);
       acc[r.source].inquiries += Number(r.inquiries ?? 0);
@@ -223,6 +228,8 @@ export function StatsDashboardPage() {
   ).sort((a, b) => b[1].inquiries - a[1].inquiries || b[1].visits - a[1].visits);
 
   const label = (lt: string, en: string) => (language === 'lt' ? lt : en);
+  const testEnv = isTestEnvironmentActive();
+  const countingActive = !ownExcluded && !testEnv;
 
   const inputClass =
     'w-full rounded-sm bg-therapy-warm-700/60 border border-therapy-warm-600/50 px-4 py-2.5 text-sm text-white placeholder-therapy-warm-400 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60';
@@ -303,6 +310,65 @@ export function StatsDashboardPage() {
           <h1 className="text-2xl md:text-3xl font-serif text-white font-normal">
             {label('Svetainės statistika', 'Website statistics')}
           </h1>
+        </div>
+
+        <div
+          className={`mb-8 max-w-4xl p-4 border rounded-sm ${
+            countingActive
+              ? 'bg-therapy-sage-900/40 border-therapy-sage-400/40'
+              : 'bg-red-900/30 border-red-400/40'
+          }`}
+          role="status"
+        >
+          <p className={`text-sm leading-relaxed ${countingActive ? 'text-therapy-sage-100' : 'text-red-100'}`}>
+            {testEnv
+              ? label(
+                  'Ši peržiūra yra testavimo aplinka (Bolt Preview arba development) – jūsų apsilankymai čia NĖra skaičiuojami. Reali svetainės statistika renkama tik iš ramutisklimanskis.lt.',
+                  'This preview is a test environment (Bolt Preview or development) – your visits here are NOT counted. Real statistics are collected only from ramutisklimanskis.lt.',
+                )
+              : ownExcluded
+                ? label(
+                    'Šios naršyklės apsilankymai ŠIUO METU NESKAIČIUOJAMI (įjungtas „Neskaičiuoti mano apsilankymų“).',
+                    'Visits from this browser are CURRENTLY NOT counted ("Do not count my visits" is on).',
+                  )
+                : label(
+                    'Šios naršyklės apsilankymai ŠIUO METU SKAIČIUOJAMI į bendrą statistiką.',
+                    'Visits from this browser are CURRENTLY counted in the statistics.',
+                  )}
+          </p>
+        </div>
+
+        <div className="mb-8 max-w-4xl flex items-center justify-between gap-4 p-4 bg-therapy-warm-700/40 border border-therapy-warm-600/40 rounded-sm">
+          <div>
+            <p className="text-therapy-warm-100 text-sm font-medium">
+              {label('Neskaičiuoti mano apsilankymų', 'Do not count my visits')}
+            </p>
+            <p className="text-therapy-warm-300 text-xs mt-1 leading-relaxed">
+              {label(
+                'Įjungus ši naršyklė daugiau nebebus įskaitoma į vizitų, kontaktų puslapio atidarymų, telefonų ir el. pašto paspaudimų bei užklausų statistiką. Nustatymas išlieka šioje naršyklėje ir jį uždarius.',
+                'When on, this browser is excluded from visit, contact-page, phone/email click and inquiry statistics. The setting persists in this browser after it is closed.',
+              )}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={ownExcluded}
+            onClick={() => {
+              const next = !ownExcluded;
+              setOwnVisitsExcluded(next);
+              setOwnExcluded(next);
+            }}
+            className={`relative inline-flex h-7 w-12 flex-shrink-0 items-center rounded-full transition-colors ${
+              ownExcluded ? 'bg-therapy-sage-500' : 'bg-therapy-warm-600'
+            }`}
+          >
+            <span
+              className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform ${
+                ownExcluded ? 'translate-x-6' : 'translate-x-1'
+              }`}
+            />
+          </button>
         </div>
 
         {!session ? (
@@ -421,10 +487,11 @@ export function StatsDashboardPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {[
-                { label: 'Vizitai', value: totals.visits > 0 || rows.some((r) => r.visits !== null) ? totals.visits : null },
-                { label: 'Aplankė kontaktus', value: rows.some((r) => r.contact_page_visits !== null) ? totals.contactPage : null },
+                { label: 'Vizitai', value: rows.some((r) => r.visits !== null) ? totals.visits : null },
+                { label: 'Aplankė kontaktus (sesijos)', value: rows.some((r) => r.contact_page_visits !== null) ? totals.contactPage : null },
+                { label: 'Kontaktų puslapio peržiūros', value: rows.some((r) => r.contact_page_views !== null) ? totals.contactViews : null },
                 { label: 'Telefono paspaudimai', value: rows.some((r) => r.tel_clicks !== null) ? totals.telClicks : null },
                 { label: 'El. pašto paspaudimai', value: rows.some((r) => r.email_clicks !== null) ? totals.emailClicks : null },
                 { label: 'Užklausos', value: rows.some((r) => r.inquiries !== null) ? totals.inquiries : null },
@@ -444,6 +511,7 @@ export function StatsDashboardPage() {
                     <th className="text-left px-4 py-3 font-medium">Šaltinis</th>
                     <th className="text-right px-4 py-3 font-medium">Vizitai</th>
                     <th className="text-right px-4 py-3 font-medium">Aplankė kontaktus</th>
+                    <th className="text-right px-4 py-3 font-medium">Kontaktų peržiūros</th>
                     <th className="text-right px-4 py-3 font-medium">Kontaktų puslapio pasiekiamumas (%)</th>
                     <th className="text-right px-4 py-3 font-medium">Telefono paspaudimai</th>
                     <th className="text-right px-4 py-3 font-medium">El. pašto paspaudimai</th>
@@ -454,7 +522,7 @@ export function StatsDashboardPage() {
                 <tbody>
                   {rows.length === 0 && !loading && (
                     <tr>
-                      <td colSpan={9} className="px-4 py-6 text-center text-therapy-warm-300">
+                      <td colSpan={10} className="px-4 py-6 text-center text-therapy-warm-300">
                         {label('Šiuo laikotarpiu duomenų nėra.', 'No data for this period.')}
                       </td>
                     </tr>
@@ -469,6 +537,7 @@ export function StatsDashboardPage() {
                         <td className="px-4 py-2.5">{SOURCE_LABELS[r.source]?.[language] ?? r.source}</td>
                         <td className="px-4 py-2.5 text-right">{r.visits ?? '—'}</td>
                         <td className="px-4 py-2.5 text-right">{r.contact_page_visits ?? '—'}</td>
+                        <td className="px-4 py-2.5 text-right">{r.contact_page_views ?? '—'}</td>
                         <td className="px-4 py-2.5 text-right">{contactRate}</td>
                         <td className="px-4 py-2.5 text-right">{r.tel_clicks ?? '—'}</td>
                         <td className="px-4 py-2.5 text-right">{r.email_clicks ?? '—'}</td>
