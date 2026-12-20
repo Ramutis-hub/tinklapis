@@ -15,18 +15,18 @@ export function ArticleCard({ article, language, compact = false }: ArticleCardP
   return (
     <Link to={`/tekstai/${article.slug}`} className="group block h-full">
       <article className="flex flex-col h-full pb-5 border-b border-therapy-warm-200 transition-all duration-300 hover:border-therapy-sage-300">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-therapy-sage-600 tracking-wide mb-3">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem] font-medium text-therapy-sage-700 tracking-wide mb-3">
           <span>{CATEGORY_LABELS[article.category][language]}</span>
           <span aria-hidden="true">·</span>
           <span>
             {language === 'en' ? `${getReadingMinutes(article, language)} min read` : `${getReadingMinutes(article, language)} min. skaitymo`}
           </span>
         </div>
-        <h3 className={`font-serif text-therapy-warm-800 font-medium leading-snug mb-3 group-hover:text-therapy-sage-700 transition-colors ${compact ? 'text-base md:text-lg' : 'text-lg md:text-xl'}`}>
+        <h3 className={`font-serif text-therapy-warm-800 font-medium leading-snug mb-3 group-hover:text-therapy-sage-700 transition-colors ${compact ? 'text-[1.25rem] md:text-[1.375rem]' : 'text-[1.3125rem] md:text-[1.375rem]'}`}>
           {article.title[language]}
         </h3>
         {!compact && (
-          <p className="flex-1 text-sm text-therapy-warm-600 leading-relaxed mb-4">
+          <p className="flex-1 text-base text-therapy-warm-700 leading-relaxed mb-4">
             {article.excerpt[language]}
           </p>
         )}

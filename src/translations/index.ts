@@ -134,7 +134,7 @@ const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Psichoterapija poroms ir individualiai',
-      subtitle: 'Klinikinės psichologijos magistras, psichoterapeutas',
+      subtitle: 'Klinikinis psichologas, psichoterapeutas',
       intro: 'Vilnius · Žvėrynas · Nuotolinės konsultacijos',
       description:
         'Dirbu su žmonėmis ir poromis, susiduriančiais su santykių sunkumais, nerimu, vienatve, neištikimybe, emociniu nutolimu ir seksualinio artumo klausimais.\n\nTerapijoje man svarbu suprasti, kas vyksta tarp žmonių. Kaip nutinka, kad ilgėdamiesi artumo vienas nuo kito tolstame, o norėdami būti išgirsti vis dažniau ginamės arba nutylame.\n\nKonsultuoju Vilniuje ir nuotoliniu būdu lietuvių, anglų ir rusų kalbomis.',
@@ -325,7 +325,7 @@ const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Psychotherapy for Couples and Individuals',
-      subtitle: 'Clinical psychologist and psychotherapist',
+      subtitle: 'Clinical psychologist, psychotherapist',
       intro: 'Vilnius · Žvėrynas · Online consultations',
       description:
         'I work with individuals and couples facing relationship difficulties, anxiety, loneliness, infidelity, emotional distance and questions of sexual intimacy.\n\nIn my work, I pay particular attention to what happens between people and how they experience their relationships. How is it that, longing for closeness, we begin to move away from one another, and that, wanting to be heard, we increasingly defend ourselves or fall silent?\n\nI offer in-person sessions in Vilnius and online consultations in Lithuanian, English and Russian.',

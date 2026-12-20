@@ -28,18 +28,18 @@ export function HomePage() {
             backgroundSize: '24px 24px',
           }}
         />
-        <div className="max-w-6xl mx-auto px-6 relative z-10 pt-14 md:pt-16 pb-0 w-full">
+        <div className="max-w-[1104px] mx-auto px-6 relative z-10 pt-14 md:pt-16 pb-0 w-full">
           <FadeIn delay={0.05}>
             <p className="text-xs tracking-[0.18em] uppercase text-therapy-sage-500 font-medium text-center mb-5 md:mb-6">
               {t.hero.intro}
             </p>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <h1 className="text-2xl md:text-3xl lg:text-[2.2rem] font-serif text-therapy-warm-800 font-normal leading-[1.2] text-center mb-8 md:mb-10 max-w-xl mx-auto">
+            <h1 className="text-[2rem] md:text-[2.375rem] lg:text-[2.5rem] font-serif text-therapy-warm-800 font-normal leading-[1.2] text-center mb-8 md:mb-10 max-w-xl mx-auto">
               {t.hero.title}
             </h1>
           </FadeIn>
-          <div className="grid gap-8 md:grid-cols-[minmax(0,448px)_minmax(0,540px)] md:gap-[80px] md:items-center md:justify-center">
+          <div className="grid gap-8 md:grid-cols-[minmax(0,448px)_minmax(0,540px)] md:gap-[72px] md:items-center md:justify-center">
             <FadeIn delay={0.25} direction="right">
               <div className="aspect-[4/5] rounded-t-sm overflow-hidden max-w-md mx-auto md:mx-0"
                 style={{ boxShadow: '0 -4px 30px -4px rgba(74,65,55,0.12)' }}>
@@ -55,10 +55,10 @@ export function HomePage() {
             <div className="space-y-5 pb-8 md:pb-0 max-w-[560px]">
               <FadeIn delay={0.3}>
                 <>
-                  <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal leading-tight">
+                  <h2 className="text-[1.625rem] md:text-[1.75rem] font-serif text-therapy-warm-800 font-normal leading-tight">
                     Ramutis Klimanskis
                   </h2>
-                  <p className="text-base md:text-[1.0625rem] text-therapy-sage-700 font-normal leading-[1.65]">
+                  <p className="text-[1.0625rem] md:text-[1.125rem] text-therapy-sage-700 font-normal leading-[1.65]">
                     {t.hero.subtitle}
                   </p>
                 </>
@@ -76,7 +76,7 @@ export function HomePage() {
                 <div className="flex flex-wrap items-center gap-4 pt-1">
                   <Link
                     to="/kontaktai"
-                    className="inline-flex items-center justify-center border border-therapy-sage-500 text-therapy-sage-700 px-6 py-3 hover:bg-therapy-sage-50 transition-all duration-300 font-medium rounded-sm text-sm tracking-wide"
+                    className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-6 py-3 hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-sm tracking-wide"
                   >
                     {t.hero.cta}
                   </Link>
@@ -109,8 +109,8 @@ export function HomePage() {
 
       {/* Three main directions */}
       <section className="py-12 md:py-16 bg-white">
-        <div className="max-w-5xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8">
+        <div className="max-w-[1000px] mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-8 items-stretch">
             <FadeIn>
               <ServiceCard
                 title={t.services.couples.title}
@@ -145,7 +145,7 @@ export function HomePage() {
 
       {/* Articles section */}
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-t border-therapy-warm-200/60">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-[1000px] mx-auto px-6">
           <FadeIn>
             <h2 className="text-lg md:text-xl font-serif text-therapy-warm-800 font-normal mb-3">
               {language === 'lt' ? 'Tekstai apie santykius ir terapiją' : 'Writing on Relationships and Therapy'}

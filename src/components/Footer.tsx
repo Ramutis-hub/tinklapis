@@ -39,19 +39,19 @@ export function Footer() {
 
           {/* Contacts */}
           <div className="md:order-2">
-            <h3 className="text-sm font-medium text-therapy-warm-100 tracking-wide mb-4">
+            <h3 className="text-[1.0625rem] md:text-[1.125rem] font-medium text-therapy-warm-100 tracking-wide mb-4">
               {lt ? 'Kontaktai' : 'Contact'}
             </h3>
-            <ul className="space-y-2.5 text-[15px]">
+            <ul className="space-y-2.5 text-[0.9375rem] md:text-base">
               <li>
-                <a href="tel:+37062176092" className="text-therapy-warm-300 hover:text-therapy-warm-100 transition-colors">
+                <a href="tel:+37062176092" className="text-therapy-warm-200 hover:text-therapy-warm-100 transition-colors">
                   +370 621 76092
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:ramutis.klimanskis@gmail.com"
-                  className="text-therapy-warm-300 hover:text-therapy-warm-100 transition-colors break-all"
+                  className="text-therapy-warm-200 hover:text-therapy-warm-100 transition-colors break-all"
                 >
                   ramutis.klimanskis@gmail.com
                 </a>
@@ -61,7 +61,7 @@ export function Footer() {
                   href="https://www.google.com/maps/search/?api=1&query=Liepyno+g.+11%2C+Vilnius"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-therapy-warm-300 hover:text-therapy-warm-100 transition-colors"
+                  className="text-therapy-warm-200 hover:text-therapy-warm-100 transition-colors"
                 >
                   {lt ? 'Liepyno g. 11, Žvėrynas, Vilnius' : 'Liepyno St. 11, Žvėrynas, Vilnius'}
                 </a>
@@ -82,13 +82,13 @@ export function Footer() {
             aria-label={lt ? 'Poraštės navigacija' : 'Footer navigation'}
             className="md:order-1"
           >
-            <h3 className="text-sm font-medium text-therapy-warm-100 tracking-wide mb-4">
+            <h3 className="text-[1.0625rem] md:text-[1.125rem] font-medium text-therapy-warm-100 tracking-wide mb-4">
               {lt ? 'Navigacija' : 'Navigation'}
             </h3>
             <ul className="space-y-2.5 text-[15px]">
               {navLinks.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="text-therapy-warm-300 hover:text-therapy-warm-100 transition-colors">
+                  <Link to={link.to} className="text-therapy-warm-200 hover:text-therapy-warm-100 transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -97,7 +97,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 pt-5 border-t border-therapy-warm-700/40 text-xs text-therapy-warm-400">
+        <div className="mt-10 pt-5 border-t border-therapy-warm-700/40 text-[0.8125rem] text-therapy-warm-300">
           <span>{`© ${new Date().getFullYear()} Ramutis Klimanskis`}</span>
         </div>
       </div>

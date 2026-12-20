@@ -61,7 +61,7 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
         </Link>
 
         <div className="mb-3">
-          <span className="text-xs font-medium text-therapy-sage-600 tracking-wide">
+          <span className="text-[0.8125rem] font-medium text-therapy-sage-700 tracking-wide">
             {CATEGORY_LABELS[article.category][lang]}
           </span>
         </div>
@@ -75,7 +75,7 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
         </div>
 
         {article.subtitle && (
-          <p className="text-base md:text-lg text-therapy-warm-500 font-normal italic mb-8 leading-relaxed">
+          <p className="text-base md:text-lg text-therapy-warm-600 font-normal italic mb-8 leading-relaxed">
             {article.subtitle[lang]}
           </p>
         )}
@@ -84,7 +84,7 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
           {article.content.map((paragraph, i) => (
             <p
               key={i}
-              className="text-base md:text-[1.0625rem] text-therapy-warm-700 leading-[1.85]"
+              className="text-lg text-therapy-warm-700 leading-[1.75]"
             >
               {paragraph[lang]}
             </p>

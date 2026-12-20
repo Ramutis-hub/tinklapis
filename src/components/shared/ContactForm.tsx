@@ -130,14 +130,14 @@ export function ContactForm() {
   };
 
   const inputClass = (hasError?: string) =>
-    `w-full rounded-sm bg-therapy-warm-700/60 border px-4 py-2.5 text-sm md:text-base text-white placeholder-therapy-warm-400 focus:outline-none focus:ring-2 transition-colors ${
+    `w-full rounded-sm bg-white border px-4 py-3 text-sm md:text-base text-therapy-warm-900 placeholder-therapy-warm-400 focus:outline-none focus:ring-2 transition-colors min-h-[48px] ${
       hasError
-        ? 'border-red-400/70 focus:ring-red-400/60'
-        : 'border-therapy-warm-600/50 focus:ring-therapy-sage-400/60 focus:border-therapy-sage-400/60'
+        ? 'border-red-400 focus:ring-red-400/50'
+        : 'border-therapy-warm-200 focus:ring-therapy-sage-400/50 focus:border-therapy-sage-400'
     }`;
 
-  const labelClass = 'block text-therapy-warm-200 text-xs md:text-sm font-medium mb-1.5';
-  const errorClass = 'mt-1 text-xs text-red-300';
+  const labelClass = 'block text-therapy-warm-800 text-sm font-medium mb-1.5';
+  const errorClass = 'mt-1 text-xs text-red-600';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -149,7 +149,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="cf-name" className={labelClass}>
-            {t.name} <span aria-hidden="true" className="text-red-300">*</span>
+            {t.name} <span aria-hidden="true" className="text-red-600">*</span>
           </label>
           <input
             id="cf-name"
@@ -172,7 +172,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="cf-email" className={labelClass}>
-            {t.email} <span aria-hidden="true" className="text-red-300">*</span>
+            {t.email} <span aria-hidden="true" className="text-red-600">*</span>
           </label>
           <input
             id="cf-email"
@@ -236,7 +236,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="cf-message" className={labelClass}>
-          {t.message} <span aria-hidden="true" className="text-red-300">*</span>
+          {t.message} <span aria-hidden="true" className="text-red-600">*</span>
         </label>
         <textarea
           id="cf-message"
@@ -267,43 +267,43 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={!!errors.privacy}
             aria-describedby={errors.privacy ? 'cf-privacy-error' : undefined}
-            className="mt-1 h-4 w-4 flex-shrink-0 rounded-sm border-therapy-warm-500 bg-therapy-warm-700 text-therapy-sage-400 focus:ring-therapy-sage-400/60 accent-[#8fa68e]"
+            className="mt-1 h-4 w-4 flex-shrink-0 rounded-sm border-therapy-warm-300 bg-white text-therapy-sage-600 focus:ring-therapy-sage-400/50 accent-[#6d7f63]"
             checked={values.privacy}
             onChange={(e) => set('privacy', e.target.checked)}
           />
-          <span className="text-therapy-warm-200 text-xs md:text-sm leading-relaxed">{t.privacy}</span>
+          <span className="text-therapy-warm-800 text-xs md:text-sm leading-relaxed">{t.privacy}</span>
         </label>
         {errors.privacy && (
           <p id="cf-privacy-error" className={errorClass} role="alert">
             {errors.privacy}
           </p>
         )}
-        <p className="mt-2 text-therapy-warm-300 text-xs leading-relaxed">{t.privacyNotice}</p>
+        <p className="mt-2 text-therapy-warm-600 text-xs leading-relaxed">{t.privacyNotice}</p>
       </div>
 
       {status === 'error' && (
         <div
-          className="flex items-start gap-2.5 p-4 bg-red-900/30 border border-red-400/40 rounded-sm"
+          className="flex items-start gap-2.5 p-4 bg-red-50 border border-red-300 rounded-sm"
           role="alert"
         >
-          <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={16} aria-hidden="true" />
-          <p className="text-red-100 text-sm leading-relaxed">{t.errorGeneric}</p>
+          <AlertCircle className="text-red-600 flex-shrink-0 mt-0.5" size={16} aria-hidden="true" />
+          <p className="text-red-800 text-sm leading-relaxed">{t.errorGeneric}</p>
         </div>
       )}
       {status === 'rate-limited' && (
         <div
-          className="flex items-start gap-2.5 p-4 bg-red-900/30 border border-red-400/40 rounded-sm"
+          className="flex items-start gap-2.5 p-4 bg-red-50 border border-red-300 rounded-sm"
           role="alert"
         >
-          <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={16} aria-hidden="true" />
-          <p className="text-red-100 text-sm leading-relaxed">{t.errorRateLimit}</p>
+          <AlertCircle className="text-red-600 flex-shrink-0 mt-0.5" size={16} aria-hidden="true" />
+          <p className="text-red-800 text-sm leading-relaxed">{t.errorRateLimit}</p>
         </div>
       )}
 
       <button
         type="submit"
         disabled={status === 'sending' || status === 'sent'}
-        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-therapy-sage-500 text-white text-sm md:text-base font-medium rounded-sm hover:bg-therapy-sage-600 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60 focus:ring-offset-2 focus:ring-offset-therapy-warm-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-therapy-warm-900 text-white text-sm md:text-base font-medium rounded-sm hover:bg-therapy-warm-800 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/50 focus:ring-offset-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {status === 'sending' && <Loader2 className="animate-spin" size={16} aria-hidden="true" />}
         {status === 'sending' ? t.sending : t.submit}

@@ -73,7 +73,7 @@ export function ArticlesListPage() {
 
   return (
     <div className="bg-white">
-      <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-16 pb-6 md:pb-8">
+      <div className="max-w-[1000px] mx-auto px-5 md:px-6 pt-12 md:pt-16 pb-6 md:pb-8">
         <FadeIn>
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-medium leading-tight mb-3">
             {language === 'lt' ? 'Tekstai' : 'Writing'}
@@ -87,7 +87,7 @@ export function ArticlesListPage() {
       </div>
 
       <section className="py-4 md:py-6 border-y border-therapy-warm-200/60">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-[1000px] mx-auto px-5 md:px-6">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {FILTER_ORDER.map((key) => {
               const isActiveFilter = activeFilter === key;
@@ -95,7 +95,7 @@ export function ArticlesListPage() {
                 <button
                   key={key}
                   onClick={() => handleFilterClick(key)}
-                  className={`text-sm transition-colors ${
+                  className={`text-[0.9375rem] transition-colors ${
                     isActiveFilter
                       ? 'text-therapy-warm-800 font-medium'
                       : 'text-therapy-warm-600 hover:text-therapy-warm-800'
@@ -112,7 +112,7 @@ export function ArticlesListPage() {
       </section>
 
       <section className="py-10 md:py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className="max-w-[1000px] mx-auto px-5 md:px-6">
           {filteredArticles.length === 0 ? (
             <p className="text-sm text-therapy-warm-400 italic">
               {language === 'lt' ? 'Šioje kategorijoje tekstų kol kas nėra.' : 'No texts in this category yet.'}

@@ -17,14 +17,14 @@ export function AboutPage() {
     <div className="bg-white">
       <div className="max-w-6xl mx-auto px-6 pt-14 md:pt-20 pb-10 md:pb-14">
         <FadeIn>
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-normal leading-tight mb-10 md:mb-12">
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-normal leading-tight mb-8 md:mb-10">
             {t.about.title}
           </h1>
         </FadeIn>
 
         <section className="max-w-[1152px] mx-auto grid lg:grid-cols-[minmax(0,52fr)_minmax(0,48fr)] gap-y-5 lg:gap-x-12 items-center">
           <FadeIn delay={0.1}>
-            <div className="space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
+            <div className="space-y-5 text-lg leading-[1.7] text-therapy-warm-700">
               <div>
                 <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal leading-tight">
                   Ramutis Klimanskis
@@ -52,14 +52,14 @@ export function AboutPage() {
             </FadeIn>
           </div>
           <FadeIn delay={0.2}>
-            <p className="lg:col-start-1 lg:row-start-2 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
+            <p className="lg:col-start-1 lg:row-start-2 text-lg leading-[1.7] text-therapy-warm-700">
               {secondParagraph}
             </p>
           </FadeIn>
         </section>
 
         <FadeIn delay={0.25}>
-          <div className="max-w-[896px] mx-auto mt-8 lg:mt-9 space-y-5 text-base md:text-[1.0625rem] leading-[1.7] text-therapy-warm-700">
+          <div className="max-w-[780px] mx-auto mt-8 lg:mt-9 space-y-5 text-lg leading-[1.7] text-therapy-warm-700">
             {remainingParagraphs.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}

@@ -8,23 +8,15 @@ import { motion } from 'framer-motion';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { language, changeLanguage } = useLanguage();
   const t = useTranslations(language);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
   const navLinks = [
-    { to: '/', label: language === 'lt' ? 'Pagrindinis' : 'Home' },
     { to: '/apie-mane', label: language === 'lt' ? 'Apie mane' : 'About' },
     { to: '/poru-terapija', label: language === 'lt' ? 'Porų terapija' : 'Couples Therapy' },
     { to: '/individuali-terapija', label: language === 'lt' ? 'Individuali terapija' : 'Individual Therapy' },
@@ -39,14 +31,13 @@ export function Header() {
   return (
     <motion.header
       className={`sticky top-0 z-50 safe-area-inset transition-all duration-300
-        ${isScrolled ? 'bg-therapy-warm-50/96 shadow-sm' : 'bg-therapy-warm-50/90'}
-        backdrop-blur-sm border-b border-therapy-warm-200/70`}
+        bg-therapy-warm-50 border-b border-therapy-warm-200`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
       <nav className="mx-auto max-w-[1440px] px-[clamp(24px,4vw,72px)]">
-        <div className="flex justify-between items-center h-[68px] md:h-[72px]">
+        <div className="flex justify-between items-center h-[64px] md:h-[78px]">
           {/* Brand */}
           <div className="flex-shrink-0">
             <Logo />
@@ -54,7 +45,7 @@ export function Header() {
 
           {/* Desktop navigation + actions */}
           <div className="hidden lg:flex h-full items-center">
-            <div className="flex h-full items-center gap-5 xl:gap-9 mr-5 xl:mr-9 2xl:mr-12">
+            <div className="flex h-full items-center gap-7 xl:gap-8 ml-10 2xl:ml-16 mr-7 xl:mr-8">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
@@ -75,7 +66,7 @@ export function Header() {
             >
               {language === 'lt' ? 'Registruotis' : 'Book a session'}
             </Link>
-            <div className="ml-5 flex items-center gap-1.5 text-xs text-therapy-warm-400">
+            <div className="ml-6 flex items-center gap-1.5 text-xs text-therapy-warm-400">
               <button
                 onClick={() => changeLanguage('lt')}
                 className={`transition-colors font-medium ${language === 'lt' ? 'text-therapy-warm-800 border-b border-therapy-warm-800 pb-0.5' : 'hover:text-therapy-warm-700'}`}
@@ -114,20 +105,30 @@ export function Header() {
         {isMenuOpen && (
           <>
             <motion.div
-              className="lg:hidden fixed inset-0 bg-black/30 z-30 top-[68px]"
+              className="lg:hidden fixed inset-0 bg-black/30 z-30 top-[64px]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMenuOpen(false)}
             />
             <motion.div
-              className="lg:hidden fixed left-0 right-0 top-[68px] bg-therapy-warm-50 shadow-xl z-40"
+              className="lg:hidden fixed left-0 right-0 top-[64px] bg-therapy-warm-50 shadow-xl z-40"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
             >
               <div className="px-6 py-6">
                 <div className="flex flex-col gap-1">
+                  <Link
+                    to="/"
+                    className={`text-base font-medium transition-colors py-3 border-b border-therapy-warm-200 ${
+                      isActive('/')
+                        ? 'text-therapy-sage-700'
+                        : 'text-therapy-warm-800 hover:text-therapy-sage-600'
+                    }`}
+                  >
+                    {language === 'lt' ? 'Pagrindinis' : 'Home'}
+                  </Link>
                   {navLinks.map((link) => (
                     <Link
                       key={link.to}

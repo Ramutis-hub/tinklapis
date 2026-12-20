@@ -116,7 +116,7 @@ export function IntimacySexualityPage() {
       <div className="max-w-[780px] mx-auto px-5 md:px-6">
         <section className="pt-11 md:pt-[52px]">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
               {lt ? 'Kai vienas nori, o kitas atsitraukia' : 'When one desires and the other withdraws'}
             </h2>
             <div className="space-y-5 text-[17px] md:text-lg text-therapy-warm-700 leading-[1.7]">
@@ -129,7 +129,7 @@ export function IntimacySexualityPage() {
 
         <section className="pt-11 md:pt-[52px]">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
               {lt ? 'Apie seksualumą individualioje terapijoje' : 'Sexuality in individual therapy'}
             </h2>
             <div className="space-y-5 text-[17px] md:text-lg text-therapy-warm-700 leading-[1.7]">
@@ -142,7 +142,7 @@ export function IntimacySexualityPage() {
 
         <section className="pt-11 md:pt-[52px]">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
               {lt ? 'Apie ką galime kalbėtis?' : 'What can we talk about?'}
             </h2>
             <ul className="space-y-2.5 text-[17px] md:text-lg text-therapy-warm-700 leading-[1.7]">
@@ -158,7 +158,7 @@ export function IntimacySexualityPage() {
 
         <section className="pt-11 md:pt-[52px] pb-6 md:pb-10">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-5 md:mb-6">
               {lt ? 'Kaip apie tai kalbėsimės?' : 'How will we talk about it?'}
             </h2>
             <div className="space-y-5 text-[17px] md:text-lg text-therapy-warm-700 leading-[1.7]">

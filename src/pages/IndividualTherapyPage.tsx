@@ -86,7 +86,7 @@ export function IndividualTherapyPage() {
     <div className="bg-white">
       <div className="max-w-3xl mx-auto px-6 pt-16 md:pt-24 pb-10 md:pb-14">
         <FadeIn>
-          <span className="text-xs tracking-[0.15em] uppercase text-therapy-sage-600 font-medium mb-4 block">
+          <span className="text-xs tracking-[0.15em] uppercase text-therapy-sage-700 font-medium mb-4 block">
             {language === 'lt' ? 'Individuali psichoterapija Vilniuje' : 'Individual psychotherapy · Vilnius'}
           </span>
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-normal leading-tight mb-8">
@@ -158,7 +158,7 @@ export function IndividualTherapyPage() {
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt'
                 ? 'Kaip vyksta individuali terapija?'
                 : 'How does individual therapy work?'}
@@ -243,7 +243,7 @@ export function IndividualTherapyPage() {
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt' ? 'Praktinė informacija' : 'Practical information'}
             </h2>
             <ul className="space-y-3">
@@ -277,7 +277,7 @@ export function IndividualTherapyPage() {
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt' ? 'Dažniausiai užduodami klausimai' : 'Frequently asked questions'}
             </h2>
             <div className="border-t border-therapy-warm-200">

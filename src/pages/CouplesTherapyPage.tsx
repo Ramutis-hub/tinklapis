@@ -69,7 +69,7 @@ export function CouplesTherapyPage() {
     <div className="bg-white">
       <div className="max-w-3xl mx-auto px-6 pt-16 md:pt-24 pb-10 md:pb-14">
         <FadeIn>
-          <span className="text-xs tracking-[0.15em] uppercase text-therapy-sage-600 font-medium mb-4 block">
+          <span className="text-xs tracking-[0.15em] uppercase text-therapy-sage-700 font-medium mb-4 block">
             {language === 'lt' ? 'Porų terapija Vilniuje' : 'Couples therapy · Vilnius'}
           </span>
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-normal leading-tight mb-8">
@@ -91,13 +91,13 @@ export function CouplesTherapyPage() {
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt' ? 'Kada poros kreipiasi į terapiją?' : 'Common reasons couples seek therapy'}
             </h2>
             <ul className="space-y-3">
               {topics.map((topic, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm md:text-base text-therapy-warm-700">
-                  <span className="mt-[7px] w-1 h-1 rounded-full bg-therapy-sage-500 flex-shrink-0" />
+                <li key={i} className="flex items-start gap-2.5 text-base md:text-lg text-therapy-warm-700">
+                  <span className="mt-[8px] w-1 h-1 rounded-full bg-therapy-sage-600 flex-shrink-0" />
                   {topic}
                 </li>
               ))}
@@ -110,7 +110,7 @@ export function CouplesTherapyPage() {
       <section className="py-12 md:py-16 bg-white">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt' ? 'Kas vyksta tarp mūsų?' : 'What happens between us?'}
             </h2>
             <div className="space-y-4 text-base md:text-lg text-therapy-warm-700 leading-relaxed">
@@ -133,7 +133,7 @@ export function CouplesTherapyPage() {
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-t border-therapy-warm-200/60">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt' ? 'Kaip vyksta porų terapija?' : 'How does couples therapy work?'}
             </h2>
             <div className="space-y-4 text-base md:text-lg text-therapy-warm-700 leading-relaxed">
@@ -214,7 +214,7 @@ export function CouplesTherapyPage() {
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+            <h2 className="text-[1.375rem] md:text-[1.625rem] font-serif text-therapy-warm-800 font-normal mb-6">
               {language === 'lt' ? 'Dažniausiai užduodami klausimai' : 'Frequently asked questions'}
             </h2>
             <div className="border-t border-therapy-warm-200">
