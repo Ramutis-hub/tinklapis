@@ -44,7 +44,7 @@ export function HomePage() {
               <div className="aspect-[4/5] rounded-t-sm overflow-hidden max-w-md mx-auto md:mx-0"
                 style={{ boxShadow: '0 -4px 30px -4px rgba(74,65,55,0.12)' }}>
                 <img
-                  src="/images/portretas_melynas_svarkas_pataisytas_kaklas.png"
+                  src="/images/portretas_melynas_svarkas_pataisyta_akiu_spalva.png"
                   alt="Psichoterapeutas Ramutis Klimanskis"
                   className="w-full h-full object-cover object-center"
                   style={{ filter: 'brightness(1.04) contrast(0.96) saturate(0.92)' }}
