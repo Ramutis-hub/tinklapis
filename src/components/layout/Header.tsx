@@ -36,7 +36,7 @@ export function Header() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
-      <nav className="mx-auto max-w-[1440px] px-[clamp(16px,4vw,72px)]">
+      <nav className="mx-auto max-w-[1440px] px-[clamp(12px,4vw,72px)]">
         <div className="flex justify-between items-center h-[64px] md:h-[78px]">
           {/* Brand */}
           <div className="flex-shrink min-w-0">
@@ -83,22 +83,22 @@ export function Header() {
             </div>
           </div>
 
-          {/* Mobile actions: booking CTA + menu button. ml-4 guarantees at
-              least 16 px between the logo and the button on narrow screens. */}
-          <div className="lg:hidden flex items-center gap-1.5 sm:gap-2 ml-4 flex-shrink-0">
+          {/* Mobile actions: booking CTA + menu button. ml-3 = 12 px minimum
+              gap from the logo, gap-3 = 12 px to the menu icon. */}
+          <div className="lg:hidden flex items-center gap-3 ml-3 flex-shrink-0">
             <Link
               to="/kontaktai"
-              className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-2.5 py-2 sm:px-3.5 hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-[0.75rem] sm:text-[0.8rem] whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-therapy-warm-900 text-white px-[8px] sm:px-2.5 h-[40px] hover:bg-therapy-warm-800 transition-all duration-300 font-medium rounded-sm text-[13px] whitespace-nowrap"
             >
               {t.contact.ctaContact}
             </Link>
             <button
-              className="p-2 text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors"
+              className="p-1.5 text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMenuOpen}
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>

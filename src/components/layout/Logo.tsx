@@ -18,7 +18,7 @@ export function Logo() {
           className="text-therapy-warm-800 leading-none whitespace-nowrap"
           style={{
             fontFamily: "'Source Serif 4', Georgia, serif",
-            fontSize: 'clamp(13px, 3.6vw, 18.5px)',
+            fontSize: 'clamp(17px, 4.3vw, 18.5px)',
             fontWeight: 600,
             letterSpacing: '0.02em',
             lineHeight: 1.05,
