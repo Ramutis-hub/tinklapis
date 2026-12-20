@@ -73,9 +73,9 @@ export function ArticlesListPage() {
 
   return (
     <div className="bg-white">
-      <div className="max-w-4xl mx-auto px-6 pt-16 md:pt-24 pb-10 md:pb-14">
+      <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-16 pb-6 md:pb-8">
         <FadeIn>
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-normal leading-tight mb-4">
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-medium leading-tight mb-3">
             {language === 'lt' ? 'Tekstai' : 'Writing'}
           </h1>
           <p className="text-base md:text-lg text-therapy-warm-600 leading-relaxed max-w-2xl">
@@ -86,7 +86,7 @@ export function ArticlesListPage() {
         </FadeIn>
       </div>
 
-      <section className="py-6 md:py-8 border-y border-therapy-warm-200/60">
+      <section className="py-4 md:py-6 border-y border-therapy-warm-200/60">
         <div className="max-w-4xl mx-auto px-6">
           <div className="flex flex-wrap gap-x-5 gap-y-2">
             {FILTER_ORDER.map((key) => {
@@ -98,7 +98,7 @@ export function ArticlesListPage() {
                   className={`text-sm transition-colors ${
                     isActiveFilter
                       ? 'text-therapy-warm-800 font-medium'
-                      : 'text-therapy-warm-400 hover:text-therapy-warm-700'
+                      : 'text-therapy-warm-600 hover:text-therapy-warm-800'
                   }`}
                 >
                   <span className={isActiveFilter ? 'border-b border-therapy-warm-800 pb-0.5' : ''}>
@@ -111,7 +111,7 @@ export function ArticlesListPage() {
         </div>
       </section>
 
-      <section className="py-12 md:py-16 bg-white">
+      <section className="py-10 md:py-12 bg-white">
         <div className="max-w-4xl mx-auto px-6">
           {filteredArticles.length === 0 ? (
             <p className="text-sm text-therapy-warm-400 italic">

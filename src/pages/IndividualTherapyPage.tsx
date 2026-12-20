@@ -24,6 +24,28 @@ export function IndividualTherapyPage() {
     language === 'lt' ? 'Sunkumas jausti, pasirinkti ar būti savimi' : 'Difficulty feeling, making choices or being yourself',
   ];
 
+  const reflectionPoints = language === 'lt'
+    ? [
+        'Sunku suprasti, ko iš tiesų noriu.',
+        'Dažnai prisitaikau prie kitų, net kai pats norėčiau kitaip.',
+        'Bijau būti paliktas ar atstumtas.',
+        'Santykiuose prarandu save.',
+        'Darbe sekasi, tačiau asmeniniame gyvenime jaučiu tuštumą.',
+        'Sunku kurti ilgalaikius artimus santykius.',
+        'Jaučiu nerimą, nors išoriškai gyvenime viskas atrodo gerai.',
+        'Skirtinguose santykiuose vis susiduriu su panašiais sunkumais.',
+      ]
+    : [
+        'I find it difficult to understand what I truly want.',
+        'I often adapt to other people, even when I would prefer something else.',
+        'I am afraid of being left or rejected.',
+        'I lose myself in relationships.',
+        'Work is going well, yet I feel empty in my personal life.',
+        'I find it difficult to build lasting intimate relationships.',
+        'I feel anxious even though, from the outside, my life seems to be going well.',
+        'I keep encountering similar difficulties in different relationships.',
+      ];
+
   return (
     <div className="bg-white">
       <div className="max-w-3xl mx-auto px-6 pt-16 md:pt-24 pb-10 md:pb-14">
@@ -52,6 +74,28 @@ export function IndividualTherapyPage() {
           </p>
         </FadeIn>
       </div>
+
+      <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">
+        <div className="max-w-3xl mx-auto px-6">
+          <FadeIn>
+            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-4">
+              {language === 'lt' ? 'Su kuo žmonės ateina į terapiją?' : 'What brings people to therapy?'}
+            </h2>
+            <p className="text-base md:text-lg text-therapy-warm-700 leading-[1.7] mb-7">
+              {language === 'lt'
+                ? 'Kartais žmogus gana aiškiai žino, kas jį atvedė į terapiją. Kartais sunkiau įvardyti, kas vyksta, nors jau kurį laiką jaučiasi, kad norėtųsi gyventi ar kurti santykius kitaip.'
+                : 'Sometimes a person knows quite clearly what has brought them to therapy. At other times, it is harder to name what is happening, even though they have felt for some time that they would like to live or build relationships differently.'}
+            </p>
+            <ul className="border-t border-therapy-warm-200">
+              {reflectionPoints.map((point) => (
+                <li key={point} className="border-b border-therapy-warm-200 py-3.5 text-base md:text-lg text-therapy-warm-700 leading-relaxed">
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
+        </div>
+      </section>
 
       {/* What can be explored */}
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">

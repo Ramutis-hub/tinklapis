@@ -132,10 +132,10 @@ const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Psichoterapija poroms ir individualiai',
-      subtitle: 'Ramutis Klimanskis – psichoterapeutas Vilniuje ir online',
-      intro: 'Porų terapija · Individuali psichoterapija · Santykių sunkumai · Seksualumo ir artumo temos',
+      subtitle: 'Klinikinės psichologijos magistras, psichoterapeutas',
+      intro: 'Vilnius · Žvėrynas · Nuotolinės konsultacijos',
       description:
-        'Padedu žmonėms ir poroms tyrinėti tai, kas vyksta santykyje: konfliktus, nutolimą, artumo baimę, pasikartojančius emocinius ciklus, seksualumo temas ir sunkumus būti išgirstam.\n\nTerapijoje kviečiu ne ieškoti greitų atsakymų, o sustoti ties tuo, kas kartojasi: kaip mes ginamės, kaip trokštame artumo, kaip prarandame ryšį ir kaip galime jį atkurti.\n\nDirbu su poromis ir individualiai. Mano darbe svarbios Geštalto terapijos, dialogo, lauko teorijos, psichoanalitinio mąstymo ir emociškai fokusuotos terapijos / EFT perspektyvos.',
+        'Dirbu su žmonėmis ir poromis, susiduriančiais su santykių sunkumais, nerimu, vienatve, neištikimybe, emociniu nutolimu ir seksualinio artumo klausimais.\n\nTerapijoje man svarbu suprasti, kas vyksta tarp žmonių. Kaip nutinka, kad ilgėdamiesi artumo vienas nuo kito tolstame, o norėdami būti išgirsti vis dažniau ginamės arba nutylame.\n\nKonsultuoju Vilniuje ir nuotoliniu būdu lietuvių, anglų ir rusų kalbomis.',
       cta: 'Registruotis konsultacijai',
       ctaCouples: 'Porų terapija',
       ctaIndividual: 'Individuali terapija',
@@ -221,10 +221,10 @@ const translations: Record<Language, Translations> = {
     about: {
       title: 'Apie mane',
       paragraphs: [
-        'Kaip terapeutas pirmiausia stengiuosi matyti, kas vyksta tarp mūsų čia ir dabar – tiek pokalbyje, tiek tylos momentuose, tiek tame, kas tarp mūsų jaučiasi artima ar nepatogu. Man svarbu, kad mūsų susitikimuose būtų vietos atvirumui ir ramiam tempui, kad galėtumėte būti su tuo, kas jums šiuo metu tikra.',
-        'Savo praktikoje vis labiau matau, kad pokytis prasideda tada, kai žmogus ima aiškiau suprasti savo jausmus, įpročius, pasikartojančius elgesio modelius, vidinius konfliktus, gynybas ir tai, kaip yra pratęs matyti save.',
-        'Į sesijas neateinu su iš anksto paruoštu planu ar atsakymais. Man svarbu sutikti jus ten, kur jūs esate. Kartu tyrinėjame tai, kas kyla – ar tai būtų skausmas, nerimas, pasimetimas, aiškumas ar tiesiog sunkiai įvardijama būsena.',
-        'Terapiją matau kaip bendrą procesą. Kiekvienas susitikimas yra kitoks, nes jame susitinkame dviese: jūsų atvirumas ir noras suprasti save susitinka su mano dėmesiu, buvimu ir pagarba jūsų patirčiai.',
+        'Esu Ramutis Klimanskis, klinikinės psichologijos magistras, psichoterapeutas. Klinikinės psichologijos magistro studijas su pagyrimu baigiau Université Côte d’Azur Prancūzijoje.',
+        'Dirbu su suaugusiais žmonėmis ir poromis. Savo praktikoje daug dėmesio skiriu santykiams, artumui, seksualumui ir tam, kaip ankstesnė mūsų patirtis atsiskleidžia dabartiniuose santykiuose.',
+        'Susitikimuose man svarbu pastebėti, kas vyksta tarp mūsų. Kartais apie žmogaus patirtį daug pasako tai, kaip jis kalba, kada nutyla, kaip jam sekasi išsakyti savo norus, nesutikti ar priimti kito žmogaus dėmesį.',
+        'Man svarbu, kad terapijoje būtų galima kalbėti ir apie tai, kas vyksta mūsų pačių santykyje, įskaitant nepatogumą, nusivylimą ar nesutarimus.',
       ],
       approachTitle: 'Apie mano darbo kryptį',
       approach:
@@ -264,9 +264,9 @@ const translations: Record<Language, Translations> = {
     },
     contact: {
       title: 'Kontaktai',
-      subtitle: 'Jeigu jaučiate, kad norėtumėte pradėti terapiją individualiai arba kartu su partneriu / partnere, galite susisiekti dėl pirmos konsultacijos.',
-      description: 'Konsultuoju gyvai Vilniuje ir internetu',
-      languages: 'Dirbu lietuvių, anglų ir rusų kalbomis',
+      subtitle: 'Jeigu norėtumėte susitarti dėl pirmojo susitikimo arba turite klausimų apie individualią ar porų terapiją, galite man parašyti.',
+      description: 'Konsultacijos gyvai Vilniuje ir nuotoliniu būdu',
+      languages: 'Konsultuoju lietuvių, anglų ir rusų kalbomis.',
       lgbtFriendly: 'LGBT+ draugiška erdvė',
       phone: 'Telefonas',
       email: 'El. paštas',
@@ -304,9 +304,9 @@ const translations: Record<Language, Translations> = {
       },
     },
     footer: {
-      quote: '„Terapija nėra receptas. Tai kelionė į save.”',
+      quote: '',
       copyright: `© ${new Date().getFullYear()} Ramutis Klimanskis`,
-      rights: 'Psichoterapija · Vilnius',
+      rights: 'Individuali psichoterapija ir porų terapija · Vilnius · Nuotolinės konsultacijos',
     },
   },
   en: {
@@ -319,10 +319,10 @@ const translations: Record<Language, Translations> = {
     },
     hero: {
       title: 'Psychotherapy for Couples and Individuals',
-      subtitle: 'Ramutis Klimanskis – psychotherapist in Vilnius and online',
-      intro: 'Couples therapy · Individual psychotherapy · Relationship difficulties · Sexuality and intimacy',
+      subtitle: 'Clinical psychologist and psychotherapist',
+      intro: 'Vilnius · Žvėrynas · Online consultations',
       description:
-        'I work with individuals and couples to explore what happens in relationships: conflict, emotional distance, fear of intimacy, recurring emotional cycles, questions around sexuality, and the difficulty of feeling heard.\n\nIn therapy, rather than searching for quick answers, I invite you to pause and explore what keeps repeating: how we protect ourselves, how we long for closeness, how connection gets lost, and how it might be restored.\n\nI work with couples and individually. My work draws on Gestalt therapy, dialogue, field theory, psychoanalytic thinking and emotionally focused therapy / EFT.',
+        'I work with individuals and couples facing relationship difficulties, anxiety, loneliness, infidelity, emotional distance and questions of sexual intimacy.\n\nIn therapy, it matters to me to understand what happens between people. How is it that, longing for closeness, we begin to move away from one another, and that, wanting to be heard, we increasingly defend ourselves or fall silent?\n\nI offer consultations in Vilnius and online in Lithuanian, English and Russian.',
       cta: 'Book a consultation',
       ctaCouples: 'Couples therapy',
       ctaIndividual: 'Individual therapy',
@@ -408,10 +408,10 @@ const translations: Record<Language, Translations> = {
     about: {
       title: 'About me',
       paragraphs: [
-        'As a therapist, I first try to notice what is happening between us here and now \u2014 in conversation, in moments of silence, and in what feels close, difficult or uncomfortable. It is important to me that our meetings allow space for openness and an unhurried pace, so that you can stay with what feels real for you at this moment.',
-        'Through my work, I increasingly see that change begins when a person starts to understand more clearly what shapes their experience \u2014 their feelings, habits, recurring patterns of behaviour, inner conflicts, defences and the ways they have learned to see themselves.',
-        'I do not come into sessions with a predetermined plan or ready-made answers. What matters to me is meeting you where you are. Together, we explore what emerges \u2014 whether it is pain, anxiety, uncertainty, clarity or simply an experience that is difficult to put into words.',
-        'I see therapy as a shared process. Every meeting is different because it is created between two people: your openness and wish to understand yourself meet my attention, presence and respect for your experience.',
+        'I am Ramutis Klimanskis, a clinical psychologist and psychotherapist. I completed a Master’s degree in Clinical Psychology with honours at Université Côte d’Azur in France.',
+        'I work with adults and couples. In my practice, I pay particular attention to relationships, intimacy, sexuality, and the ways our earlier experiences become present in our relationships today.',
+        'In our meetings, it matters to me to notice what is happening between us. A person’s experience is sometimes expressed not only in what they say, but also in how they speak, when they fall silent, and how easy or difficult it is to express their wishes, disagree, or receive another person’s attention.',
+        'I want therapy to be a place where we can also speak about what is happening in our own relationship, including discomfort, disappointment, or disagreement.',
       ],
       approachTitle: 'My therapeutic approach',
       approach:
@@ -451,9 +451,9 @@ const translations: Record<Language, Translations> = {
     },
     contact: {
       title: 'Contact',
-      subtitle: 'If you feel you would like to start therapy individually or together with your partner, please get in touch to arrange a first consultation.',
-      description: 'I offer sessions in person in Vilnius and online.',
-      languages: 'I work in Lithuanian, English and Russian.',
+      subtitle: 'If you would like to arrange a first meeting or have questions about individual or couples therapy, you are welcome to write to me.',
+      description: 'Sessions in person and online in Vilnius.',
+      languages: 'Consultations are available in Lithuanian, English and Russian.',
       lgbtFriendly: 'LGBT+ friendly practice',
       phone: 'Phone',
       email: 'Email',
@@ -491,9 +491,9 @@ const translations: Record<Language, Translations> = {
       },
     },
     footer: {
-      quote: '"Therapy is not a prescription. It is a journey to yourself."',
+      quote: '',
       copyright: `© ${new Date().getFullYear()} Ramutis Klimanskis`,
-      rights: 'Psychotherapy · Vilnius',
+      rights: 'Individual psychotherapy and couples therapy · Vilnius · Online consultations',
     },
   },
 };

@@ -50,7 +50,9 @@ export function ContactPage() {
               <MapPin className="text-therapy-sage-400 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-300 transition-colors" size={18} />
               <div>
                 <p className="text-therapy-warm-400 text-xs font-medium mb-0.5">{t.contact.address}</p>
-                <p className="text-white font-medium text-sm md:text-base">Liepyno g. 11, Vilnius</p>
+                <p className="text-white font-medium text-sm md:text-base">
+                  {language === 'lt' ? 'Vilnius, Žvėrynas, Liepyno g. 11.' : 'Liepyno St. 11, Žvėrynas, Vilnius'}
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3 group">
@@ -61,6 +63,11 @@ export function ContactPage() {
               </div>
             </div>
           </div>
+          <div className="mb-10 space-y-1 text-sm md:text-base">
+            <p className="text-therapy-warm-100">{t.contact.description}</p>
+            <p className="text-therapy-warm-300">{t.contact.languages}</p>
+            <p className="text-therapy-warm-300 text-xs font-medium">{t.contact.lgbtFriendly}</p>
+          </div>
         </FadeIn>
 
         <FadeIn delay={0.25}>
@@ -68,24 +75,7 @@ export function ContactPage() {
             <h2 className="text-lg md:text-xl font-serif text-white font-normal mb-6">
               {language === 'lt' ? 'Susisiekite su manimi' : 'Get in touch with me'}
             </h2>
-            <p className="text-therapy-warm-100 text-sm md:text-base leading-relaxed mb-6">
-              {language === 'lt'
-                ? 'Jeigu norėtumėte užsiregistruoti konsultacijai arba turite klausimų, galite parašyti man naudodamiesi šia forma.'
-                : 'If you would like to book a consultation or have questions, you are welcome to write to me using this form.'}
-            </p>
             <ContactForm />
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.35}>
-          <div className="text-center mb-10 space-y-1.5">
-            <p className="text-therapy-warm-200 text-sm">{t.contact.description}</p>
-            <p className="text-therapy-warm-300 text-sm">{t.contact.languages}</p>
-            <div className="flex items-center justify-center gap-2 pt-1">
-              <span className="w-1 h-1 bg-therapy-sage-400 rounded-full" />
-              <p className="text-therapy-warm-300 text-xs font-medium">{t.contact.lgbtFriendly}</p>
-              <span className="w-1 h-1 bg-therapy-sage-400 rounded-full" />
-            </div>
           </div>
         </FadeIn>
 

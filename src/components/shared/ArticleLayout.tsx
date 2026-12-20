@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { Article } from '../../content';
 import { CATEGORY_LABELS } from '../../content';
 import type { Language } from '../../hooks/useLanguage';
+import { getReadingMinutes, formatPublishedDate } from '../../utils/articleMeta';
 import { AuthorBio } from './AuthorBio';
 import { RelatedArticles } from './RelatedArticles';
 
@@ -14,6 +15,16 @@ interface ArticleLayoutProps {
 
 export function ArticleLayout({ article, language }: ArticleLayoutProps) {
   const lang = language;
+  const therapyPath = article.category === 'Porų terapija'
+    ? '/poru-terapija'
+    : article.category === 'Artumas ir seksualumas'
+      ? '/artumas-ir-seksualumas'
+      : '/individuali-terapija';
+  const therapyLabel = article.category === 'Porų terapija'
+    ? (lang === 'en' ? 'Couples therapy' : 'Porų terapija')
+    : article.category === 'Artumas ir seksualumas'
+      ? (lang === 'en' ? 'Intimacy and sexuality' : 'Artumas ir seksualumas')
+      : (lang === 'en' ? 'Individual therapy' : 'Individuali terapija');
 
   return (
     <article className="bg-white">
@@ -32,9 +43,15 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
           </span>
         </div>
 
-        <h1 className="font-serif text-2xl md:text-3xl lg:text-4xl text-therapy-warm-800 font-normal leading-tight mb-8 md:mb-10">
+        <h1 className="font-serif text-2xl md:text-3xl lg:text-4xl text-therapy-warm-800 font-normal leading-tight mb-5">
           {article.title[lang]}
         </h1>
+
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-therapy-warm-500 mb-8 md:mb-10">
+          <time dateTime={article.publishedAt}>{formatPublishedDate(article, lang)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{lang === 'en' ? `${getReadingMinutes(article, lang)} min read` : `${getReadingMinutes(article, lang)} min. skaitymo`}</span>
+        </div>
 
         {article.subtitle && (
           <p className="text-base md:text-lg text-therapy-warm-500 font-normal italic mb-8 leading-relaxed">
@@ -51,6 +68,12 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
               {paragraph[lang]}
             </p>
           ))}
+        </div>
+
+        <div className="mt-10 pt-6 border-t border-therapy-warm-200">
+          <Link to={therapyPath} className="inline-flex items-center text-sm font-medium text-therapy-sage-700 hover:text-therapy-sage-800 transition-colors">
+            {lang === 'en' ? `Explore ${therapyLabel}` : `Sužinoti daugiau apie: ${therapyLabel}`} <span aria-hidden="true" className="ml-1">→</span>
+          </Link>
         </div>
       </div>
 

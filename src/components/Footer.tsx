@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { useLanguage } from '../hooks/useLanguage';
 import { useTranslations } from '../translations';
 
@@ -8,66 +7,53 @@ export function Footer() {
   const { language } = useLanguage();
   const t = useTranslations(language);
 
+  const links = [
+    { to: '/apie-mane', label: language === 'lt' ? 'Apie mane' : 'About me' },
+    { to: '/poru-terapija', label: language === 'lt' ? 'Porų terapija' : 'Couples therapy' },
+    { to: '/individuali-terapija', label: language === 'lt' ? 'Individuali terapija' : 'Individual therapy' },
+    { to: '/tekstai', label: language === 'lt' ? 'Tekstai' : 'Writing' },
+    { to: '/kontaktai', label: language === 'lt' ? 'Kontaktai' : 'Contact' },
+  ];
+
   return (
-    <footer className="bg-therapy-warm-900 py-8 border-t border-therapy-warm-700/30">
-      <div className="container mx-auto">
-        <motion.div
-          className="flex flex-col md:flex-row justify-between items-center gap-4 md:gap-0"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <motion.div
-            className="flex items-center"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <Link to="/" className="inline-flex flex-col items-center text-center no-underline" style={{ gap: '5px' }}>
-              <span
-                className="text-therapy-warm-100 leading-none"
-                style={{
-                  fontFamily: "'Source Serif 4', Georgia, serif",
-                  fontSize: '15px',
-                  fontWeight: 600,
-                  letterSpacing: '0.02em',
-                  lineHeight: 1.05,
-                }}
-              >
+    <footer className="bg-therapy-warm-900 py-10 md:py-12 border-t border-therapy-warm-700/30">
+      <div className="container max-w-6xl">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+          <div>
+            <Link to="/" className="inline-flex flex-col no-underline">
+              <span className="font-serif text-xl text-therapy-warm-100 leading-tight">
                 Ramutis Klimanskis
               </span>
-              <span
-                className="text-therapy-warm-400 leading-none uppercase"
-                style={{
-                  fontFamily: "'Inter', system-ui, sans-serif",
-                  fontSize: '8px',
-                  fontWeight: 500,
-                  letterSpacing: '0.18em',
-                  lineHeight: 1,
-                }}
-              >
-                {language === 'lt' ? 'Psichoterapija' : 'Psychotherapy'}
+              <span className="mt-1 text-xs text-therapy-warm-300 tracking-[0.14em] uppercase">
+                {language === 'lt' ? 'Psichoterapeutas' : 'Psychotherapist'}
               </span>
             </Link>
-          </motion.div>
+            <p className="mt-4 text-sm text-therapy-warm-300 leading-relaxed">
+              {language === 'lt'
+                ? 'Individuali psichoterapija ir porų terapija'
+                : 'Individual psychotherapy and couples therapy'}
+              <br />
+              {language === 'lt' ? 'Vilnius · Nuotolinės konsultacijos' : 'Vilnius · Online consultations'}
+            </p>
+          </div>
 
-          <motion.div
-            className="text-center md:text-right"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <div className="text-therapy-warm-300 text-sm mb-2 italic">
-              {t.footer.quote}
-            </div>
-            <div className="text-therapy-warm-300 text-xs md:text-sm">
-              {t.footer.copyright}
-            </div>
-            <div className="text-therapy-warm-400 text-xs">
-              {t.footer.rights}
-            </div>
-          </motion.div>
-        </motion.div>
+          <nav aria-label={language === 'lt' ? 'Poraštės navigacija' : 'Footer navigation'} className="flex max-w-xl flex-wrap gap-x-5 gap-y-2 md:justify-end">
+            {links.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className="text-sm text-therapy-warm-300 hover:text-therapy-warm-100 transition-colors min-h-[44px] inline-flex items-center"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mt-8 pt-5 border-t border-therapy-warm-700/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-therapy-warm-400">
+          <span>{t.footer.copyright}</span>
+          <span>{t.footer.rights}</span>
+        </div>
       </div>
     </footer>
   );

@@ -18,7 +18,7 @@ export function Logo() {
           className="text-therapy-warm-800 leading-none"
           style={{
             fontFamily: "'Source Serif 4', Georgia, serif",
-            fontSize: '16.5px',
+            fontSize: '18.5px',
             fontWeight: 600,
             letterSpacing: '0.02em',
             lineHeight: 1.05,
@@ -27,10 +27,10 @@ export function Logo() {
           Ramutis Klimanskis
         </span>
         <span
-          className="text-therapy-warm-500 leading-none hidden sm:block uppercase"
+          className="text-therapy-warm-600 leading-none hidden sm:block uppercase"
           style={{
             fontFamily: "'Inter', system-ui, sans-serif",
-            fontSize: '9px',
+            fontSize: '10px',
             fontWeight: 500,
             letterSpacing: '0.18em',
             lineHeight: 1,

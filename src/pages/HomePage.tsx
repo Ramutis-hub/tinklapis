@@ -15,7 +15,7 @@ export function HomePage() {
   const featured = getFeaturedArticles();
 
   const heroParagraphs = t.hero.description.split('\n\n');
-  const visibleParagraphs = heroParagraphs.slice(0, 2);
+  const visibleParagraphs = heroParagraphs;
 
   return (
     <div>
@@ -47,32 +47,46 @@ export function HomePage() {
                   src="/images/portretas_melynas_svarkas_pataisyta_akiu_spalva.png"
                   alt="Psichoterapeutas Ramutis Klimanskis"
                   className="w-full h-full object-cover object-center"
-                  style={{ filter: 'brightness(1.04) contrast(0.96) saturate(0.92)' }}
+                  loading="eager"
+                  decoding="async"
                 />
               </div>
             </FadeIn>
-            <div className="space-y-5 pb-8 md:pb-0">
+            <div className="space-y-5 pb-8 md:pb-0 max-w-[560px]">
               <FadeIn delay={0.3}>
-                <p className="text-base md:text-lg text-therapy-sage-700 font-normal">
-                  {t.hero.subtitle}
-                </p>
+                <>
+                  <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal leading-tight">
+                    Ramutis Klimanskis
+                  </h2>
+                  <p className="text-base md:text-[1.0625rem] text-therapy-sage-700 font-normal leading-[1.65]">
+                    {t.hero.subtitle}
+                  </p>
+                </>
               </FadeIn>
               <FadeIn delay={0.4}>
                 <div className="space-y-4 text-therapy-warm-700">
                   {visibleParagraphs.map((para, i) => (
-                    <p key={i} className="text-base md:text-[1.05rem] leading-[1.8]">
+                    <p key={i} className="text-base md:text-[1.0625rem] leading-[1.65]">
                       {para}
                     </p>
                   ))}
                 </div>
               </FadeIn>
               <FadeIn delay={0.55}>
-                <Link
-                  to="/kontaktai"
-                  className="inline-flex items-center justify-center border border-therapy-sage-500 text-therapy-sage-700 px-6 py-3 hover:bg-therapy-sage-50 transition-all duration-300 font-medium rounded-sm text-sm tracking-wide"
-                >
-                  {t.hero.cta}
-                </Link>
+                <div className="flex flex-wrap items-center gap-4 pt-1">
+                  <Link
+                    to="/kontaktai"
+                    className="inline-flex items-center justify-center border border-therapy-sage-500 text-therapy-sage-700 px-6 py-3 hover:bg-therapy-sage-50 transition-all duration-300 font-medium rounded-sm text-sm tracking-wide"
+                  >
+                    {t.hero.cta}
+                  </Link>
+                  <Link
+                    to="/apie-mane"
+                    className="inline-flex items-center text-sm font-medium text-therapy-warm-700 hover:text-therapy-sage-700 transition-colors"
+                  >
+                    {language === 'lt' ? 'Apie mane' : 'About me'} <span aria-hidden="true" className="ml-1">→</span>
+                  </Link>
+                </div>
               </FadeIn>
             </div>
           </div>

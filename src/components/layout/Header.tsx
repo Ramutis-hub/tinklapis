@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { useLanguage } from '../../hooks/useLanguage';
-import type { Language } from '../../hooks/useLanguage';
 import { useTranslations } from '../../translations';
 import { motion } from 'framer-motion';
 
@@ -54,14 +53,14 @@ export function Header() {
 
           {/* Desktop navigation + actions */}
           <div className="hidden lg:flex h-full items-center">
-            <div className="flex h-full items-center gap-7 mr-7">
+            <div className="flex h-full items-center gap-4 xl:gap-7 mr-4 xl:mr-7">
               {navLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`inline-flex h-full items-center leading-none text-sm transition-colors font-medium ${
+                  className={`relative inline-flex h-full items-center leading-none text-xs xl:text-sm transition-colors font-medium whitespace-nowrap ${
                     isActive(link.to)
-                      ? 'text-therapy-sage-700'
+                      ? 'text-therapy-sage-700 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-px after:bg-therapy-sage-600'
                       : 'text-therapy-warm-800 hover:text-therapy-sage-600'
                   }`}
                 >
