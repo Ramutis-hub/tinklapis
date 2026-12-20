@@ -75,6 +75,22 @@ export function IndividualTherapyPage() {
         </FadeIn>
       </div>
 
+      <FadeIn delay={0.3}>
+        <figure className="max-w-3xl mx-auto px-6 pb-12 md:pb-16">
+          <img
+            src="/images/ramutis-individual-portrait-1024.webp"
+            srcSet="/images/ramutis-individual-portrait-640.webp 640w, /images/ramutis-individual-portrait-1024.webp 1024w, /images/ramutis-individual-portrait-1440.webp 1440w"
+            sizes="(min-width: 768px) 768px, calc(100vw - 3rem)"
+            width="1734"
+            height="907"
+            alt={language === 'lt' ? 'Ramutis Klimanskis, nespalvotas portretas, galva atremta į delną' : 'Black-and-white portrait of Ramutis Klimanskis resting his head on his hand'}
+            className="block w-full h-auto"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </FadeIn>
+
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">
         <div className="max-w-3xl mx-auto px-6">
           <FadeIn>

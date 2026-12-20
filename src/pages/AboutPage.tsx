@@ -31,16 +31,18 @@ export function AboutPage() {
             </div>
           </FadeIn>
           <FadeIn delay={0.15}>
-            <div className="w-full md:max-w-[360px] md:justify-self-end">
-              <div className="aspect-[3/4] rounded-sm overflow-hidden" style={{ boxShadow: '0 4px 20px -4px rgba(74,65,55,0.14)' }}>
-                <img
-                  src="/images/instagram copy copy.jpg"
-                  alt="Ramutis Klimanskis"
-                  className="w-full h-full object-cover object-center"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+            <div className="w-full md:max-w-[420px] md:justify-self-end">
+              <img
+                src="/images/ramutis-about-portrait-960.webp"
+                srcSet="/images/ramutis-about-portrait-640.webp 640w, /images/ramutis-about-portrait-960.webp 960w, /images/ramutis-about-portrait-1200.webp 1200w"
+                sizes="(min-width: 768px) 420px, calc(100vw - 3rem)"
+                width="1200"
+                height="800"
+                alt={language === 'lt' ? 'Ramutis Klimanskis žiūri į šoną, nespalvotas portretas' : 'Black-and-white portrait of Ramutis Klimanskis looking to the side'}
+                className="block w-full h-auto"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </FadeIn>
         </section>
