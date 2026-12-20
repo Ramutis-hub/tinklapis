@@ -11,14 +11,17 @@
 - Warm, empathetic, professional; bilingual copy kept semantically equivalent.
 - Professional identity, prices, qualifications, address, and 48-hour cancellation policy are explicitly preserved (owner-mandated).
 - Dashboard labels kept in Lithuanian; existing visual design maintained.
+- Owner cares deeply about fine typography and spacing details on content pages (see /apie-mane adjustments); copy edits must preserve exact wording unless explicitly split.
 
 ## Visual design & UX direction
 
 - JSX + Tailwind CSS, Lucide React icons, Unsplash stock images (per `.bolt/prompt`).
-- Homepage hero image replaced with an owner-uploaded black-and-white portrait (per explicit request); layout, text, and buttons unchanged.
+- Homepage hero image replaced with an owner-uploaded black-and-white portrait; layout, text, and buttons unchanged.
 - Mobile header includes an always-visible small "Contact" button next to the menu button; couples therapy page ends with a prominent booking CTA.
 - Multi-paragraph content blocks render as separate spaced paragraphs; policy text shared across contact, couples, and homepage via single shared rendering logic.
 - No cookie banner: analytics store nothing identifying on the device — avoid consent-tooling UI unless third-party trackers are approved.
+- **/apie-mane composition (latest, owner-specified):** intro columns 52% text / 48% photo in ~1160 px container, 48–56 px column gap; paragraph spacing between first two paragraphs ~20 px, no `justify-content: space-between` for text flow; photo vertically centered against first two paragraphs, original 3:2 aspect, never cropped, no effects/borders; gap to lower text block 28–36 px; lower block max-width 900 px, centered container, left-aligned text; mobile order: heading → name → 1st paragraph → photo → remaining text.
+- 4th "About me" paragraph split into two at "Būna, kad ir aš nežinau, ką pasakyti." in both languages; no other wording changes.
 
 ## Decisions, constraints & rationale
 
@@ -28,17 +31,16 @@
 - SEO: robots.txt block on `/thank-you` removed (owner request); noindex meta retained.
 - **Conversion funnel analytics (privacy-first):** five event types — visit, contact-page reach (LT+EN), tel: click, mailto: click, server-confirmed submission. Once per visit per type via in-memory mechanism; SPA navigation supported; original traffic source classified at landing and preserved. Dashboard columns: Vizitai, Aplankė kontaktus, Kontaktų puslapio pasiekiamumas (%), Telefono paspaudimai, El. pašto paspaudimų, Užklausos, Konversija (%).
 - Attribution captured client-side at landing, memory-only per page view — no cookies/storage for attribution. Only browser storage site-wide: duplicate-submission timestamp and language preference. GCLID read only to recognise a paid Google click; never stored or sent. 8 source classifications (invalid values → "other").
-- Funnel tracking collects only event type, aggregate count, day, and source — no personal data, form contents, full URLs, or ad identifiers; no cookies, storage, fingerprinting, or third-party scripts.
+- Funnel tracking collects only event type, aggregate count, day, and source — no personal data, form contents, full URLs, or ad identifiers.
 - Excluded from all tracking: authenticated owner traffic, admin pages, `/statistika`, `/thank-you`.
 - Historical funnel metrics displayed as unavailable ("—"), never zero; existing historical data preserved.
 - GDPR/Lithuanian ePrivacy: no banner needed while no device storage used for attribution. Any future third-party tag requires a consent banner and explicit owner approval. No Enhanced Conversions, remarketing, Customer Match, or third-party conversion tags without approval.
 - Dashboard security: `/statistika` requires sign-in; `get-stats` edge function responds only to the owner account email (`OWNER_EMAIL` secret, falling back to practice contact email); unauthenticated requests rejected 403. Public registration disabled — sole entry is emailed setup link + sign-in.
-- **Supabase built-in auth email is unreliable to Gmail; auth setup/password-reset links delivered via Resend instead.** Single-use tokens stored only as hashed fingerprints; links lead to `https://ramutisklimanskis.lt/statistika`, work once, expire in 30 min. Setup requests from non-owner addresses silently ignored. No passwords hardcoded; minimum 8 characters.
+- **Supabase built-in auth email is unreliable to Gmail; auth setup/password-reset links delivered via Resend instead.** Single-use tokens stored only as hashed fingerprints; links lead to `https://ramutisklimanskis.lt/statistika`, work once, expire in 30 min. Setup requests from non-owner addresses silently ignored. No hardcoded credentials; minimum password length 8 characters.
 - Owner account exists and is confirmed; fresh setup email dispatched via Resend — owner must set password, then sign in.
-- Funnel build tested and stats function deployed, but **NOT yet published — owner must click Update in the Publish menu.**
-- **Latest change: homepage hero image swap (uploaded B&W portrait) is also unpublished and will ship together with the funnel dashboard on next owner Update.**
 - Database inquiry count is source of truth; in-interface Ads conversions would require a tag (approval needed). End-to-end attribution test previously PASSED.
-- **Site published (except above changes); advertising NOT activated** — awaiting owner approval. Before running ads: owner completes dashboard account setup; keep auto-tagging on.
+- **Unpublished changes awaiting owner Publish → Update:** funnel dashboard, homepage hero image swap, and the /apie-mane layout + paragraph-split changes (delivered for review only, owner explicitly asked not to publish).
+- **Advertising NOT activated** — awaiting owner approval. Before running ads: owner completes dashboard account setup; keep auto-tagging on.
 
 ## Open questions & assumptions
 
@@ -47,4 +49,4 @@
 - Whether a booking flow or other pages should reference/enforce the 48-hour policy.
 - Couples therapy page now renders full policy text — confirm design intent.
 - Whether `OWNER_EMAIL` secret should be set explicitly or keep falling back to the practice contact email.
-- Confirm owner receives the Resend setup email, completes password setup, and clicks Update to publish the funnel dashboard + hero image change.
+- Confirm owner reviews the /apie-mane composition in the browser preview, receives the Resend setup email, and clicks Update to publish all pending changes (funnel dashboard, hero image, about-page layout).
