@@ -87,6 +87,9 @@ export interface Translations {
     cancellationTitle: string;
     cancellationPolicy: string;
     paymentNote: string;
+    paymentSubsequent: string;
+    formIntro: string;
+    formResponse: string;
     cta: string;
     ctaContact: string;
     form: {
@@ -279,9 +282,12 @@ const translations: Record<Language, Translations> = {
       workingHours: 'Darbo dienomis (I–V) 8.00–19.00.',
       cancellationTitle: 'Konsultacijų atšaukimo tvarka',
       cancellationPolicy: 'Suprantu, kad kartais aplinkybės keičiasi ir ne visada pavyksta dalyvauti sutartame susitikime. Jei negalite dalyvauti konsultacijoje, prašau apie tai pranešti bent prieš 48 valandas.\n\nNeatvykus į konsultaciją arba ją atšaukus likus mažiau nei 48 valandoms iki sutarto susitikimo, mokamas visas konsultacijos mokestis. Šis susitarimas galioja tiek individualiai, tiek porų terapijai, susitinkant gyvai ir nuotoliniu būdu.',
-      paymentNote: 'Apmokėjimas atliekamas prieš sesiją arba iš karto po jos.',
+      paymentNote: 'Pirmojo susitikimo laiką patvirtinu gavęs išankstinį apmokėjimą. Už vėlesnius susitikimus galite sumokėti prieš konsultaciją arba iš karto po jos.',
+      paymentSubsequent: 'Už vėlesnius susitikimus galite sumokėti prieš konsultaciją arba iš karto po jos.',
       cta: 'Registruotis konsultacijai',
       ctaContact: 'Susisiekti',
+      formIntro: 'Galite trumpai parašyti, dėl ko norėtumėte susitikti ir ar jums būtų patogiau susitikti Vilniuje, ar nuotoliu. Jeigu kol kas sunku įvardyti, kas jus atvedė, pakanka parašyti, kad norėtumėte susitarti dėl pirmojo susitikimo.',
+      formResponse: 'Gavęs jūsų žinutę, susisieksiu su jumis ir aptarsime galimą susitikimo laiką. Pirmojo susitikimo laiką patvirtinsiu gavęs apmokėjimą.',
       form: {
         name: 'Vardas',
         email: 'El. paštas',
@@ -470,9 +476,12 @@ const translations: Record<Language, Translations> = {
       workingHours: 'Weekdays (Mon–Fri), 8:00–19:00.',
       cancellationTitle: 'Consultation Cancellation Policy',
       cancellationPolicy: 'I understand that circumstances sometimes change and it is not always possible to attend a scheduled meeting. If you are unable to attend a consultation, please let me know at least 48 hours in advance.\n\nIf a consultation is missed or cancelled less than 48 hours before the scheduled meeting, the full consultation fee applies. This agreement applies to both individual and couples therapy, whether meeting in person or online.',
-      paymentNote: 'Payment is made before the session or immediately afterwards.',
+      paymentNote: 'Your first appointment is confirmed once I receive payment in advance. You can pay for subsequent sessions before or immediately after each session.',
+      paymentSubsequent: 'You can pay for subsequent sessions before or immediately after each session.',
       cta: 'Book a consultation',
       ctaContact: 'Contact me',
+      formIntro: 'You may write briefly about what you would like to meet for, and whether it would be more convenient for you to meet in Vilnius or online. If it is difficult to name yet what has brought you, it is enough to write that you would like to arrange a first meeting.',
+      formResponse: 'Having received your message, I will get in touch with you and we will discuss a possible meeting time. I will confirm the time of the first meeting once I have received payment.',
       form: {
         name: 'Name',
         email: 'Email address',

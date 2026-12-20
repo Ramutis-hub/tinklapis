@@ -127,7 +127,7 @@ export function ContactPage() {
                 <p key={i} className="text-therapy-warm-700 text-xs md:text-sm leading-relaxed">{para}</p>
               ))}
             </div>
-            <p className="text-therapy-warm-700 text-xs md:text-sm mt-2">{t.contact.paymentNote}</p>
+            <p className="text-therapy-warm-700 text-xs md:text-sm mt-2">{t.contact.paymentSubsequent}</p>
           </div>
         </FadeIn>
       </div>

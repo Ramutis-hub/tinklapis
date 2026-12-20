@@ -146,6 +146,8 @@ export function ContactForm() {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" value={values.website ?? ''} onChange={() => {}} />
       </div>
 
+      <p className="text-sm md:text-[0.9375rem] text-therapy-warm-600 leading-relaxed">{t.formIntro}</p>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="cf-name" className={labelClass}>
@@ -308,6 +310,8 @@ export function ContactForm() {
         {status === 'sending' && <Loader2 className="animate-spin" size={16} aria-hidden="true" />}
         {status === 'sending' ? t.sending : t.submit}
       </button>
+
+      <p className="text-sm md:text-[0.9375rem] text-therapy-warm-600 leading-relaxed">{t.formResponse}</p>
     </form>
   );
 }
