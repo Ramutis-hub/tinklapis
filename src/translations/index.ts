@@ -95,6 +95,7 @@ export interface Translations {
       phone: string;
       phoneOptional: string;
       service: string;
+      servicePlaceholder: string;
       serviceIndividual: string;
       serviceCouples: string;
       serviceOther: string;
@@ -112,6 +113,7 @@ export interface Translations {
       invalidEmail: string;
       requiredMessage: string;
       requiredPrivacy: string;
+      requiredService: string;
     };
   };
   footer: {
@@ -273,8 +275,8 @@ const translations: Record<Language, Translations> = {
       phone: 'Telefonas',
       email: 'El. paštas',
       address: 'Adresas',
-      hours: 'Darbo laikas',
-      workingHours: 'I–V 8.00–19.00',
+      hours: 'Konsultacijų laikas',
+      workingHours: 'Susitikimų laiką deriname individualiai.',
       cancellationTitle: 'Konsultacijų atšaukimo tvarka',
       cancellationPolicy: 'Suprantu, kad kartais aplinkybės keičiasi ir ne visada pavyksta dalyvauti sutartame susitikime. Jei negalite dalyvauti konsultacijoje, prašau apie tai pranešti bent prieš 48 valandas.\n\nNeatvykus į konsultaciją arba ją atšaukus likus mažiau nei 48 valandoms iki sutarto susitikimo, mokamas visas konsultacijos mokestis. Šis susitarimas galioja tiek individualiai, tiek porų terapijai, susitinkant gyvai ir nuotoliniu būdu.',
       paymentNote: 'Apmokėjimas atliekamas prieš sesiją arba iš karto po jos.',
@@ -286,9 +288,11 @@ const translations: Record<Language, Translations> = {
         phone: 'Telefono numeris',
         phoneOptional: '(neprivaloma)',
         service: 'Paslauga',
+        servicePlaceholder: 'Pasirinkite paslaugą',
         serviceIndividual: 'Individuali psichoterapija',
         serviceCouples: 'Porų terapija',
         serviceOther: 'Kita užklausa',
+        requiredService: 'Prašau pasirinkti paslaugą.',
         message: 'Žinutė',
         privacy: 'Sutinku, kad mano kontaktinė informacija būtų naudojama man atsakyti į šią užklausą.',
         privacyLink: 'Prašau šioje formoje nepateikti jautrios informacijos apie savo sveikatą.',
@@ -324,7 +328,7 @@ const translations: Record<Language, Translations> = {
       subtitle: 'Clinical psychologist and psychotherapist',
       intro: 'Vilnius · Žvėrynas · Online consultations',
       description:
-        'I work with individuals and couples facing relationship difficulties, anxiety, loneliness, infidelity, emotional distance and questions of sexual intimacy.\n\nIn therapy, it matters to me to understand what happens between people. How is it that, longing for closeness, we begin to move away from one another, and that, wanting to be heard, we increasingly defend ourselves or fall silent?\n\nI offer consultations in Vilnius and online in Lithuanian, English and Russian.',
+        'I work with individuals and couples facing relationship difficulties, anxiety, loneliness, infidelity, emotional distance and questions of sexual intimacy.\n\nIn my work, I pay particular attention to what happens between people and how they experience their relationships. How is it that, longing for closeness, we begin to move away from one another, and that, wanting to be heard, we increasingly defend ourselves or fall silent?\n\nI offer in-person sessions in Vilnius and online consultations in Lithuanian, English and Russian.',
       cta: 'Book a consultation',
       ctaCouples: 'Couples therapy',
       ctaIndividual: 'Individual therapy',
@@ -419,7 +423,7 @@ const translations: Record<Language, Translations> = {
       ],
       approachTitle: 'How I work',
       approach:
-        'My work is closest to a dialogical Gestalt therapy approach. In our meetings, I pay a great deal of attention to what a person experiences while speaking about their own experience, and to what is happening between us in that moment.\n\nPsychoanalytic thinking helps me stay curious about what a person does not yet know about themselves. Why certain situations in their life keep repeating, and why we sometimes act contrary to what we ourselves would want.\n\nIn my work with couples, I draw on Gestalt therapy and Emotionally Focused Couples Therapy (EFT) principles. It matters to me to understand what happens between partners when one pursues closeness ever more persistently while the other withdraws further and further. What each of them experiences in those moments, and how one partner’s reaction affects the other.',
+        'My work is grounded in a dialogical approach to Gestalt therapy. In our meetings, I pay a great deal of attention to what a person experiences while speaking about their own experience, and to what is happening between us in that moment.\n\nPsychoanalytic thinking helps me stay curious about what a person does not yet know about themselves. Why certain situations in their life keep repeating, and why we sometimes act contrary to what we ourselves would want.\n\nIn my work with couples, I draw on Gestalt therapy and Emotionally Focused Couples Therapy (EFT) principles. It matters to me to understand what happens between partners when one pursues closeness ever more persistently while the other withdraws further and further. What each of them experiences in those moments, and how one partner’s reaction affects the other.',
       education: {
         title: 'Education and professional experience',
         items: [
@@ -456,14 +460,14 @@ const translations: Record<Language, Translations> = {
     contact: {
       title: 'Contact',
       subtitle: 'If you would like to arrange a first meeting or have questions about individual or couples therapy, you are welcome to write to me.',
-      description: 'Sessions in person and online in Vilnius.',
+      description: 'I offer in-person sessions in Vilnius and online consultations.',
       languages: 'Consultations are available in Lithuanian, English and Russian.',
       lgbtFriendly: 'LGBT+ friendly practice',
       phone: 'Phone',
       email: 'Email',
       address: 'Address',
-      hours: 'Working hours',
-      workingHours: 'Monday\u2013Friday, 8:00\u201320:00',
+      hours: 'Appointment times',
+      workingHours: 'Appointments are arranged individually.',
       cancellationTitle: 'Consultation Cancellation Policy',
       cancellationPolicy: 'I understand that circumstances sometimes change and it is not always possible to attend a scheduled meeting. If you are unable to attend a consultation, please let me know at least 48 hours in advance.\n\nIf a consultation is missed or cancelled less than 48 hours before the scheduled meeting, the full consultation fee applies. This agreement applies to both individual and couples therapy, whether meeting in person or online.',
       paymentNote: 'Payment is made before the session or immediately afterwards.',
@@ -475,9 +479,11 @@ const translations: Record<Language, Translations> = {
         phone: 'Phone number',
         phoneOptional: '(optional)',
         service: 'Service',
+        servicePlaceholder: 'Select a service',
         serviceIndividual: 'Individual psychotherapy',
         serviceCouples: 'Couples therapy',
         serviceOther: 'Other enquiry',
+        requiredService: 'Please select a service.',
         message: 'Message',
         privacy: 'I agree that my contact information may be used to reply to this enquiry.',
         privacyLink: 'Please do not share sensitive health information in this form.',

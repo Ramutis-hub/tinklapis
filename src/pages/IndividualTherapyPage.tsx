@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Minus, Plus } from 'lucide-react';
 import { FadeIn } from '../components/ui/animations';
 import { CTASection } from '../components/shared/CTASection';
 import { ArticleCard } from '../components/shared/ArticleCard';
@@ -12,17 +13,7 @@ export function IndividualTherapyPage() {
   const t = useTranslations(language);
   useDocumentMeta('individual', language);
   const articles = getArticlesForIndividualPage();
-
-  const topics = [
-    language === 'lt' ? 'Nerimas, įtampa, vidinis spaudimas' : 'Anxiety, tension and inner pressure',
-    language === 'lt' ? 'Santykių sunkumai' : 'Relationship difficulties',
-    language === 'lt' ? 'Vienišumas, atstūmimas, pavydas, gėda' : 'Loneliness, rejection, jealousy and shame',
-    language === 'lt' ? 'Priklausomybės ir kompulsyvūs elgesio modeliai' : 'Addiction and compulsive patterns of behaviour',
-    language === 'lt' ? 'Ribos ir savęs vertinimas' : 'Boundaries and self-worth',
-    language === 'lt' ? 'Seksualumo, kūniškumo ir artumo tyrinėjimas' : 'Exploring sexuality, embodiment and intimacy',
-    language === 'lt' ? 'Netektys, gedėjimas ir gyvenimo pokyčiai' : 'Loss, grief and life transitions',
-    language === 'lt' ? 'Sunkumas jausti, pasirinkti ar būti savimi' : 'Difficulty feeling, making choices or being yourself',
-  ];
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const reflectionPoints = language === 'lt'
     ? [
@@ -45,6 +36,51 @@ export function IndividualTherapyPage() {
         'I feel anxious even though, from the outside, my life seems to be going well.',
         'I keep encountering similar difficulties in different relationships.',
       ];
+
+  const faqItems = [
+    {
+      question: language === 'lt' ? 'Ar galiu ateiti, jeigu nežinau, nuo ko pradėti?' : 'Can I come even if I do not know where to begin?',
+      answer: language === 'lt'
+        ? 'Taip. Kartais žmogus gana aiškiai žino, apie ką norėtų kalbėti, o kartais jaučia, kad kažkas jo gyvenime vyksta, tačiau sunku tai įvardyti. Galime pradėti ir nuo šio nežinojimo. Pirmajam susitikimui specialiai ruoštis nereikia.'
+        : 'Yes. Sometimes a person knows quite clearly what they would like to talk about, while at other times they feel that something in their life is happening but find it hard to name. We can begin from this not knowing. The first meeting requires no special preparation.',
+    },
+    {
+      question: language === 'lt' ? 'Kiek laiko trunka psichoterapija?' : 'How long does psychotherapy take?',
+      answer: language === 'lt'
+        ? 'Tai priklauso nuo jūsų situacijos, sunkumų, su kuriais susiduriate, ir to, ko tikitės iš terapijos. Vieniems žmonėms pakanka kelių susitikimų konkrečiam klausimui aptarti, kiti renkasi ilgesnį terapinį darbą. Apie tai, kaip jums sekasi ir ką norėtumėte tyrinėti toliau, kalbamės terapijos metu.'
+        : 'It depends on your situation, the difficulties you are facing, and what you hope for from therapy. For some people, a few meetings are enough to discuss a specific question, while others choose longer therapeutic work. How you are doing and what you would like to explore next is something we discuss during therapy.',
+    },
+    {
+      question: language === 'lt' ? 'Kodėl svarbu susitikti reguliariai?' : 'Why is it important to meet regularly?',
+      answer: language === 'lt'
+        ? 'Reguliarūs susitikimai padeda išlaikyti mūsų pokalbių tęstinumą. Ilgainiui galime pastebėti dalykus, kurie vieno susitikimo metu galbūt liktų nepastebėti. Kaip keičiasi jūsų savijauta, kaip reagujate skirtingose situacijose, kas kartojasi jūsų santykiuose ir kas vyksta tarp mūsų. Paprastai susitinkame kartą per savaitę.'
+        : 'Regular meetings help maintain the continuity of our conversations. Over time, we may notice things that a single meeting might have left unnoticed. How your wellbeing changes, how you respond in different situations, what repeats itself in your relationships, and what happens between us. We usually meet once a week.',
+    },
+    {
+      question: language === 'lt' ? 'Ar terapijoje būtina kalbėti apie vaikystę?' : 'Do I have to talk about my childhood in therapy?',
+      answer: language === 'lt'
+        ? 'Apie vaikystę kalbamės tuomet, kai ji tampa svarbi siekiant suprasti dabartinę jūsų patirtį. Kartais prie ankstesnių išgyvenimų sugrįžtame kalbėdami apie šiandieninius santykius, savo reakcijas, baimes ar sunkumus išsakyti tai, ko norime.'
+        : 'We talk about your childhood when it becomes relevant to understanding your present experience. Sometimes we return to earlier experiences while speaking about today\u2019s relationships, your reactions, fears, or difficulties expressing what you want.',
+    },
+    {
+      question: language === 'lt' ? 'Kaip suprasti, ar man tinka pasirinktas terapeutas?' : 'How do I know whether the therapist I have chosen is right for me?',
+      answer: language === 'lt'
+        ? 'Po pirmųjų susitikimų galite atkreipti dėmesį į tai, kaip jaučiatės būdami su manimi. Ar jaučiatės išgirsti? Ar galite kalbėti apie tai, kas jums svarbu? Ar galite nesutikti, išsakyti savo abejones? Man svarbu, kad apie tai galėtume kalbėti ir pačios terapijos metu.'
+        : 'After the first few meetings, you may pay attention to how you feel being with me. Do you feel heard? Can you talk about what matters to you? Can you disagree and voice your doubts? It matters to me that we can also speak about this within the therapy itself.',
+    },
+    {
+      question: language === 'lt' ? 'Ar galiu individualiai kalbėti apie santykius su partneriu?' : 'Can I talk about my relationship with my partner in individual therapy?',
+      answer: language === 'lt'
+        ? 'Taip. Galime tyrinėti, kaip jaučiatės šiame santykyje, ko ilgitės, kas jus skaudina, kaip reaguojate į partnerio elgesį ir ką patys darote, kai tarp jūsų kyla sunkumų. Individualiai galite kreiptis ir tuomet, kai jūsų partneris nenori dalyvauti porų terapijoje.'
+        : 'Yes. We can explore how you feel in this relationship, what you long for, what hurts you, how you respond to your partner\u2019s behaviour, and what you yourself do when difficulties arise between you. You can also come individually when your partner does not wish to take part in couples therapy.',
+    },
+    {
+      question: language === 'lt' ? 'Ar galiu konsultuotis nuotoliniu būdu gyvendamas užsienyje?' : 'Can I have online consultations while living abroad?',
+      answer: language === 'lt'
+        ? 'Taip, dėl nuotolinių konsultacijų galite kreiptis ir gyvendami užsienyje. Pirmojo kontakto metu aptarsime konsultacijų galimybes, atsižvelgdami į šalį, kurioje gyvenate, ir laiko skirtumą. Konsultuoju lietuvių, anglų ir rusų kalbomis.'
+        : 'Yes, you are welcome to contact me about online consultations while living abroad. In our first contact, we will discuss the possibilities, taking into account the country you live in and the time difference. I offer consultations in Lithuanian, English and Russian.',
+    },
+  ];
 
   return (
     <div className="bg-white">
@@ -109,25 +145,11 @@ export function IndividualTherapyPage() {
                 </li>
               ))}
             </ul>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* What can be explored */}
-      <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-y border-therapy-warm-200/60">
-        <div className="max-w-3xl mx-auto px-6">
-          <FadeIn>
-            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
-              {language === 'lt' ? 'Dažniausios temos' : 'Common themes'}
-            </h2>
-            <ul className="space-y-3">
-              {topics.map((topic, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm md:text-base text-therapy-warm-700">
-                  <span className="mt-[7px] w-1 h-1 rounded-full bg-therapy-sage-500 flex-shrink-0" />
-                  {topic}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-8 text-base md:text-lg text-therapy-warm-700 leading-[1.7]">
+              {language === 'lt'
+                ? 'Į mane taip pat galite kreiptis išgyvendami netektį, gedėjimą, skyrybas, susidurdami su priklausomybėmis, seksualumo, kūno priėmimo ar savivertės sunkumais. Kartais noras pradėti psichoterapiją kyla ir tuomet, kai gyvenime, atrodytų, viskas klostosi neblogai, tačiau vis dažniau kyla klausimas, ar taip, kaip gyvenu, iš tiesų noriu gyventi.'
+                : 'You may also come to me when experiencing loss, bereavement, separation, or difficulties with addictions, sexuality, accepting your body or your self-worth. Sometimes the wish to begin psychotherapy arises even when life, it would seem, is going fairly well, yet the question keeps returning: is this the way I truly want to live?'}
+            </p>
           </FadeIn>
         </div>
       </section>
@@ -167,11 +189,9 @@ export function IndividualTherapyPage() {
                 body: language === 'lt'
                   ? [
                       'Terapijoje dėmesį kreipiame ne tik į tai, apie ką kalbate, bet ir į tai, kaip patiriate save, santykius ir kitus žmones. Pamažu gali išryškėti pasikartojantys būdai gintis, trauktis, prisitaikyti, ieškoti artumo ar jo vengti.',
-                      'Man svarbu ne pateikti jums paruoštą atsakymą, o kartu tyrinėti, kas vyksta jūsų patirtyje ir ką tai jums reiškia.',
                     ]
                   : [
                       'In therapy, we pay attention not only to what you talk about, but also to how you experience yourself, your relationships and other people. Gradually, recurring ways of protecting yourself, withdrawing, adapting, seeking closeness or avoiding it may become clearer.',
-                      'What matters to me is not giving you a ready-made answer, but exploring together what is happening in your experience and what it means to you.',
                     ],
               },
               {
@@ -253,6 +273,40 @@ export function IndividualTherapyPage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="py-12 md:py-16 bg-white">
+        <div className="max-w-3xl mx-auto px-6">
+          <FadeIn>
+            <h2 className="text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal mb-6">
+              {language === 'lt' ? 'Dažniausiai užduodami klausimai' : 'Frequently asked questions'}
+            </h2>
+            <div className="border-t border-therapy-warm-200">
+              {faqItems.map((item, index) => {
+                const isOpen = openFaq === index;
+                const answerId = `individual-faq-answer-${index}`;
+                return (
+                  <div key={item.question} className="border-b border-therapy-warm-200">
+                    <button
+                      type="button"
+                      className="w-full min-h-[56px] flex items-center justify-between gap-6 py-4 text-left text-base md:text-lg text-therapy-warm-800 hover:text-therapy-sage-700 transition-colors"
+                      aria-expanded={isOpen}
+                      aria-controls={answerId}
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                    >
+                      <span>{item.question}</span>
+                      {isOpen ? <Minus size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
+                    </button>
+                    <div id={answerId} hidden={!isOpen} className="pb-5 pr-10 text-base text-therapy-warm-700 leading-[1.7]">
+                      {item.answer}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* Related articles */}
       <section className="py-12 md:py-16 bg-therapy-warm-50/60 border-t border-therapy-warm-200/60">
         <div className="max-w-4xl mx-auto px-6">
@@ -274,6 +328,7 @@ export function IndividualTherapyPage() {
       <CTASection
         title={language === 'lt' ? 'Jaučiate, kad terapija galėtų padėti?' : 'Feel therapy could help?'}
         buttonText={t.contact.cta}
+        to="/kontaktai?service=individual"
       />
     </div>
   );

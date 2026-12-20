@@ -107,10 +107,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Two main directions */}
+      {/* Three main directions */}
       <section className="py-12 md:py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+        <div className="max-w-5xl mx-auto px-6">
+          <div className="grid md:grid-cols-3 gap-8">
             <FadeIn>
               <ServiceCard
                 title={t.services.couples.title}
@@ -125,6 +125,18 @@ export function HomePage() {
                 description={t.services.individual.description.split('\n\n')[0]}
                 linkTo="/individuali-terapija"
                 linkLabel={language === 'lt' ? 'Apie individualią terapiją' : 'About Individual Therapy'}
+              />
+            </FadeIn>
+            <FadeIn delay={0.3}>
+              <ServiceCard
+                title={language === 'lt' ? 'Artumas ir seksualumas' : 'Intimacy and sexuality'}
+                description={
+                  language === 'lt'
+                    ? 'Apie seksualinį norą, švelnumą, gėdą, atstūmimo baimę ir tai, kaip išgyvename fizinį bei emocinį artumą santykyje su kitu žmogumi.'
+                    : 'About sexual desire, tenderness, shame, the fear of rejection, and how we experience physical and emotional closeness in a relationship with another person.'
+                }
+                linkTo="/artumas-ir-seksualumas"
+                linkLabel={language === 'lt' ? 'Apie artumą ir seksualumą' : 'About intimacy and sexuality'}
               />
             </FadeIn>
           </div>

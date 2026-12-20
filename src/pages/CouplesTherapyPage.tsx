@@ -46,7 +46,7 @@ export function CouplesTherapyPage() {
         : 'In the first session, I listen to both partners. We talk about what has brought you to therapy, how each of you sees the difficulties in the relationship, and what you hope for. We also discuss the possibilities for further work together.',
     },
     {
-      question: language === 'lt' ? 'Ar porų terapijoje kalbama apie seksualumą?' : 'Do couples therapy sessions include sexuality?',
+      question: language === 'lt' ? 'Ar porų terapijoje kalbama apie seksualumą?' : 'Can we talk about sex and intimacy in couples therapy?',
       answer: language === 'lt'
         ? 'Taip. Galime kalbėti apie seksualinio noro skirtumus, fizinio artumo stoką, atstūmimo patirtį, gėdą ir kitus intymaus gyvenimo klausimus. Kiek ir kaip apie tai kalbėti, sprendžiame kartu.'
         : 'Yes. We can talk about differences in desire, a lack of physical intimacy, experiences of rejection, shame, and other questions concerning intimate life. We decide together how much and in what way to speak about these subjects.',
@@ -265,6 +265,7 @@ export function CouplesTherapyPage() {
       <CTASection
         title={language === 'lt' ? 'Jaučiate, kad porų terapija galėtų padėti?' : 'Feel couples therapy could help?'}
         buttonText={t.contact.cta}
+        to="/kontaktai?service=couples"
       />
     </div>
   );

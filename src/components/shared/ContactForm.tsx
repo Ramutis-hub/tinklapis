@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Loader2, AlertCircle } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useTranslations } from '../../translations';
 import { trackInquiry } from '../../utils/analytics';
@@ -12,6 +12,7 @@ interface FormErrors {
   email?: string;
   message?: string;
   privacy?: string;
+  service?: string;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -41,16 +42,21 @@ export function ContactForm() {
   const { language } = useLanguage();
   const t = useTranslations(language).contact.form;
 
+  const [searchParams] = useSearchParams();
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
   const navigate = useNavigate();
-  const [values, setValues] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: 'individual',
-    message: '',
-    privacy: false,
+  const [values, setValues] = useState(() => {
+    const urlService = searchParams.get('service');
+    const service = urlService === 'couples' || urlService === 'individual' ? urlService : '';
+    return {
+      name: '',
+      email: '',
+      phone: '',
+      service,
+      message: '',
+      privacy: false,
+    };
   });
 
   const set = (field: keyof typeof values, value: string | boolean) => {
@@ -63,6 +69,7 @@ export function ContactForm() {
     if (!values.email.trim()) next.email = t.requiredEmail;
     else if (!EMAIL_RE.test(values.email.trim())) next.email = t.invalidEmail;
     if (!values.message.trim()) next.message = t.requiredMessage;
+    if (!values.service) next.service = t.requiredService;
     if (!values.privacy) next.privacy = t.requiredPrivacy;
     return next;
   };
@@ -210,14 +217,20 @@ export function ContactForm() {
           <select
             id="cf-service"
             name="service"
-            className={`${inputClass()} appearance-none`}
+            className={`${inputClass(errors.service)} appearance-none`}
             value={values.service}
             onChange={(e) => set('service', e.target.value)}
           >
+            <option value="">{t.servicePlaceholder}</option>
             <option value="individual">{t.serviceIndividual}</option>
             <option value="couples">{t.serviceCouples}</option>
             <option value="other">{t.serviceOther}</option>
           </select>
+          {errors.service && (
+            <p id="cf-service-error" className={errorClass} role="alert">
+              {errors.service}
+            </p>
+          )}
         </div>
       </div>
 

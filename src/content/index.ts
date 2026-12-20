@@ -35,8 +35,8 @@ export function getArticlesByCategory(category: ArticleCategory): Article[] {
 export function getFeaturedArticles(): Article[] {
   return [
     getArticleBySlug('po-neistikimybes')!,
-    getArticleBySlug('kai-artumas-tampa-atrama')!,
-    getArticleBySlug('ar-as-esu-suauges')!,
+    getArticleBySlug('kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi')!,
+    getArticleBySlug('some-reflections-on-sexuality-in-couples')!,
   ];
 }
 

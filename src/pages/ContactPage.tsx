@@ -29,36 +29,41 @@ export function ContactPage() {
         <FadeIn delay={0.15}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
             <div className="flex items-start gap-3 group">
-              <Phone className="text-therapy-sage-400 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-300 transition-colors" size={18} />
+              <Phone className="text-therapy-sage-300 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-200 transition-colors" size={18} />
               <div>
-                <p className="text-therapy-warm-400 text-xs font-medium mb-0.5">{t.contact.phone}</p>
+                <p className="text-therapy-warm-200 text-xs font-medium mb-0.5">{t.contact.phone}</p>
                 <a href="tel:+37062176092" className="text-white font-medium hover:text-therapy-sage-300 transition-colors text-sm md:text-base">
                   +370 621 76092
                 </a>
               </div>
             </div>
             <div className="flex items-start gap-3 group">
-              <Mail className="text-therapy-sage-400 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-300 transition-colors" size={18} />
+              <Mail className="text-therapy-sage-300 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-200 transition-colors" size={18} />
               <div>
-                <p className="text-therapy-warm-400 text-xs font-medium mb-0.5">{t.contact.email}</p>
+                <p className="text-therapy-warm-200 text-xs font-medium mb-0.5">{t.contact.email}</p>
                 <a href="mailto:ramutis.klimanskis@gmail.com" className="text-white font-medium hover:text-therapy-sage-300 transition-colors break-all text-sm">
                   ramutis.klimanskis@gmail.com
                 </a>
               </div>
             </div>
             <div className="flex items-start gap-3 group">
-              <MapPin className="text-therapy-sage-400 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-300 transition-colors" size={18} />
+              <MapPin className="text-therapy-sage-300 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-200 transition-colors" size={18} />
               <div>
-                <p className="text-therapy-warm-400 text-xs font-medium mb-0.5">{t.contact.address}</p>
-                <p className="text-white font-medium text-sm md:text-base">
+                <p className="text-therapy-warm-200 text-xs font-medium mb-0.5">{t.contact.address}</p>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Liepyno+g.+11%2C+Vilnius"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-white font-medium hover:text-therapy-sage-300 transition-colors text-sm md:text-base"
+                >
                   {language === 'lt' ? 'Vilnius, Žvėrynas, Liepyno g. 11.' : 'Liepyno St. 11, Žvėrynas, Vilnius'}
-                </p>
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-3 group">
-              <Clock className="text-therapy-sage-400 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-300 transition-colors" size={18} />
+              <Clock className="text-therapy-sage-300 flex-shrink-0 mt-0.5 group-hover:text-therapy-sage-200 transition-colors" size={18} />
               <div>
-                <p className="text-therapy-warm-400 text-xs font-medium mb-0.5">{t.contact.hours}</p>
+                <p className="text-therapy-warm-200 text-xs font-medium mb-0.5">{t.contact.hours}</p>
                 <p className="text-white font-medium text-sm md:text-base">{t.contact.workingHours}</p>
               </div>
             </div>

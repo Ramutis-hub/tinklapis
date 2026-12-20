@@ -1,0 +1,300 @@
+import { useState, type FormEvent } from 'react';
+import { Loader2, AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../hooks/useLanguage';
+import { useTranslations } from '../../translations';
+import { trackInquiry } from '../../utils/analytics';
+
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'rate-limited';
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+  privacy?: string;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const SUBMISSION_KEY = 'contact-submitted';
+
+function hasRecentSubmission(): boolean {
+  try {
+    const raw = sessionStorage.getItem(SUBMISSION_KEY);
+    if (!raw) return false;
+    const ts = Number(raw);
+    return Number.isFinite(ts) && Date.now() - ts < 10 * 60 * 1000;
+  } catch {
+    return false;
+  }
+}
+
+function markSubmission(): void {
+  try {
+    sessionStorage.setItem(SUBMISSION_KEY, String(Date.now()));
+  } catch {
+    // private mode: duplicate protection degrades gracefully
+  }
+}
+
+export function ContactForm() {
+  const { language } = useLanguage();
+  const t = useTranslations(language).contact.form;
+
+  const [status, setStatus] = useState<Status>('idle');
+  const [errors, setErrors] = useState<FormErrors>({});
+  const navigate = useNavigate();
+  const [values, setValues] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: 'individual',
+    message: '',
+    privacy: false,
+  });
+
+  const set = (field: keyof typeof values, value: string | boolean) => {
+    setValues((v) => ({ ...v, [field]: value }));
+  };
+
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (!values.name.trim()) next.name = t.requiredName;
+    if (!values.email.trim()) next.email = t.requiredEmail;
+    else if (!EMAIL_RE.test(values.email.trim())) next.email = t.invalidEmail;
+    if (!values.message.trim()) next.message = t.requiredMessage;
+    if (!values.privacy) next.privacy = t.requiredPrivacy;
+    return next;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (status === 'sending' || status === 'sent') return;
+    const next = validate();
+    setErrors(next);
+    if (Object.keys(next).length > 0) return;
+
+    if (hasRecentSubmission()) {
+      navigate('/thank-you', { replace: true });
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`;
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: values.name.trim(),
+          email: values.email.trim(),
+          phone: values.phone.trim() || undefined,
+          service: values.service,
+          message: values.message.trim(),
+          privacy: values.privacy,
+          website: '',
+        }),
+      });
+
+      if (response.status === 429) {
+        setStatus('rate-limited');
+        return;
+      }
+      if (!response.ok) {
+        setStatus('error');
+        return;
+      }
+      const data = await response.json().catch(() => null);
+      if (!data || data.ok !== true) {
+        setStatus('error');
+        return;
+      }
+      markSubmission();
+      trackInquiry();
+      setStatus('sent');
+      // redirect only after the email provider accepted the message
+      navigate('/thank-you');
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  const inputClass = (hasError?: string) =>
+    `w-full rounded-sm bg-therapy-warm-700/60 border px-4 py-2.5 text-sm md:text-base text-white placeholder-therapy-warm-400 focus:outline-none focus:ring-2 transition-colors ${
+      hasError
+        ? 'border-red-400/70 focus:ring-red-400/60'
+        : 'border-therapy-warm-600/50 focus:ring-therapy-sage-400/60 focus:border-therapy-sage-400/60'
+    }`;
+
+  const labelClass = 'block text-therapy-warm-200 text-xs md:text-sm font-medium mb-1.5';
+  const errorClass = 'mt-1 text-xs text-red-300';
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" value={values.website ?? ''} onChange={() => {}} />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="cf-name" className={labelClass}>
+            {t.name} <span aria-hidden="true" className="text-red-300">*</span>
+          </label>
+          <input
+            id="cf-name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            aria-required="true"
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'cf-name-error' : undefined}
+            className={inputClass(errors.name)}
+            value={values.name}
+            onChange={(e) => set('name', e.target.value)}
+          />
+          {errors.name && (
+            <p id="cf-name-error" className={errorClass} role="alert">
+              {errors.name}
+            </p>
+          )}
+        </div>
+        <div>
+          <label htmlFor="cf-email" className={labelClass}>
+            {t.email} <span aria-hidden="true" className="text-red-300">*</span>
+          </label>
+          <input
+            id="cf-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            aria-required="true"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'cf-email-error' : undefined}
+            className={inputClass(errors.email)}
+            value={values.email}
+            onChange={(e) => set('email', e.target.value)}
+          />
+          {errors.email && (
+            <p id="cf-email-error" className={errorClass} role="alert">
+              {errors.email}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label htmlFor="cf-phone" className={labelClass}>
+            {t.phone} <span className="text-therapy-warm-400 font-normal">{t.phoneOptional}</span>
+          </label>
+          <input
+            id="cf-phone"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            className={inputClass()}
+            value={values.phone}
+            onChange={(e) => set('phone', e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="cf-service" className={labelClass}>
+            {t.service}
+          </label>
+          <select
+            id="cf-service"
+            name="service"
+            className={`${inputClass()} appearance-none`}
+            value={values.service}
+            onChange={(e) => set('service', e.target.value)}
+          >
+            <option value="individual">{t.serviceIndividual}</option>
+            <option value="couples">{t.serviceCouples}</option>
+            <option value="other">{t.serviceOther}</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="cf-message" className={labelClass}>
+          {t.message} <span aria-hidden="true" className="text-red-300">*</span>
+        </label>
+        <textarea
+          id="cf-message"
+          name="message"
+          rows={6}
+          required
+          aria-required="true"
+          aria-invalid={!!errors.message}
+          aria-describedby={errors.message ? 'cf-message-error' : undefined}
+          className={`${inputClass(errors.message)} resize-y`}
+          value={values.message}
+          onChange={(e) => set('message', e.target.value)}
+        />
+        {errors.message && (
+          <p id="cf-message-error" className={errorClass} role="alert">
+            {errors.message}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label htmlFor="cf-privacy" className="flex items-start gap-2.5 cursor-pointer">
+          <input
+            id="cf-privacy"
+            name="privacy"
+            type="checkbox"
+            required
+            aria-required="true"
+            aria-invalid={!!errors.privacy}
+            aria-describedby={errors.privacy ? 'cf-privacy-error' : undefined}
+            className="mt-1 h-4 w-4 flex-shrink-0 rounded-sm border-therapy-warm-500 bg-therapy-warm-700 text-therapy-sage-400 focus:ring-therapy-sage-400/60 accent-[#8fa68e]"
+            checked={values.privacy}
+            onChange={(e) => set('privacy', e.target.checked)}
+          />
+          <span className="text-therapy-warm-200 text-xs md:text-sm leading-relaxed">{t.privacy}</span>
+        </label>
+        {errors.privacy && (
+          <p id="cf-privacy-error" className={errorClass} role="alert">
+            {errors.privacy}
+          </p>
+        )}
+        <p className="mt-2 text-therapy-warm-300 text-xs leading-relaxed">{t.privacyNotice}</p>
+      </div>
+
+      {status === 'error' && (
+        <div
+          className="flex items-start gap-2.5 p-4 bg-red-900/30 border border-red-400/40 rounded-sm"
+          role="alert"
+        >
+          <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={16} aria-hidden="true" />
+          <p className="text-red-100 text-sm leading-relaxed">{t.errorGeneric}</p>
+        </div>
+      )}
+      {status === 'rate-limited' && (
+        <div
+          className="flex items-start gap-2.5 p-4 bg-red-900/30 border border-red-400/40 rounded-sm"
+          role="alert"
+        >
+          <AlertCircle className="text-red-300 flex-shrink-0 mt-0.5" size={16} aria-hidden="true" />
+          <p className="text-red-100 text-sm leading-relaxed">{t.errorRateLimit}</p>
+        </div>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === 'sending' || status === 'sent'}
+        className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-therapy-sage-500 text-white text-sm md:text-base font-medium rounded-sm hover:bg-therapy-sage-600 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60 focus:ring-offset-2 focus:ring-offset-therapy-warm-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        {status === 'sending' && <Loader2 className="animate-spin" size={16} aria-hidden="true" />}
+        {status === 'sending' ? t.sending : t.submit}
+      </button>
+    </form>
+  );
+}

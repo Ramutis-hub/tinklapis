@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { Article } from '../../content';
 import { CATEGORY_LABELS } from '../../content';
 import type { Language } from '../../hooks/useLanguage';
-import { getReadingMinutes, formatPublishedDate } from '../../utils/articleMeta';
+import { getReadingMinutes } from '../../utils/articleMeta';
 import { AuthorBio } from './AuthorBio';
 import { RelatedArticles } from './RelatedArticles';
 
@@ -25,6 +25,29 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
     : article.category === 'Artumas ir seksualumas'
       ? (lang === 'en' ? 'Intimacy and sexuality' : 'Artumas ir seksualumas')
       : (lang === 'en' ? 'Individual therapy' : 'Individuali terapija');
+
+  interface PageLink { to: string; label: string }
+  const pageLinks: PageLink[] = (() => {
+    const individualLink: PageLink = {
+      to: '/individuali-terapija',
+      label: lang === 'en' ? 'Individual psychotherapy' : 'Individuali psichoterapija',
+    };
+    const couplesLink: PageLink = {
+      to: '/poru-terapija',
+      label: lang === 'en' ? 'Couples therapy' : 'Porų terapija',
+    };
+    const intimacyLink: PageLink = {
+      to: '/artumas-ir-seksualumas',
+      label: lang === 'en' ? 'Intimacy and sexuality' : 'Artumas ir seksualumas',
+    };
+    if (article.slug === 'kai-artumas-tampa-atrama' || article.slug === 'meile-ir-savipakankamumo-iliuzija') {
+      return [individualLink, couplesLink];
+    }
+    if (article.slug === 'ar-mums-patogu-kalbeti-apie-seksualuma' || article.slug === 'some-reflections-on-sexuality-in-couples') {
+      return [intimacyLink, couplesLink];
+    }
+    return [{ to: therapyPath, label: therapyLabel }];
+  })();
 
   return (
     <article className="bg-white">
@@ -48,8 +71,6 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
         </h1>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-therapy-warm-500 mb-8 md:mb-10">
-          <time dateTime={article.publishedAt}>{formatPublishedDate(article, lang)}</time>
-          <span aria-hidden="true">·</span>
           <span>{lang === 'en' ? `${getReadingMinutes(article, lang)} min read` : `${getReadingMinutes(article, lang)} min. skaitymo`}</span>
         </div>
 
@@ -71,9 +92,16 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
         </div>
 
         <div className="mt-10 pt-6 border-t border-therapy-warm-200">
-          <Link to={therapyPath} className="inline-flex items-center text-sm font-medium text-therapy-sage-700 hover:text-therapy-sage-800 transition-colors">
-            {lang === 'en' ? `Explore ${therapyLabel}` : `Sužinoti daugiau apie: ${therapyLabel}`} <span aria-hidden="true" className="ml-1">→</span>
-          </Link>
+          {pageLinks.map((link, i) => (
+            <div key={link.to} className={i === 0 ? undefined : 'mt-2'}>
+              <Link to={link.to} className="inline-flex items-center text-sm font-medium text-therapy-sage-700 hover:text-therapy-sage-800 transition-colors">
+                {i === 0
+                  ? (lang === 'en' ? `Explore ${link.label}` : `Sužinoti daugiau apie: ${link.label}`)
+                  : link.label}
+                <span aria-hidden="true" className="ml-1">→</span>
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
 
