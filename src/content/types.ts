@@ -10,13 +10,16 @@ export interface LocalizedText {
   en: string;
 }
 
+export type ArticleContentBlock = LocalizedText | { type: 'h2'; text: LocalizedText } | { href: string; text: LocalizedText };
+
 export interface Article {
   slug: string;
   title: LocalizedText;
   subtitle?: LocalizedText;
+  epigraph?: { quote: LocalizedText; source?: LocalizedText };
   category: ArticleCategory;
   excerpt: LocalizedText;
-  content: LocalizedText[];
+  content: ArticleContentBlock[];
   relatedSlugs: string[];
   publishedAt: string;
 }

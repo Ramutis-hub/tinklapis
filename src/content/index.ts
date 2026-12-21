@@ -3,6 +3,7 @@ import { article1, article2, article3 } from './articles-1';
 import { article4, article5 } from './articles-2';
 import { article6, article7, article8 } from './articles-3';
 import { article9, article10, article11 } from './articles-4';
+import { newArticles } from './articles-5';
 
 export const articles: Article[] = [
   article1,
@@ -16,6 +17,7 @@ export const articles: Article[] = [
   article9,
   article10,
   article11,
+  ...newArticles,
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {

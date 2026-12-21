@@ -80,15 +80,59 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
           </p>
         )}
 
-        <div className="space-y-5 md:space-y-6">
-          {article.content.map((paragraph, i) => (
-            <p
-              key={i}
-              className="text-lg text-therapy-warm-700 leading-[1.75]"
-            >
-              {paragraph[lang]}
+        {article.epigraph && (
+          <blockquote className="border-l-2 border-therapy-warm-300 pl-5 my-10 not-italic">
+            <p className="text-base md:text-lg text-therapy-warm-600 italic leading-relaxed">
+              „{article.epigraph.quote[lang]}“
             </p>
-          ))}
+            {article.epigraph.source && (
+              <footer className="mt-2 text-sm text-therapy-warm-500">
+                – {article.epigraph.source[lang]}
+              </footer>
+            )}
+          </blockquote>
+        )}
+
+        <div className="space-y-5 md:space-y-6">
+          {article.content.map((block, i) => {
+            if ('type' in block && block.type === 'h2') {
+              return (
+                <h2
+                  key={i}
+                  className="pt-4 text-xl md:text-2xl font-serif text-therapy-warm-800 font-normal leading-snug"
+                >
+                  {block.text[lang]}
+                </h2>
+              );
+            }
+            const text = block[lang];
+            if ('href' in block) {
+              const [before, after] = text.split('„Note sur l’enfant“');
+              return (
+                <p key={i} className="text-lg text-therapy-warm-700 leading-[1.75]">
+                  {before}
+                  <a
+                    href={block.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2 decoration-therapy-warm-300 hover:text-therapy-sage-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-therapy-sage-600 rounded-sm"
+                  >
+                    „Note sur l’enfant“
+                  </a>
+                  {after}
+                </p>
+              );
+            }
+            const isDialogue = text.trimStart().startsWith('–');
+            return (
+              <p
+                key={i}
+                className={`text-lg text-therapy-warm-700 leading-[1.75]${isDialogue ? ' font-medium text-therapy-warm-800' : ''}`}
+              >
+                {text}
+              </p>
+            );
+          })}
         </div>
 
         <div className="mt-10 pt-6 border-t border-therapy-warm-200">

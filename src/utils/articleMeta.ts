@@ -3,7 +3,7 @@ import type { Language } from '../hooks/useLanguage';
 
 export function getReadingMinutes(article: Article, language: Language): number {
   const wordCount = article.content
-    .map((paragraph) => paragraph[language])
+    .map((block) => ('type' in block ? block.text[language] : block[language]))
     .join(' ')
     .trim()
     .split(/\s+/)
