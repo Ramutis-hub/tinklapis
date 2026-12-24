@@ -172,11 +172,11 @@ function setCanonical(path: string) {
     link.rel = 'canonical';
     document.head.appendChild(link);
   }
-  link.href = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  link.href = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}/`;
 }
 
 function setOgUrl(path: string) {
-  setMetaTag('meta[property="og:url"]', 'content', path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`);
+  setMetaTag('meta[property="og:url"]', 'content', path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}/`);
 }
 
 function setOgType(type: 'website' | 'article') {
@@ -204,7 +204,7 @@ export function useDocumentMeta(pageKey: MetaPageKey, language: Language, custom
       setOgUrl('/');
       setOgType('website');
     } else if (pageKey === 'article') {
-      const slug = window.location.pathname.replace(/^\/tekstai\//, '');
+      const slug = window.location.pathname.replace(/^\/tekstai\//, '').replace(/\/$/, '');
       setCanonical(`/tekstai/${slug}`);
       setOgUrl(`/tekstai/${slug}`);
       setOgType('article');

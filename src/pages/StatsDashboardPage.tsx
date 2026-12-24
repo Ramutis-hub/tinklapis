@@ -44,6 +44,10 @@ function isoDaysAgo(days: number): string {
 
 export function StatsDashboardPage() {
   const { language } = useLanguage();
+  useEffect(() => {
+    // private owner dashboard; keep it out of search
+    setMetaTag('meta[name="robots"]', 'content', 'noindex, nofollow');
+  }, []);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [session, setSession] = useState<{ access_token: string } | null>(null);
@@ -233,6 +237,17 @@ export function StatsDashboardPage() {
 
   const inputClass =
     'w-full rounded-sm bg-therapy-warm-700/60 border border-therapy-warm-600/50 px-4 py-2.5 text-sm text-white placeholder-therapy-warm-400 focus:outline-none focus:ring-2 focus:ring-therapy-sage-400/60';
+
+function setMetaTag(selector: string, attribute: string, content: string) {
+  let element = document.head.querySelector(selector) as HTMLElement | null;
+  if (!element) {
+    element = document.createElement('meta');
+    const [, attr, value] = selector.match(/\[(\w+)="([^"]+)"\]/) || [];
+    if (attr && value) element.setAttribute(attr, value);
+    document.head.appendChild(element);
+  }
+  element.setAttribute(attribute, content);
+}
 
   if (setupToken) {
     return (

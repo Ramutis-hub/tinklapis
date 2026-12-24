@@ -39,10 +39,13 @@ const articleEntries = articles
     changefreq: 'monthly',
   }));
 
+// Netlify serves every route with a trailing slash (Pretty URLs): the
+// trailing-slash form is the one that returns 200 directly, so the sitemap
+// must list exactly those final URLs to avoid "Page with redirect" reports.
 const urls = [...staticPages, ...articleEntries]
   .map(
     (entry) =>
-      `  <url>\n    <loc>${escapeXml(`${SITE_URL}${entry.path}`)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+      `  <url>\n    <loc>${escapeXml(entry.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${entry.path}/`)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
   )
   .join('\n');
 

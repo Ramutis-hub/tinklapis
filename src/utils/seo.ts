@@ -19,11 +19,11 @@ export const CANONICAL_PATH_BY_PAGE: Record<string, string> = {
 };
 
 export function canonicalUrlForPath(path: string): string {
-  return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}/`;
 }
 
 export function canonicalUrlForArticle(slug: string): string {
-  return `${SITE_URL}/tekstai/${slug}`;
+  return `${SITE_URL}/tekstai/${slug}/`;
 }
 
 export function setArticleStructuredData(article: Article, language: Language) {
@@ -41,7 +41,7 @@ export function setArticleStructuredData(article: Article, language: Language) {
         description: article.excerpt[language],
         datePublished: article.publishedAt,
         inLanguage: language,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}/` },
         image: `${SITE_URL}/images/og-share.jpg`,
         author: { '@id': personId },
         publisher: { '@id': personId },
@@ -51,8 +51,8 @@ export function setArticleStructuredData(article: Article, language: Language) {
         '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Pagrindinis', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Tekstai', item: `${SITE_URL}/tekstai` },
-          { '@type': 'ListItem', position: 3, name: article.title[language], item: url },
+          { '@type': 'ListItem', position: 2, name: 'Tekstai', item: `${SITE_URL}/tekstai/` },
+          { '@type': 'ListItem', position: 3, name: article.title[language], item: `${url}/` },
         ],
       },
     ],
