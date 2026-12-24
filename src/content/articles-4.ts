@@ -2,6 +2,7 @@ import type { Article } from './types';
 
 export const article9: Article = {
   slug: 'kai-rysys-gydo',
+  slugEn: 'when-connection-heals',
   title: {
     lt: 'Kai ryšys gydo: apie terapinį santykį, pažeidžiamumą ir ryšį',
     en: 'When connection heals: on the therapeutic relationship, vulnerability, and connection',
@@ -75,6 +76,7 @@ export const article9: Article = {
 
 export const article10: Article = {
   slug: 'kai-artumas-tampa-atrama',
+  slugEn: 'when-closeness-becomes-a-support',
   title: {
     lt: 'Kai artumas tampa atrama',
     en: 'When closeness becomes a support',

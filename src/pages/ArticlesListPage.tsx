@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FadeIn } from '../components/ui/animations';
 import { ArticleCard } from '../components/shared/ArticleCard';
@@ -34,8 +34,18 @@ const CATEGORY_BY_SLUG: Record<string, ArticleCategory> = Object.entries(SLUG_BY
 );
 
 export function ArticlesListPage() {
-  const { language } = useLanguage();
-  useDocumentMeta('writing', language);
+  const { language, changeLanguage } = useLanguage();
+  const forced = window.location.pathname.startsWith('/en/') ? 'en' : window.location.pathname.startsWith('/tekstai') ? 'lt' : undefined;
+  const activeLanguage = forced ?? language;
+
+  useEffect(() => {
+    if (forced && language !== forced) {
+      changeLanguage(forced);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [forced]);
+
+  useDocumentMeta('writing', activeLanguage);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const activeFilter: FilterKey = useMemo(() => {
@@ -67,8 +77,8 @@ export function ArticlesListPage() {
   };
 
   const filterLabel = (key: FilterKey): string => {
-    if (key === 'visi') return language === 'lt' ? 'Visi' : 'All';
-    return CATEGORY_LABELS[key][language];
+    if (key === 'visi') return activeLanguage === 'lt' ? 'Visi' : 'All';
+    return CATEGORY_LABELS[key][activeLanguage];
   };
 
   return (
@@ -76,10 +86,10 @@ export function ArticlesListPage() {
       <div className="max-w-[1000px] mx-auto px-5 md:px-6 pt-12 md:pt-16 pb-6 md:pb-8">
         <FadeIn>
           <h1 className="text-2xl md:text-3xl lg:text-4xl font-serif text-therapy-warm-800 font-medium leading-tight mb-3">
-            {language === 'lt' ? 'Tekstai' : 'Writing'}
+            {activeLanguage === 'lt' ? 'Tekstai' : 'Writing'}
           </h1>
           <p className="text-base md:text-lg text-therapy-warm-600 leading-relaxed max-w-2xl">
-            {language === 'lt'
+            {activeLanguage === 'lt'
               ? 'Mintys apie santykius, psichoterapiją, artumą ir žmogaus patirtį.'
               : 'Reflections on relationships, psychotherapy, intimacy and human experience.'}
           </p>
@@ -115,13 +125,13 @@ export function ArticlesListPage() {
         <div className="max-w-[1000px] mx-auto px-5 md:px-6">
           {filteredArticles.length === 0 ? (
             <p className="text-sm text-therapy-warm-400 italic">
-              {language === 'lt' ? 'Šioje kategorijoje tekstų kol kas nėra.' : 'No texts in this category yet.'}
+              {activeLanguage === 'lt' ? 'Šioje kategorijoje tekstų kol kas nėra.' : 'No texts in this category yet.'}
             </p>
           ) : (
             <div className="grid md:grid-cols-2 gap-6 md:gap-8">
               {filteredArticles.map((article, i) => (
                 <FadeIn key={article.slug} delay={(i % 2) * 0.1}>
-                  <ArticleCard article={article} language={language} />
+                  <ArticleCard article={article} language={activeLanguage} />
                 </FadeIn>
               ))}
             </div>

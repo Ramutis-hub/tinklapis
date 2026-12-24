@@ -32,12 +32,17 @@ function escapeXml(value) {
 const articleEntries = articles
   .slice()
   .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1))
-  .map((article) => ({
-    path: `/tekstai/${article.slug}`,
-    lastmod: article.publishedAt,
-    priority: '0.6',
-    changefreq: 'monthly',
-  }));
+  .flatMap((article) => {
+    const slugEn = article.slugEn ?? article.slug;
+    const lastmod = article.publishedAt;
+    const hrefEn = `${SITE_URL}/en/writings/${slugEn}/`;
+    const hrefLt = `${SITE_URL}/tekstai/${article.slug}/`;
+    const alternates = `\n    <xhtml:link rel="alternate" hreflang="lt" href="${escapeXml(hrefLt)}"/>\n    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(hrefEn)}"/>\n    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(hrefLt)}"/>`;
+    return [
+      { path: `/tekstai/${article.slug}`, lastmod, alternates },
+      { path: `/en/writings/${slugEn}`, lastmod, alternates },
+    ];
+  });
 
 // Netlify serves every route with a trailing slash (Pretty URLs): the
 // trailing-slash form is the one that returns 200 directly, so the sitemap
@@ -45,12 +50,12 @@ const articleEntries = articles
 const urls = [...staticPages, ...articleEntries]
   .map(
     (entry) =>
-      `  <url>\n    <loc>${escapeXml(entry.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${entry.path}/`)}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
+      `  <url>\n    <loc>${escapeXml(entry.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${entry.path}/`)}</loc>${entry.alternates || ''}\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`
   )
   .join('\n');
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>
 `;

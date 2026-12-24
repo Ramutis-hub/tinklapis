@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ramutisklimanskis.lt/</loc>
     <lastmod>2026-12-20</lastmod>
@@ -44,92 +44,272 @@
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kunas-kuri-matome-ir-kunas-kuri-jauciame/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kunas-kuri-matome-ir-kunas-kuri-jauciame/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/the-body-we-see-and-the-body-we-feel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kunas-kuri-matome-ir-kunas-kuri-jauciame/"/>
     <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/the-body-we-see-and-the-body-we-feel/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kunas-kuri-matome-ir-kunas-kuri-jauciame/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/the-body-we-see-and-the-body-we-feel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kunas-kuri-matome-ir-kunas-kuri-jauciame/"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kai-santykiuose-baisu-likti-vienam/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-santykiuose-baisu-likti-vienam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/afraid-to-be-alone-in-a-relationship/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-santykiuose-baisu-likti-vienam/"/>
     <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/afraid-to-be-alone-in-a-relationship/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-santykiuose-baisu-likti-vienam/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/afraid-to-be-alone-in-a-relationship/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-santykiuose-baisu-likti-vienam/"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kai-noredami-artumo-vienas-kita-atstumiame/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-noredami-artumo-vienas-kita-atstumiame/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/pushing-each-other-away-while-longing-for-closeness/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-noredami-artumo-vienas-kita-atstumiame/"/>
     <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/pushing-each-other-away-while-longing-for-closeness/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-noredami-artumo-vienas-kita-atstumiame/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/pushing-each-other-away-while-longing-for-closeness/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-noredami-artumo-vienas-kita-atstumiame/"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kokia-kaina-vaikai-moka-uz-tevu-tyla/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kokia-kaina-vaikai-moka-uz-tevu-tyla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/what-price-do-children-pay-for-silence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kokia-kaina-vaikai-moka-uz-tevu-tyla/"/>
     <lastmod>2026-12-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/what-price-do-children-pay-for-silence/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kokia-kaina-vaikai-moka-uz-tevu-tyla/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/what-price-do-children-pay-for-silence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kokia-kaina-vaikai-moka-uz-tevu-tyla/"/>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/some-reflections-on-sexuality-in-couples/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/some-reflections-on-sexuality-in-couples/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/some-reflections-on-sexuality-in-couples/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/some-reflections-on-sexuality-in-couples/"/>
     <lastmod>2025-06-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/some-reflections-on-sexuality-in-couples/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/some-reflections-on-sexuality-in-couples/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/some-reflections-on-sexuality-in-couples/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/some-reflections-on-sexuality-in-couples/"/>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kai-artumas-tampa-atrama/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-artumas-tampa-atrama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/when-closeness-becomes-a-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-artumas-tampa-atrama/"/>
     <lastmod>2025-06-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/when-closeness-becomes-a-support/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-artumas-tampa-atrama/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/when-closeness-becomes-a-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-artumas-tampa-atrama/"/>
+    <lastmod>2025-06-01</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kai-rysys-gydo/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-rysys-gydo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/when-connection-heals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-rysys-gydo/"/>
     <lastmod>2025-05-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/when-connection-heals/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-rysys-gydo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/when-connection-heals/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-rysys-gydo/"/>
+    <lastmod>2025-05-15</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/gedulas-ir-kalte/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/gedulas-ir-kalte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/on-grief-and-guilt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/gedulas-ir-kalte/"/>
     <lastmod>2025-05-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/on-grief-and-guilt/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/gedulas-ir-kalte/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/on-grief-and-guilt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/gedulas-ir-kalte/"/>
+    <lastmod>2025-05-01</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/psichoterapeuto-uzrasai/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/psichoterapeuto-uzrasai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/a-psychotherapists-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/psichoterapeuto-uzrasai/"/>
     <lastmod>2025-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/a-psychotherapists-notes/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/psichoterapeuto-uzrasai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/a-psychotherapists-notes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/psichoterapeuto-uzrasai/"/>
+    <lastmod>2025-04-15</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/ar-mums-patogu-kalbeti-apie-seksualuma/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/ar-mums-patogu-kalbeti-apie-seksualuma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/are-we-comfortable-talking-about-sexuality/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/ar-mums-patogu-kalbeti-apie-seksualuma/"/>
     <lastmod>2025-04-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/are-we-comfortable-talking-about-sexuality/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/ar-mums-patogu-kalbeti-apie-seksualuma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/are-we-comfortable-talking-about-sexuality/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/ar-mums-patogu-kalbeti-apie-seksualuma/"/>
+    <lastmod>2025-04-01</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/meile-ir-savipakankamumo-iliuzija/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/meile-ir-savipakankamumo-iliuzija/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/love-and-the-illusion-of-self-sufficiency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/meile-ir-savipakankamumo-iliuzija/"/>
     <lastmod>2025-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/love-and-the-illusion-of-self-sufficiency/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/meile-ir-savipakankamumo-iliuzija/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/love-and-the-illusion-of-self-sufficiency/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/meile-ir-savipakankamumo-iliuzija/"/>
+    <lastmod>2025-03-15</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/ar-as-esu-suauges/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/ar-as-esu-suauges/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/am-i-a-grown-up/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/ar-as-esu-suauges/"/>
     <lastmod>2025-03-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/am-i-a-grown-up/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/ar-as-esu-suauges/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/am-i-a-grown-up/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/ar-as-esu-suauges/"/>
+    <lastmod>2025-03-01</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/when-you-want-someone-to-tell-you-how-to-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi/"/>
     <lastmod>2025-02-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/when-you-want-someone-to-tell-you-how-to-live/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/when-you-want-someone-to-tell-you-how-to-live/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi/"/>
+    <lastmod>2025-02-15</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/ar-terapija-turi-nuraminti/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/ar-terapija-turi-nuraminti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/should-therapy-soothe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/ar-terapija-turi-nuraminti/"/>
     <lastmod>2025-02-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/should-therapy-soothe/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/ar-terapija-turi-nuraminti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/should-therapy-soothe/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/ar-terapija-turi-nuraminti/"/>
+    <lastmod>2025-02-01</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
   <url>
     <loc>https://ramutisklimanskis.lt/tekstai/po-neistikimybes/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/po-neistikimybes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/after-infidelity-can-we-trust-again/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/po-neistikimybes/"/>
     <lastmod>2025-01-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
+  </url>
+  <url>
+    <loc>https://ramutisklimanskis.lt/en/writings/after-infidelity-can-we-trust-again/</loc>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://ramutisklimanskis.lt/tekstai/po-neistikimybes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramutisklimanskis.lt/en/writings/after-infidelity-can-we-trust-again/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramutisklimanskis.lt/tekstai/po-neistikimybes/"/>
+    <lastmod>2025-01-15</lastmod>
+    <changefreq>undefined</changefreq>
+    <priority>undefined</priority>
   </url>
 </urlset>

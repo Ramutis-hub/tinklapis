@@ -45,6 +45,8 @@ export function App() {
             <Route path="/artumas-ir-seksualumas" element={<IntimacySexualityPage />} />
             <Route path="/tekstai" element={<ArticlesListPage />} />
             <Route path="/tekstai/:slug" element={<ArticlePage />} />
+            <Route path="/en/writings" element={<ArticlesListPage />} />
+            <Route path="/en/writings/:slug" element={<ArticlePage />} />
             <Route path="/apie-mane" element={<AboutPage />} />
             <Route path="/kontaktai" element={<ContactPage />} />
             <Route path="/thank-you" element={<ThankYouPage />} />

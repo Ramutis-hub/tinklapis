@@ -186,7 +186,7 @@ export function StatsDashboardPage() {
       if (!response.ok || !data || data.ok !== true) {
         setError(
           data?.error === 'Link is invalid or expired'
-            ? label('Nuoroda nebegalioja. Prašau paprašyti naujos.", "The link has expired. Please request a new one.')
+            ? label('Nuoroda nebegalioja. Prašau paprašyti naujos.', 'The link has expired. Please request a new one.')
             : label('Nepavyko nustatyti slaptažodžio. Pabandykite dar kartą.', 'Failed to set the password. Please try again.'),
         );
         return;

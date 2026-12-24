@@ -2,6 +2,7 @@ import type { Article } from './types';
 
 export const article4: Article = {
   slug: 'ar-as-esu-suauges',
+  slugEn: 'am-i-a-grown-up',
   title: {
     lt: 'Ar aš esu suaugęs?',
     en: 'Am I a grown-up?',
@@ -131,6 +132,7 @@ export const article4: Article = {
 
 export const article5: Article = {
   slug: 'meile-ir-savipakankamumo-iliuzija',
+  slugEn: 'love-and-the-illusion-of-self-sufficiency',
   title: {
     lt: 'Meilė ir savipakankamumo iliuzija',
     en: 'Love and the illusion of self-sufficiency',

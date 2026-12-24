@@ -2,6 +2,7 @@ import type { Article } from './types';
 
 export const article6: Article = {
   slug: 'ar-mums-patogu-kalbeti-apie-seksualuma',
+  slugEn: 'are-we-comfortable-talking-about-sexuality',
   title: {
     lt: 'Ar mums patogu kalbėti apie seksualumą?',
     en: 'Are we comfortable talking about sexuality?',
@@ -67,6 +68,7 @@ export const article6: Article = {
 
 export const article7: Article = {
   slug: 'psichoterapeuto-uzrasai',
+  slugEn: 'a-psychotherapists-notes',
   title: {
     lt: 'Psichoterapeuto užrašai',
     en: 'A psychotherapist\'s notes',
@@ -204,6 +206,7 @@ export const article7: Article = {
 
 export const article8: Article = {
   slug: 'gedulas-ir-kalte',
+  slugEn: 'on-grief-and-guilt',
   title: {
     lt: 'Apie gedėjimą ir kaltę',
     en: 'On grief and guilt',

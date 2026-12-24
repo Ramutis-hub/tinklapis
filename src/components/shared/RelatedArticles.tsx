@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import type { Article } from '../../content';
 import { getRelatedArticles, CATEGORY_LABELS } from '../../content';
+import { articlePath } from '../../utils/articleMeta';
 import type { Language } from '../../hooks/useLanguage';
 
 interface RelatedArticlesProps {
@@ -25,7 +26,7 @@ export function RelatedArticles({ article, language }: RelatedArticlesProps) {
           {related.map((rel) => (
             <Link
               key={rel.slug}
-              to={`/tekstai/${rel.slug}`}
+              to={articlePath(rel, language)}
               className="group block"
             >
               <div className="bg-white border border-therapy-warm-200 rounded-sm p-5 transition-all duration-300 hover:border-therapy-sage-300">

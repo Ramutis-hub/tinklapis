@@ -14,6 +14,7 @@ export type ArticleContentBlock = LocalizedText | { type: 'h2'; text: LocalizedT
 
 export interface Article {
   slug: string;
+  slugEn?: string;
   title: LocalizedText;
   subtitle?: LocalizedText;
   epigraph?: { quote: LocalizedText; source?: LocalizedText };

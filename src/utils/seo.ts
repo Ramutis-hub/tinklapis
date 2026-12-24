@@ -22,14 +22,57 @@ export function canonicalUrlForPath(path: string): string {
   return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}/`;
 }
 
-export function canonicalUrlForArticle(slug: string): string {
-  return `${SITE_URL}/tekstai/${slug}/`;
+export function canonicalUrlForArticle(article: Article, language: Language): string {
+  return language === 'en'
+    ? `${SITE_URL}/en/writings/${article.slugEn ?? article.slug}/`
+    : `${SITE_URL}/tekstai/${article.slug}/`;
+}
+
+export function canonicalUrlForWritingList(language: Language): string {
+  return language === 'en' ? `${SITE_URL}/en/writings/` : `${SITE_URL}/tekstai/`;
+}
+
+function setAlternateLink(href: string, hreflang: string) {
+  let link = document.head.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`) as HTMLLinkElement | null;
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = hreflang;
+    document.head.appendChild(link);
+  }
+  link.href = href;
+}
+
+export function removeAlternateLinks() {
+  document.head
+    .querySelectorAll('link[rel="alternate"][data-bilingual]')
+    .forEach((el) => el.remove());
+}
+
+// Bidirectional hreflang for a language pair of pages (lt ↔ en).
+export function setWritingAlternateLinks(article?: Article, slugEn?: string) {
+  removeAlternateLinks();
+  const ltPath = article ? `/tekstai/${article.slug}/` : '/tekstai/';
+  const enPath = article
+    ? `/en/writings/${slugEn ?? article.slug}/`
+    : '/en/writings/';
+  const pairs: Array<[string, string]> = [
+    ['lt', canonicalUrlForPath(ltPath.replace(/\/$/, ''))],
+    ['en', canonicalUrlForPath(enPath.replace(/\/$/, ''))],
+    ['x-default', canonicalUrlForPath(ltPath.replace(/\/$/, ''))],
+  ];
+  pairs.forEach(([hreflang, href]) => {
+    setAlternateLink(href, hreflang);
+    const added = document.head.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`);
+    added?.setAttribute('data-bilingual', 'true');
+  });
 }
 
 export function setArticleStructuredData(article: Article, language: Language) {
   removeArticleStructuredData();
 
-  const url = canonicalUrlForArticle(article.slug);
+  const url = canonicalUrlForArticle(article, language);
+  const listUrl = canonicalUrlForWritingList(language);
   const personId = `${SITE_URL}/#person`;
   const data = {
     '@context': 'https://schema.org',
@@ -41,7 +84,7 @@ export function setArticleStructuredData(article: Article, language: Language) {
         description: article.excerpt[language],
         datePublished: article.publishedAt,
         inLanguage: language,
-        mainEntityOfPage: { '@type': 'WebPage', '@id': `${url}/` },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         image: `${SITE_URL}/images/og-share.jpg`,
         author: { '@id': personId },
         publisher: { '@id': personId },
@@ -50,9 +93,11 @@ export function setArticleStructuredData(article: Article, language: Language) {
         '@type': 'BreadcrumbList',
         '@id': `${url}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Pagrindinis', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Tekstai', item: `${SITE_URL}/tekstai/` },
-          { '@type': 'ListItem', position: 3, name: article.title[language], item: `${url}/` },
+          {
+        '@type': 'ListItem', position: 1, name: language === 'en' ? 'Home' : 'Pagrindinis', item: `${SITE_URL}/`,
+      },
+          { '@type': 'ListItem', position: 2, name: language === 'en' ? 'Writing' : 'Tekstai', item: listUrl },
+          { '@type': 'ListItem', position: 3, name: article.title[language], item: url },
         ],
       },
     ],

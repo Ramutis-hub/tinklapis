@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { Language } from './useLanguage';
-import { SITE_URL, CANONICAL_PATH_BY_PAGE } from '../utils/seo';
+import { articles } from '../content';
+import { SITE_URL, CANONICAL_PATH_BY_PAGE, setWritingAlternateLinks, removeAlternateLinks } from '../utils/seo';
 
 interface MetaContent {
   title: string;
@@ -203,11 +204,17 @@ export function useDocumentMeta(pageKey: MetaPageKey, language: Language, custom
       setCanonical('/');
       setOgUrl('/');
       setOgType('website');
-    } else if (pageKey === 'article') {
-      const slug = window.location.pathname.replace(/^\/tekstai\//, '').replace(/\/$/, '');
-      setCanonical(`/tekstai/${slug}`);
-      setOgUrl(`/tekstai/${slug}`);
-      setOgType('article');
+    } else if (pageKey === 'article' || pageKey === 'writing') {
+      const isArticle = pageKey === 'article';
+      const path = window.location.pathname.replace(/\/$/, '');
+      setCanonical(path);
+      setOgUrl(path);
+      setOgType(isArticle ? 'article' : 'website');
+      if (isArticle) {
+        setWritingAlternateLinksForCurrentArticle();
+      } else {
+        setWritingAlternateLinks(undefined);
+      }
     } else if (CANONICAL_PATH_BY_PAGE[pageKey]) {
       const path = CANONICAL_PATH_BY_PAGE[pageKey];
       setCanonical(path);
@@ -215,4 +222,19 @@ export function useDocumentMeta(pageKey: MetaPageKey, language: Language, custom
       setOgType('website');
     }
   }, [pageKey, language, customTitle, customDescription]);
+  useEffect(() => {
+    return () => {
+      removeAlternateLinks();
+    };
+  }, []);
+}
+
+function setWritingAlternateLinksForCurrentArticle() {
+  const slug = window.location.pathname.replace(/^\/(?:tekstai|en\/writings)\//, '').replace(/\/$/, '');
+  const article = articles.find((a) => a.slug === slug || a.slugEn === slug);
+  if (article) {
+    setWritingAlternateLinks(article, article.slugEn);
+  } else {
+    setWritingAlternateLinks(undefined);
+  }
 }

@@ -2,6 +2,7 @@ import type { Article } from './types';
 
 export const article1: Article = {
   slug: 'po-neistikimybes',
+  slugEn: 'after-infidelity-can-we-trust-again',
   title: {
     lt: 'Po neištikimybės: ar galima vėl pasitikėti?',
     en: 'After infidelity: is it possible to trust again?',
@@ -91,6 +92,7 @@ export const article1: Article = {
 
 export const article2: Article = {
   slug: 'ar-terapija-turi-nuraminti',
+  slugEn: 'should-therapy-soothe',
   title: {
     lt: 'Ar terapija turi nuraminti? Apie nerimą ir pokytį',
     en: 'Should therapy soothe? On anxiety and change',
@@ -204,6 +206,7 @@ export const article2: Article = {
 
 export const article3: Article = {
   slug: 'kai-norisi-kad-kas-nors-pasakytu-kaip-gyventi',
+  slugEn: 'when-you-want-someone-to-tell-you-how-to-live',
   title: {
     lt: 'Kai norisi, kad kas nors pasakytų, kaip gyventi',
     en: 'When you want someone to tell you how to live',

@@ -21,7 +21,7 @@ export const articles: Article[] = [
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
-  return articles.find((a) => a.slug === slug);
+  return articles.find((a) => a.slug === slug || a.slugEn === slug);
 }
 
 export function getRelatedArticles(article: Article): Article[] {
@@ -69,4 +69,4 @@ export function getArticlesForSexualityPage(): Article[] {
   ];
 }
 
-export { type Article, type ArticleCategory, CATEGORY_LABELS } from './types';
+export { type Article, type ArticleCategory, type LocalizedText, CATEGORY_LABELS } from './types';

@@ -1,16 +1,35 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
 import { useLanguage } from '../../hooks/useLanguage';
 import { useTranslations } from '../../translations';
 import { motion } from 'framer-motion';
+import { articles } from '../../content';
+
+// Map the current article URL to its counterpart in the other language so
+// the language switch keeps the reader in the same article.
+function getArticleSwitchPath(pathname: string, nextLanguage: 'lt' | 'en'): string | null {
+  const enMatch = pathname.match(/^\/en\/writings\/(.+?)(\/?)$/);
+  const ltMatch = pathname.match(/^\/tekstai\/(.+?)(\/?)$/);
+  if (enMatch && nextLanguage === 'lt') {
+    const article = articles.find((a) => a.slugEn === enMatch[1]);
+    return article ? `/tekstai/${article.slug}` : '/tekstai';
+  }
+  if (ltMatch && nextLanguage === 'en') {
+    const article = articles.find((a) => a.slug === ltMatch[1]);
+    if (article) return article.slugEn ? `/en/writings/${article.slugEn}` : null;
+    return '/en/writings';
+  }
+  return null;
+}
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { language, changeLanguage } = useLanguage();
   const t = useTranslations(language);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -24,6 +43,16 @@ export function Header() {
     { to: '/tekstai', label: language === 'lt' ? 'Tekstai' : 'Writing' },
     { to: '/kontaktai', label: language === 'lt' ? 'Kontaktai' : 'Contact' },
   ];
+
+  const switchLanguage = (nextLanguage: 'lt' | 'en') => {
+    const to = getArticleSwitchPath(location.pathname, nextLanguage);
+    if (to) {
+      changeLanguage(nextLanguage);
+      navigate(to, { replace: true });
+    } else {
+      changeLanguage(nextLanguage);
+    }
+  };
 
   const isActive = (path: string) =>
     path === '/' ? location.pathname === '/' : location.pathname === path;
@@ -68,14 +97,14 @@ export function Header() {
             </Link>
             <div className="ml-6 flex items-center gap-1.5 text-xs text-therapy-warm-400">
               <button
-                onClick={() => changeLanguage('lt')}
+                onClick={() => switchLanguage('lt')}
                 className={`transition-colors font-medium ${language === 'lt' ? 'text-therapy-warm-800 border-b border-therapy-warm-800 pb-0.5' : 'hover:text-therapy-warm-700'}`}
               >
                 LT
               </button>
               <span className="text-therapy-warm-300">·</span>
               <button
-                onClick={() => changeLanguage('en')}
+                onClick={() => switchLanguage('en')}
                 className={`transition-colors font-medium ${language === 'en' ? 'text-therapy-warm-800 border-b border-therapy-warm-800 pb-0.5' : 'hover:text-therapy-warm-700'}`}
               >
                 EN
@@ -153,7 +182,7 @@ export function Header() {
                     <div className="flex items-center gap-1.5 text-sm text-therapy-warm-400">
                       <button
                         onClick={() => {
-                          changeLanguage('lt');
+                          switchLanguage('lt');
                           setIsMenuOpen(false);
                         }}
                         className={`font-medium transition-colors ${language === 'lt' ? 'text-therapy-warm-800' : 'hover:text-therapy-warm-700'}`}
@@ -163,7 +192,7 @@ export function Header() {
                       <span className="text-therapy-warm-300">·</span>
                       <button
                         onClick={() => {
-                          changeLanguage('en');
+                          switchLanguage('en');
                           setIsMenuOpen(false);
                         }}
                         className={`font-medium transition-colors ${language === 'en' ? 'text-therapy-warm-800' : 'hover:text-therapy-warm-700'}`}

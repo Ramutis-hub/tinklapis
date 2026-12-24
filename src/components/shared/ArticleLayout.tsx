@@ -53,7 +53,7 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
     <article className="bg-white">
       <div className="max-w-[44rem] mx-auto px-6 pt-8 md:pt-12 pb-10 md:pb-16">
         <Link
-          to="/tekstai"
+          to={lang === 'en' ? '/en/writings' : '/tekstai'}
           className="inline-flex items-center gap-2 text-sm text-therapy-warm-500 hover:text-therapy-sage-600 transition-colors mb-8"
         >
           <ArrowLeft size={16} />
@@ -105,9 +105,10 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
                 </h2>
               );
             }
-            const text = block[lang];
+            const text: string = 'type' in block || 'href' in block ? block.text[lang] : block[lang];
             if ('href' in block) {
-              const [before, after] = text.split('„Note sur l’enfant“');
+              const anchor = lang === 'en' ? '“Note sur l’enfant”' : '„Note sur l’enfant“';
+              const [before, after] = text.split(anchor);
               return (
                 <p key={i} className="text-lg text-therapy-warm-700 leading-[1.75]">
                   {before}
@@ -117,7 +118,7 @@ export function ArticleLayout({ article, language }: ArticleLayoutProps) {
                     rel="noopener noreferrer"
                     className="underline underline-offset-2 decoration-therapy-warm-300 hover:text-therapy-sage-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-therapy-sage-600 rounded-sm"
                   >
-                    „Note sur l’enfant“
+                    {anchor}
                   </a>
                   {after}
                 </p>
